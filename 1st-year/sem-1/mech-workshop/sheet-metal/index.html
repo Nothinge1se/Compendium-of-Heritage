@@ -100,12 +100,6 @@
             <!-- Brand Title -->
             <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
                 <div class="flex items-center gap-3">
-                    <a href="../../../../index.html"
-                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white transition shrink-0"
-                        title="Back to Library">
-                        <i class="fa-solid fa-arrow-left text-[11px]"></i>
-                        <span class="hidden sm:inline">Back to Library</span>
-                    </a>
                     <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-teal-500 text-slate-950 flex items-center justify-center shadow-md font-black text-xl shrink-0">
                         <i class="fa-solid fa-layer-group"></i>
                     </div>
@@ -301,14 +295,1154 @@
                         <h4 class="font-extrabold text-cyan-400 text-sm uppercase tracking-wider"><i class="fa-solid fa-ruler-combined mr-1.5"></i>2.2 Dimensional Standards: IS 1730 : 1989</h4>
                         <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">India</span>
                     </div>
+                    <ul class="text-xs space-y-2.5 text-slate-200">
+                        <li>&bull; <strong>Scope:</strong> Preferred dimensions for ordering and supply of steel plates, sheets, strips, and flats in India.</li>
+                        <li>&bull; <strong>Nominal Thickness Range:</strong> <span class="text-amber-300 font-bold">0.50 mm to 160 mm</span> in a preferred series.</li>
+                        <li>&bull; <strong>Standard Sheet Widths:</strong> <span class="text-cyan-300 font-bold">750, 1000, 1250, 1500, and 2000 mm</span>.</li>
+                        <li>&bull; <strong>Standard Sheet Lengths:</strong> <span class="text-cyan-300 font-bold">1250, 2000, 2500, 5000, and 6000 mm</span>.</li>
+                    </ul>
+                </div>
+
+                <!-- IS Material Standards Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="min-w-full text-left text-xs">
+                        <thead class="bg-slate-900 text-cyan-300 uppercase">
+                            <tr>
+                                <th class="py-2.5 px-3.5">Material Type</th>
+                                <th class="py-2.5 px-3.5">IS Code</th>
+                                <th class="py-2.5 px-3.5">Key Specifications (PDF Page 2)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="py-2.5 px-3.5 font-bold text-slate-900">Cold Rolled (CR)</td>
+                                <td class="py-2.5 px-3.5 font-extrabold text-cyan-700">IS 513</td>
+                                <td class="py-2.5 px-3.5">Grades <strong>CR1–CR5</strong>; thickness <strong>0.25–4.00 mm</strong></td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="py-2.5 px-3.5 font-bold text-slate-900">Hot Rolled (HR)</td>
+                                <td class="py-2.5 px-3.5 font-extrabold text-cyan-700">IS 1079</td>
+                                <td class="py-2.5 px-3.5">Thickness <strong>1.60–10.00 mm</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3.5 font-bold text-slate-900">Galvanised Iron (GI)</td>
+                                <td class="py-2.5 px-3.5 font-extrabold text-cyan-700">IS 277</td>
+                                <td class="py-2.5 px-3.5">Base thickness <strong>0.25–2.00 mm</strong>; zinc classes <strong>Z100–Z275</strong></td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="py-2.5 px-3.5 font-bold text-slate-900">Structural Steel</td>
+                                <td class="py-2.5 px-3.5 font-extrabold text-cyan-700">IS 2062</td>
+                                <td class="py-2.5 px-3.5">Standard structural steel grades</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 3: STANDARD WIRE GAUGE (SWG) & SWG vs BWG -->
+        <!-- ================================================= -->
+        <section id="sec-3" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-cyan-400 flex items-center justify-center font-black text-lg">3</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">3. Standard Wire Gauge (SWG) &amp; SWG vs. BWG</h3>
+                        <p class="text-xs text-slate-500">British Imperial Standard Wire Gauge reverse scale &amp; Table 1 conversion reference</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Page 2</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left 5 Cols: Theory + Visual Reverse Scale SVG -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-slate-800 space-y-2 leading-relaxed">
+                        <p><strong>Origin &amp; Usage:</strong> SWG (<strong>British Imperial Standard Wire Gauge</strong>) originated in the British wire and sheet metal industry and is still widely used in the <strong>UK, India, Australia, and New Zealand</strong> for sheet metal and <strong>tube wall thickness</strong>.</p>
+                        <p><strong>Reverse Scale Rule:</strong> <span class="highlight-pill">Higher SWG number = Thinner sheet</span>. Full scale runs from <strong>7/0 (thickest) to 50 (thinnest)</strong>; common engineering values lie between <strong>10 and 30 SWG</strong> (e.g., 10 SWG &approx; 3.25 mm vs. 30 SWG &approx; 0.32 mm).</p>
+                        <p class="bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-amber-950 font-medium">
+                            <strong>SWG vs. BWG Warning:</strong> Both use reverse gauge numbers, but dimensions differ: <strong>SWG 16 = 1.625 mm</strong> whereas <strong>BWG 16 = 1.651 mm</strong>. Always specify the gauge system on drawings and purchase orders!
+                        </p>
+                    </div>
+
+                    <!-- Custom SVG: SWG Reverse Scale & SWG 16 vs BWG 16 -->
+                    <div class="bg-slate-950 text-white rounded-2xl p-4 border border-slate-800">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 mb-2 text-center">
+                            Visualizing the SWG Reverse Scale
+                        </div>
+                        <svg viewBox="0 0 300 140" class="w-full h-auto">
+                            <!-- 10 SWG Thick Bar -->
+                            <rect x="25" y="18" width="90" height="24" rx="2" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.5"/>
+                            <text x="125" y="34" fill="#f8fafc" font-size="10" font-weight="bold">10 SWG &approx; 3.251 mm (Thick)</text>
+
+                            <!-- 16 SWG Medium Bar -->
+                            <rect x="25" y="54" width="90" height="12" rx="1.5" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
+                            <text x="125" y="64" fill="#bae6fd" font-size="10" font-weight="bold">16 SWG = 1.625 mm (BWG 16 = 1.651)</text>
+
+                            <!-- 30 SWG Thin Line -->
+                            <rect x="25" y="82" width="90" height="3" fill="#facc15"/>
+                            <text x="125" y="87" fill="#fde047" font-size="10" font-weight="bold">30 SWG &approx; 0.32 mm (Thin)</text>
+
+                            <!-- Scale Range Footer -->
+                            <line x1="25" y1="108" x2="275" y2="108" stroke="#64748b" stroke-width="2"/>
+                            <circle cx="25" cy="108" r="4" fill="#38bdf8"/>
+                            <circle cx="275" cy="108" r="4" fill="#facc15"/>
+                            <text x="25" y="126" fill="#7dd3fc" font-size="9.5" font-weight="bold">7/0 SWG (Thickest)</text>
+                            <text x="275" y="126" text-anchor="end" fill="#fde047" font-size="9.5" font-weight="bold">50 SWG (Thinnest)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: Table 1 Complete SWG Conversion Table -->
+                <div class="lg:col-span-7 overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                    <div class="bg-slate-900 text-white px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider flex justify-between items-center">
+                        <span>Table 1: SWG Conversion Table (Selected Values)</span>
+                        <span class="text-cyan-300">PDF Page 2</span>
+                    </div>
+                    <table class="min-w-full text-left text-xs">
+                        <thead class="bg-slate-100 text-slate-800 uppercase border-b border-slate-200">
+                            <tr>
+                                <th class="py-2.5 px-3.5">SWG No.</th>
+                                <th class="py-2.5 px-3.5">Thickness (mm)</th>
+                                <th class="py-2.5 px-3.5">Thickness (inches)</th>
+                                <th class="py-2.5 px-3.5">Typical Use (India)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr><td class="py-2 px-3.5 font-black text-cyan-800">10 SWG</td><td class="py-2 px-3.5 font-bold">3.251 mm</td><td class="py-2 px-3.5">0.128"</td><td class="py-2 px-3.5 font-medium">Heavy fabrication</td></tr>
+                            <tr class="bg-slate-50"><td class="py-2 px-3.5 font-black text-cyan-800">12 SWG</td><td class="py-2 px-3.5 font-bold">2.641 mm</td><td class="py-2 px-3.5">0.104"</td><td class="py-2 px-3.5 font-medium">Structural components</td></tr>
+                            <tr><td class="py-2 px-3.5 font-black text-cyan-800">14 SWG</td><td class="py-2 px-3.5 font-bold">2.032 mm</td><td class="py-2 px-3.5">0.080"</td><td class="py-2 px-3.5 font-medium">General engineering</td></tr>
+                            <tr class="bg-slate-50"><td class="py-2 px-3.5 font-black text-cyan-800">16 SWG</td><td class="py-2 px-3.5 font-bold">1.626 mm</td><td class="py-2 px-3.5">0.064"</td><td class="py-2 px-3.5 font-medium">Enclosures, panels</td></tr>
+                            <tr><td class="py-2 px-3.5 font-black text-cyan-800">18 SWG</td><td class="py-2 px-3.5 font-bold">1.219 mm</td><td class="py-2 px-3.5">0.048"</td><td class="py-2 px-3.5 font-medium">Light fabrication</td></tr>
+                            <tr class="bg-slate-50"><td class="py-2 px-3.5 font-black text-cyan-800">20 SWG</td><td class="py-2 px-3.5 font-bold">0.914 mm</td><td class="py-2 px-3.5">0.036"</td><td class="py-2 px-3.5 font-medium">Ducting, covers</td></tr>
+                            <tr><td class="py-2 px-3.5 font-black text-cyan-800">22 SWG</td><td class="py-2 px-3.5 font-bold">0.711 mm</td><td class="py-2 px-3.5">0.028"</td><td class="py-2 px-3.5 font-medium">Light panels</td></tr>
+                            <tr class="bg-slate-50"><td class="py-2 px-3.5 font-black text-cyan-800">24 SWG</td><td class="py-2 px-3.5 font-bold">0.559 mm</td><td class="py-2 px-3.5">0.022"</td><td class="py-2 px-3.5 font-medium">Decorative work</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 4: TYPES OF SHEET METALS (6 MATERIALS)    -->
+        <!-- ================================================= -->
+        <section id="sec-4" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-cyan-400 flex items-center justify-center font-black text-lg">4</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">4. Types of Sheet Metals &amp; Comparison Matrix</h3>
+                        <p class="text-xs text-slate-500">HR, CR, GI, Stainless Steel, Aluminium, and Tin Plates with Table 2 synthesis</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 3–5</span>
+            </div>
+
+            <!-- 6 Material Cards with Custom Cross-Section SVGs -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+                <!-- 4.1 Hot Rolled (HR) -->
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-extrabold text-slate-900 text-base">4.1 Hot Rolled (HR) Sheet</span>
+                            <span class="text-[10px] font-bold bg-slate-200 text-slate-800 px-2 py-0.5 rounded">IS 1079</span>
+                        </div>
+                        <svg viewBox="0 0 220 65" class="w-full h-16 bg-slate-900 rounded-lg mb-3 p-1">
+                            <rect x="20" y="20" width="180" height="24" fill="#334155" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
+                            <text x="110" y="35" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="bold">ROLLED &gt;900&deg;C &bull; BLUISH-BLACK SCALY</text>
+                        </svg>
+                        <ul class="text-xs text-slate-800 space-y-1.5 leading-relaxed">
+                            <li>&bull; <strong>Mfg:</strong> Rolled above recrystallisation temp (<strong>&gt; 900&deg;C</strong>).</li>
+                            <li>&bull; <strong>Traits:</strong> Bluish-black, rough scaly surface; uncoated (corrodes rapidly); lower accuracy.</li>
+                            <li>&bull; <strong>Thickness:</strong> <strong>1.60–10.00 mm</strong>.</li>
+                            <li>&bull; <strong>Grades:</strong> <strong>HR1</strong> (commercial), <strong>HR2</strong> (drawing), <strong>HR3</strong> (deep drawing).</li>
+                            <li>&bull; <strong>Uses:</strong> General fabrication, automotive structural parts, <strong>LPG cylinders</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4.2 Cold Rolled (CR) -->
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-extrabold text-slate-900 text-base">4.2 Cold Rolled (CR) Sheet</span>
+                            <span class="text-[10px] font-bold bg-cyan-100 text-cyan-900 px-2 py-0.5 rounded">IS 513</span>
+                        </div>
+                        <svg viewBox="0 0 220 65" class="w-full h-16 bg-slate-900 rounded-lg mb-3 p-1">
+                            <rect x="20" y="22" width="180" height="20" fill="#cbd5e1" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="110" y="35" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="bold">ROOM TEMP &bull; SMOOTH BRIGHT SURFACE</text>
+                        </svg>
+                        <ul class="text-xs text-slate-800 space-y-1.5 leading-relaxed">
+                            <li>&bull; <strong>Mfg:</strong> Further rolling of HR sheets at <strong>room temperature</strong>.</li>
+                            <li>&bull; <strong>Traits:</strong> Smooth, bright surface; <strong>excellent paintability</strong>; tighter tolerances; higher strength/hardness via <strong>work hardening</strong>.</li>
+                            <li>&bull; <strong>Thickness &amp; Grades:</strong> <strong>0.25–4.00 mm</strong> (Grades <strong>CR1–CR5</strong>).</li>
+                            <li>&bull; <strong>Uses:</strong> Automotive body panels, appliances, furniture, electronic enclosures. <em>Preferred for deep drawing &amp; bending.</em></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4.3 Galvanised Iron (GI) -->
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-extrabold text-slate-900 text-base">4.3 Galvanised Iron (GI)</span>
+                            <span class="text-[10px] font-bold bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded">IS 277</span>
+                        </div>
+                        <svg viewBox="0 0 220 65" class="w-full h-16 bg-slate-900 rounded-lg mb-3 p-1">
+                            <rect x="20" y="16" width="180" height="5" fill="#34d399"/>
+                            <rect x="20" y="21" width="180" height="22" fill="#64748b"/>
+                            <rect x="20" y="43" width="180" height="5" fill="#34d399"/>
+                            <text x="110" y="35" text-anchor="middle" fill="#f8fafc" font-size="8" font-weight="bold">ZINC SACRIFICIAL ANODE (Z100–Z275)</text>
+                        </svg>
+                        <ul class="text-xs text-slate-800 space-y-1.5 leading-relaxed">
+                            <li>&bull; <strong>Mfg:</strong> Steel coated with zinc via <strong>hot-dip</strong> (spangled finish) or <strong>electro-galvanising</strong> (smoother, better paint adhesion).</li>
+                            <li>&bull; <strong>Traits:</strong> Zinc acts as a <strong>sacrificial anode</strong>; deep drawing may crack zinc layer.</li>
+                            <li>&bull; <strong>Specs:</strong> Base <strong>0.25–2.00 mm</strong>; coating <strong>Z100–Z275 g/m&sup2;</strong>.</li>
+                            <li>&bull; <strong>Uses:</strong> Roofing, cladding, ducting, HVAC, water tanks.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4.4 Stainless Steel (SS) -->
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-extrabold text-slate-900 text-base">4.4 Stainless Steel (SS)</span>
+                            <span class="text-[10px] font-bold bg-indigo-100 text-indigo-900 px-2 py-0.5 rounded">Min 10.5% Cr</span>
+                        </div>
+                        <svg viewBox="0 0 220 65" class="w-full h-16 bg-slate-900 rounded-lg mb-3 p-1">
+                            <rect x="20" y="20" width="180" height="24" fill="#94a3b8" stroke="#a5b4fc" stroke-width="2"/>
+                            <text x="110" y="35" text-anchor="middle" fill="#0f172a" font-size="8" font-weight="bold">PASSIVE OXIDE LAYER &bull; 515–620 MPa</text>
+                        </svg>
+                        <ul class="text-xs text-slate-800 space-y-1.5 leading-relaxed">
+                            <li>&bull; <strong>Alloy:</strong> Iron + <strong>min 10.5% Chromium</strong> (forms passive oxide layer). Thickness <strong>0.3–3.0 mm</strong>.</li>
+                            <li>&bull; <strong>Traits:</strong> <strong>515–620 MPa</strong> (SS 304); work-hardens (needs intermediate annealing); weldable via <strong>TIG &amp; MIG</strong>.</li>
+                            <li>&bull; <strong>Grades:</strong> <strong>SS 304</strong> (austenitic general); <strong>SS 316</strong> (+<strong>Molybdenum</strong> for marine/chemical); <strong>SS 430</strong> (ferritic, magnetic, lower cost).</li>
+                            <li>&bull; <strong>Uses:</strong> Kitchen, food machinery, chemical vessels, medical devices.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4.5 Aluminium Sheet -->
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-extrabold text-slate-900 text-base">4.5 Aluminium Sheet</span>
+                            <span class="text-[10px] font-bold bg-sky-100 text-sky-900 px-2 py-0.5 rounded">2.70 g/cm&sup3;</span>
+                        </div>
+                        <svg viewBox="0 0 220 65" class="w-full h-16 bg-slate-900 rounded-lg mb-3 p-1">
+                            <rect x="20" y="20" width="180" height="24" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="110" y="35" text-anchor="middle" fill="#0f172a" font-size="8" font-weight="bold">1/3 WEIGHT OF STEEL &bull; HIGH CONDUCTIVITY</text>
+                        </svg>
+                        <ul class="text-xs text-slate-800 space-y-1.5 leading-relaxed">
+                            <li>&bull; <strong>Traits:</strong> Density <strong>2.70 g/cm&sup3;</strong> (~1/3 of steel); natural oxide corrosion resistance; high thermal/electrical conductivity; <strong>90–130 MPa</strong> (1100).</li>
+                            <li>&bull; <strong>Alloys:</strong> <strong>1100</strong> (pure, top formability); <strong>3003</strong> (Mn alloy); <strong>5052</strong> (Mg alloy, marine); <strong>6061</strong> (heat-treatable, weldable).</li>
+                            <li>&bull; <strong>Uses:</strong> Aircraft skin, auto panels, heat exchangers, packaging.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4.6 Tin Plates -->
+                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-extrabold text-slate-900 text-base">4.6 Tin Plates</span>
+                            <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">0.5–1.5 &mu;m Sn</span>
+                        </div>
+                        <svg viewBox="0 0 220 65" class="w-full h-16 bg-slate-900 rounded-lg mb-3 p-1">
+                            <rect x="20" y="18" width="180" height="3" fill="#fde047"/>
+                            <rect x="20" y="21" width="180" height="20" fill="#64748b"/>
+                            <rect x="20" y="41" width="180" height="3" fill="#fde047"/>
+                            <text x="110" y="34" text-anchor="middle" fill="#f8fafc" font-size="8" font-weight="bold">FOOD-SAFE TIN COATING &bull; SOLDERABLE</text>
+                        </svg>
+                        <ul class="text-xs text-slate-800 space-y-1.5 leading-relaxed">
+                            <li>&bull; <strong>Mfg:</strong> Thin steel (<strong>0.15–0.50 mm</strong>) coated with <strong>0.5–1.5 &mu;m tin</strong> via electroplating or hot-dipping.</li>
+                            <li>&bull; <strong>Traits:</strong> Non-toxic, food-safe, bright finish, good <strong>solderability</strong> (limited weldability).</li>
+                            <li>&bull; <strong>Uses:</strong> Food cans, beverage containers, aerosol cans, decorative tins.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table 2: Complete Comparison Matrix -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                <div class="bg-slate-900 text-cyan-300 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider flex justify-between">
+                    <span>Table 2: Comparison of Sheet Metal Types</span>
+                    <span>PDF Page 5</span>
+                </div>
+                <table class="min-w-full text-left text-xs">
+                    <thead class="bg-slate-100 text-slate-900 uppercase border-b border-slate-200">
+                        <tr>
+                            <th class="py-2.5 px-3">Property</th>
+                            <th class="py-2.5 px-3">HR Sheet</th>
+                            <th class="py-2.5 px-3">CR Sheet</th>
+                            <th class="py-2.5 px-3">GI Sheet</th>
+                            <th class="py-2.5 px-3">SS 304</th>
+                            <th class="py-2.5 px-3">Aluminium 1100</th>
+                            <th class="py-2.5 px-3">Tin Plate</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                        <tr><td class="py-2 px-3 font-bold">Density (g/cm&sup3;)</td><td class="py-2 px-3">7.85</td><td class="py-2 px-3">7.85</td><td class="py-2 px-3">7.85</td><td class="py-2 px-3 font-semibold">7.93</td><td class="py-2 px-3 font-bold text-cyan-700">2.70</td><td class="py-2 px-3">~7.85</td></tr>
+                        <tr class="bg-slate-50"><td class="py-2 px-3 font-bold">Tensile Strength</td><td class="py-2 px-3">Moderate</td><td class="py-2 px-3">Moderate-High</td><td class="py-2 px-3">Moderate-High</td><td class="py-2 px-3 font-bold text-indigo-700">High (515–620 MPa)</td><td class="py-2 px-3 font-semibold">Low (90–130 MPa)</td><td class="py-2 px-3">Moderate</td></tr>
+                        <tr><td class="py-2 px-3 font-bold">Corrosion Res.</td><td class="py-2 px-3 text-rose-600 font-bold">Poor</td><td class="py-2 px-3 text-rose-600 font-bold">Poor</td><td class="py-2 px-3 text-emerald-700 font-semibold">Good</td><td class="py-2 px-3 text-emerald-700 font-bold">Excellent</td><td class="py-2 px-3 text-emerald-700 font-semibold">Very Good</td><td class="py-2 px-3 text-emerald-700 font-bold">Excellent</td></tr>
+                        <tr class="bg-slate-50"><td class="py-2 px-3 font-bold">Formability</td><td class="py-2 px-3">Good</td><td class="py-2 px-3 text-cyan-700 font-bold">Excellent</td><td class="py-2 px-3">Good</td><td class="py-2 px-3">Good</td><td class="py-2 px-3 text-cyan-700 font-bold">Excellent</td><td class="py-2 px-3">Good</td></tr>
+                        <tr><td class="py-2 px-3 font-bold">Weldability</td><td class="py-2 px-3">Good</td><td class="py-2 px-3 text-emerald-700 font-bold">Excellent</td><td class="py-2 px-3">Good</td><td class="py-2 px-3">Good</td><td class="py-2 px-3">Good</td><td class="py-2 px-3 text-amber-700 font-bold">Limited</td></tr>
+                        <tr class="bg-slate-50"><td class="py-2 px-3 font-bold">Relative Cost</td><td class="py-2 px-3 font-semibold">Low</td><td class="py-2 px-3">Low-Med</td><td class="py-2 px-3">Medium</td><td class="py-2 px-3 text-rose-700 font-bold">High</td><td class="py-2 px-3">Medium-High</td><td class="py-2 px-3">Medium</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 5: SHEET METAL OPERATIONS                 -->
+        <!-- ================================================= -->
+        <section id="sec-5" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-cyan-400 flex items-center justify-center font-black text-lg">5</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">5. Sheet Metal Operations</h3>
+                        <p class="text-xs text-slate-500">Shearing, Blanking vs. Punching (Piercing), Bending, and Table 3 Summary</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 5–6</span>
+            </div>
+
+            <!-- Visual SVG Diagram: Blanking vs Punching (Washer Example) & Bending Stress -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- SVG 1: Blanking vs Punching -->
+                <div class="bg-slate-950 text-white rounded-2xl p-5 border border-slate-800">
+                    <div class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-3 text-center">
+                        Key Exam Distinction: Blanking vs. Punching (Washer Example)
+                    </div>
+                    <svg viewBox="0 0 360 150" class="w-full h-auto">
+                        <!-- Left: Blanking -->
+                        <rect x="20" y="25" width="135" height="80" rx="6" fill="#334155" stroke="#94a3b8" stroke-dasharray="4 3"/>
+                        <circle cx="87" cy="65" r="28" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/>
+                        <text x="87" y="68" text-anchor="middle" fill="#082f49" font-size="9" font-weight="bold">BLANK (Product)</text>
+                        <text x="87" y="18" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="bold">1. BLANKING</text>
+                        <text x="87" y="122" text-anchor="middle" fill="#94a3b8" font-size="8.5">Outer Sheet = Scrap</text>
+                        <text x="87" y="135" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-weight="bold">Cut-Out Disc = Product</text>
+
+                        <!-- Divider -->
+                        <line x1="180" y1="15" x2="180" y2="140" stroke="#475569" stroke-width="1.5"/>
+
+                        <!-- Right: Punching (Piercing) -->
+                        <circle cx="270" cy="65" r="34" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+                        <circle cx="270" cy="65" r="14" fill="#0f172a" stroke="#f43f5e" stroke-width="2" stroke-dasharray="3 2"/>
+                        <text x="270" y="68" text-anchor="middle" fill="#fda4af" font-size="8" font-weight="bold">SLUG</text>
+                        <text x="270" y="18" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="bold">2. PUNCHING (PIERCING)</text>
+                        <text x="270" y="122" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-weight="bold">Holed Washer = Product</text>
+                        <text x="270" y="135" text-anchor="middle" fill="#fda4af" font-size="8.5">Cut-Out Slug = Discarded Scrap</text>
+                    </svg>
+                </div>
+
+                <!-- SVG 2: Bending Mechanics (Tension Outside, Compression Inside, Neutral Plane) -->
+                <div class="bg-slate-950 text-white rounded-2xl p-5 border border-slate-800">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3 text-center">
+                        Bending Mechanics: V-Bending &amp; Stress Distribution
+                    </div>
+                    <svg viewBox="0 0 360 150" class="w-full h-auto">
+                        <!-- V-Die -->
+                        <polygon points="75,70 135,70 180,122 225,70 285,70 285,135 75,135" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+                        <!-- Bent Sheet -->
+                        <polyline points="90,62 180,112 270,62" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linejoin="round"/>
+                        <!-- Neutral Plane -->
+                        <polyline points="90,62 180,112 270,62" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="4 3"/>
+                        <!-- V-Punch -->
+                        <polygon points="150,15 210,15 180,104" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.5"/>
+                        <text x="180" y="12" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="bold">V-Punch</text>
+                        <text x="72" y="55" fill="#fde047" font-size="8.5" font-weight="bold">Inside: Compression</text>
+                        <text x="225" y="112" fill="#38bdf8" font-size="8.5" font-weight="bold">Outside: Tension</text>
+                        <text x="180" y="146" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="bold">White Dashed Line = Neutral Plane (No Strain)</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 4 Operations Detailed Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 text-xs">
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                    <strong class="text-slate-950 text-sm block mb-1">5.1 Shearing (Straight-Line Cutting)</strong>
+                    <p class="text-slate-800 leading-relaxed">
+                        Cutting sheet metal along a straight line between a <strong>stationary lower blade (die)</strong> and a <strong>moving upper blade (punch)</strong> offset by <strong>5–10% clearance</strong>. Metal fails in <strong>shear stress</strong>. Performed on a <strong>power shear (guillotine shear)</strong> to cut large sheets into smaller sections.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                    <strong class="text-slate-950 text-sm block mb-1">5.2 Blanking vs. 5.3 Punching (Piercing)</strong>
+                    <p class="text-slate-800 leading-relaxed">
+                        <strong>Blanking:</strong> Closed-outline cutting in a single step where the cut-out piece (<strong>blank</strong>) is the desired product and surrounding sheet is scrap.<br>
+                        <strong>Punching (Piercing):</strong> Hole-making where the cut-out piece (<strong>slug</strong>) falls through the die as scrap, and the remaining holed sheet is the product.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 md:col-span-2">
+                    <strong class="text-slate-950 text-sm block mb-1">5.4 Bending (V-Bending, Edge Bending, U-Bending)</strong>
+                    <p class="text-slate-800 leading-relaxed">
+                        Straining metal around a straight axis to form an angle and <strong>increase stiffness without adding material</strong>. Outside of neutral plane = <strong>tension</strong>; inside = <strong>compression</strong>. Types: <strong>V-bending</strong>, <strong>Edge bending</strong> (sheet clamped and bent over die edge), and <strong>U-bending</strong>. Performed on a <strong>press brake</strong> (suitable for low-volume production with simple tooling).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Table 3 Summary -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="min-w-full text-left text-xs">
+                    <thead class="bg-slate-900 text-cyan-300 uppercase">
+                        <tr>
+                            <th class="py-2.5 px-4">Operation</th>
+                            <th class="py-2.5 px-4">Nature</th>
+                            <th class="py-2.5 px-4">Product</th>
+                            <th class="py-2.5 px-4">Scrap</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                        <tr><td class="py-2 px-4 font-bold">Shearing</td><td class="py-2 px-4">Straight-line cutting</td><td class="py-2 px-4">Smaller sheets</td><td class="py-2 px-4">Trimmings</td></tr>
+                        <tr class="bg-slate-50"><td class="py-2 px-4 font-bold">Blanking</td><td class="py-2 px-4">Closed-outline cutting</td><td class="py-2 px-4 font-bold text-cyan-800">The blank</td><td class="py-2 px-4">Surrounding sheet</td></tr>
+                        <tr><td class="py-2 px-4 font-bold">Punching</td><td class="py-2 px-4">Hole-making</td><td class="py-2 px-4 font-bold text-emerald-700">The holed sheet</td><td class="py-2 px-4 font-bold text-rose-700">The slug</td></tr>
+                        <tr class="bg-slate-50"><td class="py-2 px-4 font-bold">Bending</td><td class="py-2 px-4">Forming around an axis</td><td class="py-2 px-4">Bent part</td><td class="py-2 px-4 font-bold">None</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 6: 17 IMPORTANT TERMS & CALCULATOR        -->
+        <!-- ================================================= -->
+        <section id="sec-6" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-cyan-400 flex items-center justify-center font-black text-lg">6</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">6. Important Terms in Sheet Metal Practice (6.1 – 6.17)</h3>
+                        <p class="text-xs text-slate-500">Clearance, Springback vs. Spring-Go, Bend Allowance Formula, Deep Drawing, Hemming &amp; Notching</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 6–9</span>
+            </div>
+
+            <!-- Visual SVG Diagram: Springback vs Spring-Go & Neutral Axis / Bend Allowance -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- SVG 1: Springback vs Spring-Go -->
+                <div class="bg-slate-950 text-white rounded-2xl p-5 border border-slate-800">
+                    <div class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-3 text-center">
+                        6.2 Springback vs. 6.3 Spring-Go After Unloading
+                    </div>
+                    <svg viewBox="0 0 360 150" class="w-full h-auto">
+                        <!-- Springback -->
+                        <polyline points="40,40 95,105 150,40" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="4 3"/>
+                        <polyline points="25,52 95,105 165,52" fill="none" stroke="#f59e0b" stroke-width="4"/>
+                        <text x="95" y="20" text-anchor="middle" fill="#fde047" font-size="10" font-weight="bold">SPRINGBACK ("Opens Up")</text>
+                        <text x="95" y="126" text-anchor="middle" fill="#cbd5e1" font-size="8.5">Final bend angle &lt; tooling angle</text>
+                        <text x="95" y="139" text-anchor="middle" fill="#fde68a" font-size="8">Fix: Over-bending or Coining</text>
+
+                        <line x1="180" y1="15" x2="180" y2="140" stroke="#475569" stroke-width="1.5"/>
+
+                        <!-- Spring-Go -->
+                        <polyline points="210,50 270,105 330,50" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="4 3"/>
+                        <polyline points="225,38 270,105 315,38" fill="none" stroke="#38bdf8" stroke-width="4"/>
+                        <text x="270" y="20" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="bold">SPRING-GO ("Closes In")</text>
+                        <text x="270" y="126" text-anchor="middle" fill="#cbd5e1" font-size="8.5">Final bend angle &gt; tooling angle</text>
+                        <text x="270" y="139" text-anchor="middle" fill="#bae6fd" font-size="8">Cause: Small clearance &amp; small radius</text>
+                    </svg>
+                </div>
+
+                <!-- SVG 2: Bend Allowance & K-Factor + Interactive Calculator -->
+                <div class="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+                            6.4 Bend Allowance (BA) &amp; 6.7 K-Factor Formula (Page 7)
+                        </div>
+                        <div class="font-mono text-sm bg-slate-950 p-3 rounded-xl border border-cyan-500/40 text-cyan-300 text-center mb-2">
+                            BA = &theta; &times; (R + K &times; T)
+                        </div>
+                        <p class="text-[11px] text-slate-300 mb-3">
+                            <strong>&theta;</strong> = bend angle (radians) &bull; <strong>R</strong> = inside bend radius &bull; <strong>K</strong> = K-factor (<strong>0.3–0.5</strong>) &bull; <strong>T</strong> = sheet thickness.
+                        </p>
+                    </div>
+                    <!-- Interactive Calculator -->
+                    <div class="bg-slate-950/90 p-3 rounded-xl border border-slate-700 text-xs">
+                        <div class="font-bold text-amber-300 mb-2"><i class="fa-solid fa-calculator mr-1"></i>Interactive Bend Allowance Calculator</div>
+                        <div class="grid grid-cols-4 gap-2 mb-2">
+                            <div>
+                                <label class="block text-[10px] text-slate-400">Angle (&deg;)</label>
+                                <input id="ba-deg" type="number" value="90" oninput="calcBA()" class="w-full p-1.5 rounded bg-slate-800 border border-slate-600 text-white font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400">Radius R (mm)</label>
+                                <input id="ba-r" type="number" step="0.1" value="3.0" oninput="calcBA()" class="w-full p-1.5 rounded bg-slate-800 border border-slate-600 text-white font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400">K-Factor</label>
+                                <input id="ba-k" type="number" step="0.05" value="0.40" oninput="calcBA()" class="w-full p-1.5 rounded bg-slate-800 border border-slate-600 text-white font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400">Thick T (mm)</label>
+                                <input id="ba-t" type="number" step="0.1" value="2.0" oninput="calcBA()" class="w-full p-1.5 rounded bg-slate-800 border border-slate-600 text-white font-bold">
+                            </div>
+                        </div>
+                        <div id="ba-out" class="text-center font-mono text-cyan-300 font-bold text-xs pt-1">
+                            &theta; = 1.5708 rad &rarr; BA = 5.969 mm
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All 17 Terms Structured Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <strong class="text-slate-950 block mb-1">6.1 Clearance (5–10% for Steel)</strong>
+                    Gap between punch and die. <strong>Too small:</strong> rapid punch wear &amp; rough edges. <strong>Too large:</strong> sheet pulled into die instead of clean shear. In bending, small clearance &rarr; spring-go; large clearance &rarr; springback.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <strong class="text-slate-950 block mb-1">6.2 Springback</strong>
+                    Elastic recovery after bending load removal (bend opens up; final bend angle &lt; tooling angle). Increases with <strong>thin sheets, larger punch radius, higher strength, and larger clearance</strong>. Fixed by <strong>over-bending</strong> or <strong>coining</strong>.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <strong class="text-slate-950 block mb-1">6.3 Spring-Go</strong>
+                    Opposite of springback: final bend angle becomes <strong>larger than original angle</strong> after unloading. Occurs with <strong>small punch-die clearance</strong> and <strong>small punch corner radius</strong>.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <strong class="text-slate-950 block mb-1">6.5 Bend Deduction (BD)</strong>
+                    Difference between the sum of outside dimensions of the bent part and the flat blank length. Used to calculate the flat pattern from finished part dimensions.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <strong class="text-slate-950 block mb-1">6.6 Neutral Axis &amp; 6.7 K-Factor</strong>
+                    <strong>Neutral Axis:</strong> Imaginary line within thickness experiencing zero stretch/compression. <strong>K-Factor:</strong> Ratio of neutral axis distance from inside surface to sheet thickness (typically <strong>0.3–0.5</strong>).
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <strong class="text-slate-950 block mb-1">6.8 Slug, 6.9 Blank &amp; 6.10 Burr</strong>
+                    <strong>Slug:</strong> Punched-out scrap discarded through die. <strong>Blank:</strong> Cut-out desired workpiece. <strong>Burr:</strong> Sharp rough edge after cutting; removed via <strong>deburring (filing, grinding, or tumbling)</strong>.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <strong class="text-slate-950 block mb-1">6.11 Die &amp; Punch / 6.12 Press Brake</strong>
+                    <strong>Die:</strong> Stationary cavity component. <strong>Punch:</strong> Moving force component. <strong>Press Brake:</strong> Machine using long dies in mechanical/hydraulic press for low-volume bending.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <strong class="text-slate-950 block mb-1">6.13 Power Shear &amp; 6.14 Stamping Press</strong>
+                    <strong>Power (Guillotine) Shear:</strong> Clamps sheet on stationary bed while moving upper blade shears straight lines. <strong>Stamping Press:</strong> Applies force to punch for cutting/forming stampings.
+                </div>
+                <div class="p-3.5 rounded-xl border border-cyan-200 bg-cyan-50/60">
+                    <strong class="text-slate-950 block mb-1">6.15 Deep Drawing, 6.16 Hemming &amp; 6.17 Notching</strong>
+                    <strong>Deep Drawing:</strong> Pushes flat blank into die cavity for hollow cups/pots/tumblers/kitchen sinks. <strong>Hemming:</strong> Folds edge back over itself to remove sharp edges &amp; boost stiffness. <strong>Notching:</strong> Removes small edge piece/recess before bending/assembly.
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 7: SUMMARY & TROUBLESHOOTING              -->
+        <!-- ================================================= -->
+        <section id="sec-7" class="bg-slate-900 text-white rounded-2xl shadow-md border border-slate-800 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-4">
+                <h3 class="text-xl font-extrabold text-cyan-400"><i class="fa-solid fa-clipboard-check mr-2"></i>7. Summary &amp; Production Troubleshooting</h3>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Page 9</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Mastery of sheet metal specifications (mm vs. reverse SWG scale), sheet materials (HR, CR, GI, SS, Al, Tin Plate), operations (shearing, blanking, punching, bending, deep drawing), and terminology (clearance, neutral axis, K-factor, bend allowance) enables engineers to design accurate components, select optimal materials, and troubleshoot production defects including <span class="text-amber-300 font-bold">excessive springback, burr formation, and premature tool wear</span>.
+            </p>
+        </section>
     </main>
 
-    <footer style="margin-top:auto;border-top:1px solid rgba(148,163,184,0.28);padding:0.85rem 1.25rem;font-family:Inter,system-ui,sans-serif;font-size:0.75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;opacity:0.88;">
-        <span><strong>Compendium of Heritage</strong> &middot; An Unofficial Library for HITK</span>
-        <span style="margin-left:auto;text-align:right;">Made by <strong>Subhrajyoti Sarkar</strong> (aka Nil/azureblu) &middot; 1st Yr IT Student at HITK</span>
-    </footer>
+    <!-- ===================================================================== -->
+    <!-- TAB 2: INTERACTIVE 150-QUESTION QUIZ + SUB-TOPIC OVERVIEW SIDEBAR     -->
+    <!-- ===================================================================== -->
+    <main id="view-quiz" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT/CENTER COLUMN (8 Cols): Active Question Card -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+
+                <!-- Top Stats & Controls Bar -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-slate-500">Current Progress</div>
+                            <div id="quiz-progress-label" class="text-base sm:text-lg font-extrabold text-slate-900">Question 1 of 150</div>
+                        </div>
+                        <div class="h-8 w-px bg-slate-200"></div>
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-slate-500">Score</div>
+                            <div id="quiz-score-label" class="text-base sm:text-lg font-extrabold text-emerald-700">0 Correct (0%)</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset Quiz</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Question Card -->
+                <div class="bg-white rounded-2xl shadow-lg border-t-8 border-cyan-600 border-x border-b border-slate-200 p-5 sm:p-6 md:p-8 relative">
+
+                    <!-- Chapter / Sub-topic Badges + Info Button -->
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="q-chapter-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 text-cyan-300">
+                                1. Introduction
+                            </span>
+                            <span id="q-subtopic-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-50 text-cyan-900 border border-cyan-200">
+                                1.1 Overview
+                            </span>
+                        </div>
+
+                        <!-- Info Button (Shows PDF Page Citation) -->
+                        <div class="relative">
+                            <button id="info-btn" onclick="toggleInfoPopover()" class="px-3 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-300 text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                                <i class="fa-solid fa-circle-info text-cyan-600 text-sm"></i>
+                                <span>PDF Page Info</span>
+                            </button>
+
+                            <!-- Popover Card -->
+                            <div id="info-popover" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-slate-950 text-white rounded-2xl shadow-2xl p-4 z-30 border border-cyan-500/40 animate-fade">
+                                <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2.5">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-pdf"></i> PDF Reference
+                                    </span>
+                                    <button onclick="toggleInfoPopover()" class="text-slate-400 hover:text-white text-xs">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                                <div class="space-y-1.5 text-xs">
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-400">Chapter:</span>
+                                        <span id="info-chapter" class="font-bold text-white text-right">1. Introduction</span>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-400">Topic:</span>
+                                        <span id="info-subtopic" class="font-bold text-cyan-300 text-right">1.1 Overview</span>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-400">PDF Location:</span>
+                                        <span id="info-location" class="font-extrabold bg-cyan-500 text-slate-950 px-2 py-0.5 rounded">Page 1</span>
+                                    </div>
+                                    <div class="pt-2 mt-2 border-t border-slate-800">
+                                        <button onclick="jumpToNotesSection()" class="w-full py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1.5">
+                                            <i class="fa-solid fa-book-open"></i>
+                                            <span>Open Section in Study Notes</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <h2 id="q-text" class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-950 leading-snug mb-6">
+                        Loading question...
+                    </h2>
+
+                    <!-- Options Container -->
+                    <div id="q-options" class="space-y-3 mb-6"></div>
+
+                    <!-- Explanation Box -->
+                    <div id="q-explanation-box" class="hidden rounded-xl p-4 mb-6 border-l-4 animate-fade">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h4 id="q-feedback-title" class="font-extrabold text-sm"></h4>
+                            <span id="q-explanation-citation" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-slate-900 border border-slate-300"></span>
+                        </div>
+                        <p id="q-explanation-text" class="text-sm text-slate-900 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Bottom Navigation Buttons -->
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100 gap-2">
+                        <button id="btn-prev" onclick="prevQuestion()" class="px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm border border-slate-300 text-slate-800 hover:bg-slate-100 transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Previous</span>
+                        </button>
+                        <span class="text-xs text-slate-400 hidden sm:inline">Keys: <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-semibold">A–D</kbd> &amp; <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-semibold">&larr;/&rarr;</kbd></span>
+                        <button id="btn-next" onclick="nextQuestion()" class="px-5 sm:px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900 hover:bg-slate-950 text-cyan-400 shadow-md transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <span>Next Question</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR (4 Cols): Question Overview Divided by Chapter -->
+            <aside class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden lg:sticky lg:top-[76px]">
+                <div class="bg-slate-900 text-white p-4 border-b-2 border-cyan-500">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-extrabold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-table-cells text-cyan-400"></i>
+                            <span>Question Overview (150)</span>
+                        </h3>
+                        <span id="sidebar-answered-count" class="text-xs font-bold text-cyan-300">0/150 Answered</span>
+                    </div>
+                    <!-- Legend -->
+                    <div class="flex items-center gap-3 mt-2.5 text-[11px] text-slate-300">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Correct</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Wrong</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> Current</span>
+                    </div>
+                </div>
+
+                <!-- Scrollable Chapter Grid Container -->
+                <div id="sidebar-topics-container" class="p-4 max-h-[65vh] overflow-y-auto custom-scroll space-y-4 bg-slate-50/60">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETE 150-QUESTION DATASET & INTERACTIVE APPLICATION LOGIC         -->
+    <!-- ===================================================================== -->
+    <script>
+        // Helper to clean LaTeX math wrappers into crisp HTML/Unicode text
+        function cleanMath(str) {
+            return str
+                .replace(/\\text\{([^}]*)\}/g, '$1')
+                .replace(/\\times/g, '×')
+                .replace(/\\approx/g, '≈')
+                .replace(/\\sim/g, '~')
+                .replace(/\\mu/g, 'μ')
+                .replace(/\\theta/g, 'θ')
+                .replace(/\^\\circ/g, '°')
+                .replace(/\^2/g, '²')
+                .replace(/\^3/g, '³')
+                .replace(/--/g, '–')
+                .replace(/\$/g, '');
+        }
+
+        // Complete 150 Questions from sheet_metal_practice_ultra_mega_anki_deck_150_questions.txt
+        const rawQuestions = [
+            // 1. Introduction (Q1 - Q11)
+            [1, "What does the term \"sheet metal\" refer to?", ["A) Thick cast metal blocks", "B) Thin, flat pieces of metal formed into various shapes", "C) Molten alloys poured into sand moulds", "D) Extruded cylindrical metal rods"], "B", "Sheet metal refers to thin, flat pieces of metal that are formed into various shapes through cutting, bending, and drawing operations.", "1. Introduction", "1.1 Definition", 1, "sec-1"],
+            [2, "Through which three primary operations are thin, flat pieces of sheet metal formed into various shapes?", ["A) Casting, forging, and welding", "B) Cutting, bending, and drawing", "C) Turning, milling, and drilling", "D) Grinding, lapping, and honing"], "B", "Sheet metal is formed into various shapes through cutting, bending, and drawing operations.", "1. Introduction", "1.1 Definition", 1, "sec-1"],
+            [3, "Which two broad categories of operations are encompassed by sheet metalworking?", ["A) Casting and machining", "B) Cutting and forming", "C) Soldering and brazing", "D) Heat treating and quenching"], "B", "Sheet metalworking encompasses both cutting and forming operations performed on relatively thin sheets.", "1. Introduction", "1.1 Definition", 1, "sec-1"],
+            [4, "What is the typical thickness range of metal classified as sheet metal?", ["A) 0.05 mm to 0.3 mm", "B) 0.4 mm to 6 mm", "C) 6 mm to 25 mm", "D) 10 mm to 50 mm"], "B", "Sheet metalworking is performed on relatively thin sheets, typically with thickness ranging from 0.4 mm to 6 mm.", "1. Introduction", "1.1 Thickness Rule", 1, "sec-1"],
+            [5, "How are metal sections thicker than 6 mm generally classified?", ["A) Foils", "B) Strips", "C) Plates", "D) Slugs"], "C", "Thicker sections beyond the sheet range (> 6 mm) are generally classified as plates rather than sheets.", "1. Introduction", "1.1 Thickness Rule", 1, "sec-1"],
+            [6, "Which combination of properties characterizes sheet metal parts?", ["A) Low strength, rough finish, and high cost", "B) High strength, good dimensional tolerances, good surface finish, and relatively low cost", "C) High porosity, low tolerances, and heavy weight", "D) Extreme brittleness and poor weldability"], "B", "Sheet metal parts are characterised by high strength, good dimensional tolerances, good surface finish, and relatively low cost.", "1. Introduction", "1.2 Properties", 1, "sec-1"],
+            [7, "Which of the following transportation products heavily relies on sheet metal parts?", ["A) Automobile and truck bodies, aircraft, and railway cars", "B) Cast iron railway tracks only", "C) Wooden ship hulls", "D) Concrete bridge girders"], "A", "Sheet metal parts are indispensable in products such as automobile and truck bodies, aircraft, and railway cars.", "1. Introduction", "1.2 Applications", 1, "sec-1"],
+            [8, "Which of the following consumer and industrial products are listed as applications of sheet metal?", ["A) Farm and construction equipment, appliances, office furniture, and electronic enclosures", "B) Brick masonry and glass windows", "C) Ceramic insulators and rubber hoses", "D) Timber beams and plywood panels"], "A", "Commercial applications include farm and construction equipment, appliances, office furniture, and electronic enclosures.", "1. Introduction", "1.2 Applications", 1, "sec-1"],
+            [9, "What are the machine tools called on which most sheet metal operations are performed?", ["A) Centre lathes", "B) Stamping presses", "C) Vertical milling machines", "D) Muffle furnaces"], "B", "Most sheet metal operations are performed on machine tools called stamping presses.", "1. Introduction", "1.3 Pressworking", 1, "sec-1"],
+            [10, "What are the finished products produced on stamping presses called?", ["A) Castings", "B) Forgings", "C) Stampings", "D) Extrusions"], "C", "The products made on stamping presses are called stampings.", "1. Introduction", "1.3 Pressworking", 1, "sec-1"],
+            [11, "What is the tooling used in a stamping press known as?", ["A) Cope and drag", "B) Punch and die set", "C) Tap and wrench", "D) Spindle and chuck"], "B", "The tooling used in sheet metal operations is known as a punch and die set.", "1. Introduction", "1.3 Pressworking", 1, "sec-1"],
+
+            // 2. Specification & Indian Standards (Q12 - Q29)
+            [12, "By which three primary parameters is sheet metal specified?", ["A) Colour, density, and hardness", "B) Thickness, material type, and dimensions (length × width)", "C) Melting point, conductivity, and grain size", "D) Cost, vendor name, and batch number"], "B", "Sheet metal is specified by three primary parameters: thickness, material type, and dimensions (length × width).", "2. Specifications & IS", "2.0 Primary Parameters", 1, "sec-2"],
+            [13, "Which of the three specification parameters is considered the most critical for sheet metal?", ["A) Length", "B) Width", "C) Thickness", "D) Surface colour"], "C", "Thickness is the most critical specification for sheet metal.", "2. Specifications & IS", "2.1 Thickness", 1, "sec-2"],
+            [14, "Why is thickness the most critical specification in sheet metalworking?", ["A) It determines the corrosion rate only", "B) It directly influences strength, formability, weight, and the required cutting force", "C) It controls the electrical conductivity only", "D) It determines the melting temperature of the alloy"], "B", "Thickness directly influences strength, formability, weight, and the required cutting force.", "2. Specifications & IS", "2.1 Thickness", 1, "sec-2"],
+            [15, "What are the two ways sheet metal thickness can be specified?", ["A) Weight per meter and volume", "B) Direct measurement (mm or inches) and gauge number", "C) Brinell hardness and Rockwell number", "D) Surface roughness and density"], "B", "Thickness can be specified by direct measurement in millimetres (mm) or inches, or by a gauge number.", "2. Specifications & IS", "2.1 Thickness", 1, "sec-2"],
+            [16, "Which method of specifying thickness is increasingly preferred in modern engineering practice and is the standard in Indian Standards (IS)?", ["A) Traditional gauge number", "B) Direct measurement in millimetres (mm) or inches", "C) Visual estimation", "D) Pounds per square inch"], "B", "Direct measurement in millimetres (mm) or inches is increasingly preferred in modern engineering practice and is the standard in Indian Standards (IS).", "2. Specifications & IS", "2.1 Thickness", 1, "sec-2"],
+            [17, "How is a \"gauge number\" described as a thickness measurement system?", ["A) A modern linear SI unit", "B) A traditional, non-linear measure", "C) A logarithmic density scale", "D) A metric tensile strength code"], "B", "A gauge number is described as a traditional, non-linear measure of sheet metal thickness.", "2. Specifications & IS", "2.1 Thickness", 1, "sec-2"],
+            [18, "Which gauge system is widely used in the UK and India?", ["A) US Standard Gauge (USG)", "B) Standard Wire Gauge (SWG)", "C) American Wire Gauge (AWG)", "D) Metric Sheet Gauge (MSG)"], "B", "In the UK and India, the Standard Wire Gauge (SWG) system is widely used.", "2. Specifications & IS", "2.1 Thickness", 1, "sec-2"],
+            [19, "Which two gauge systems are commonly used in the United States?", ["A) SWG and IS 1730", "B) US Standard Gauge (USG) and Birmingham Wire Gauge (BWG)", "C) DIN and ISO Gauge", "D) British Imperial Gauge and JIS"], "B", "In the US, the US Standard Gauge (USG) and Birmingham Wire Gauge (BWG) are common.", "2. Specifications & IS", "2.1 Thickness", 1, "sec-2"],
+            [20, "Which Indian Standard defines the preferred dimensions for ordering and supply of steel plates, sheets, strips, and flats?", ["A) IS 513", "B) IS 1730 1989", "C) IS 277", "D) IS 2062"], "B", "The preferred dimensions for ordering and supply of steel plates, sheets, strips, and flats in India are defined by IS 1730 1989.", "2. Specifications & IS", "2.2 Dimensional Standards", 1, "sec-2"],
+            [21, "Under IS 1730 1989, what is the range of nominal thicknesses in the preferred series?", ["A) 0.10 mm to 10 mm", "B) 0.50 mm to 160 mm", "C) 1.00 mm to 50 mm", "D) 0.40 mm to 6 mm"], "B", "Under IS 1730 1989, nominal thicknesses range from 0.50 mm to 160 mm in a preferred series.", "2. Specifications & IS", "2.2 Dimensional Standards", 1, "sec-2"],
+            [22, "Which set of values represents the standard sheet widths specified in India under IS 1730?", ["A) 500, 800, 1100, 1400 mm", "B) 750, 1000, 1250, 1500, and 2000 mm", "C) 600, 900, 1200, 1800 mm", "D) 100, 200, 300, 400 mm"], "B", "Standard sheet widths include 750, 1000, 1250, 1500, and 2000 mm.", "2. Specifications & IS", "2.2 Dimensional Standards", 1, "sec-2"],
+            [23, "Which set of values represents the standard sheet lengths specified in India under IS 1730?", ["A) 1000, 1500, 3000, 4000 mm", "B) 1250, 2000, 2500, 5000, and 6000 mm", "C) 750, 1000, 1250, 1500 mm", "D) 2000, 4000, 8000, 10000 mm"], "B", "Standard sheet lengths include 1250, 2000, 2500, 5000, and 6000 mm.", "2. Specifications & IS", "2.2 Dimensional Standards", 1, "sec-2"],
+            [24, "Which Indian Standard governs Cold Rolled (CR) steel sheets?", ["A) IS 513", "B) IS 1079", "C) IS 277", "D) IS 2062"], "A", "CR sheet is governed by IS 513.", "2. Specifications & IS", "2.3 Material Standards", 2, "sec-2"],
+            [25, "What grades and thickness range are specified for CR sheets under IS 513?", ["A) Grades HR1-HR3; thickness 1.60–10.00 mm", "B) Grades CR1-CR5; thickness 0.25–4.00 mm", "C) Grades Z100-Z275; thickness 0.25–2.00 mm", "D) Grades SS304-SS430; thickness 0.30–3.00 mm"], "B", "IS 513 covers CR sheet grades CR1-CR5 with thickness 0.25–4.00 mm.", "2. Specifications & IS", "2.3 Material Standards", 2, "sec-2"],
+            [26, "Which Indian Standard governs Hot Rolled (HR) steel sheets?", ["A) IS 513", "B) IS 1079", "C) IS 277", "D) IS 2062"], "B", "HR sheet is governed by IS 1079 (thickness 1.60–10.00 mm).", "2. Specifications & IS", "2.3 Material Standards", 2, "sec-2"],
+            [27, "Which Indian Standard governs Galvanised Iron (GI) sheets?", ["A) IS 513", "B) IS 1079", "C) IS 277", "D) IS 2062"], "C", "GI sheet is governed by IS 277.", "2. Specifications & IS", "2.3 Material Standards", 2, "sec-2"],
+            [28, "What base metal thickness and zinc coating classes are specified for GI sheets under IS 277?", ["A) Thickness 0.25–2.00 mm; zinc coating classes Z100-Z275", "B) Thickness 1.60–10.00 mm; zinc coating classes Z50-Z100", "C) Thickness 0.15–0.50 mm; zinc coating classes Z300-Z500", "D) Thickness 0.25–4.00 mm; zinc coating classes CR1-CR5"], "A", "IS 277 specifies GI sheet base metal thickness of 0.25–2.00 mm and zinc coating classes Z100-Z275.", "2. Specifications & IS", "2.3 Material Standards", 2, "sec-2"],
+            [29, "Which Indian Standard governs structural steel?", ["A) IS 513", "B) IS 1079", "C) IS 277", "D) IS 2062"], "D", "Structural steel is governed by IS 2062.", "2. Specifications & IS", "2.3 Material Standards", 2, "sec-2"],
+
+            // 3. Standard Wire Gauge (Q30 - Q49)
+            [30, "What is the alternative full name for Standard Wire Gauge (SWG)?", ["A) British Imperial Standard Wire Gauge", "B) European Metric Sheet Gauge", "C) Birmingham Steel Wire Gauge", "D) Indian Standard Sheet Gauge"], "A", "The Standard Wire Gauge (SWG) is also known as the British Imperial Standard Wire Gauge.", "3. SWG Scale", "3.1 Definition & Origin", 2, "sec-3"],
+            [31, "Where did the Standard Wire Gauge (SWG) measurement system originate?", ["A) The American automotive industry", "B) The British wire and sheet metal industry", "C) The German steel rolling industry", "D) The Indian railway industry"], "B", "SWG originated in the British wire and sheet metal industry.", "3. SWG Scale", "3.1 Definition & Origin", 2, "sec-3"],
+            [32, "In which four countries is SWG specifically noted as still being widely used?", ["A) USA, Canada, Mexico, and Brazil", "B) UK, India, Australia, and New Zealand", "C) Germany, France, Italy, and Spain", "D) Japan, China, Korea, and Singapore"], "B", "SWG is still widely used in the UK, India, Australia, and New Zealand.", "3. SWG Scale", "3.1 Definition & Origin", 2, "sec-3"],
+            [33, "Besides sheet metal thickness, what other dimension is SWG widely used to specify?", ["A) Bolt thread pitch", "B) Tube wall thickness", "C) Casting shrinkage allowance", "D) Weld bead width"], "B", "SWG is widely used for specifying sheet metal and tube wall thickness.", "3. SWG Scale", "3.1 Definition & Origin", 2, "sec-3"],
+            [34, "Why is the SWG system described as a \"reverse scale\"?", ["A) It measures from right to left on a ruler", "B) A higher SWG number indicates a thinner sheet", "C) A higher SWG number indicates a thicker sheet", "D) Negative numbers represent thicker plates"], "B", "In a reverse scale, a higher SWG number indicates a thinner sheet.", "3. SWG Scale", "3.2 Reverse Scale", 2, "sec-3"],
+            [35, "In the text's example of the reverse SWG scale, what approximate thicknesses correspond to 10 SWG and 30 SWG?", ["A) 10 SWG ≈ 0.32 mm; 30 SWG ≈ 3.25 mm", "B) 10 SWG ≈ 3.25 mm; 30 SWG ≈ 0.32 mm", "C) 10 SWG ≈ 10 mm; 30 SWG ≈ 30 mm", "D) 10 SWG ≈ 1.62 mm; 30 SWG ≈ 0.56 mm"], "B", "10 SWG is approximately 3.25 mm, while 30 SWG is approximately 0.32 mm.", "3. SWG Scale", "3.2 Reverse Scale", 2, "sec-3"],
+            [36, "What is the complete range of the SWG scale from thickest to thinnest?", ["A) 1 (thickest) to 100 (thinnest)", "B) 7/0 (thickest) to 50 (thinnest)", "C) 0 (thickest) to 30 (thinnest)", "D) 10 (thickest) to 50 (thinnest)"], "B", "The SWG scale ranges from 7/0 (thickest) to 50 (thinnest).", "3. SWG Scale", "3.2 Reverse Scale", 2, "sec-3"],
+            [37, "Between which SWG numbers do common engineering values typically fall?", ["A) Between 7/0 and 8 SWG", "B) Between 10 and 30 SWG", "C) Between 30 and 50 SWG", "D) Between 1 and 10 SWG"], "B", "Common engineering values fall between 10 and 30 SWG.", "3. SWG Scale", "3.2 Reverse Scale", 2, "sec-3"],
+            [38, "According to the SWG Conversion Table, what is the thickness of 10 SWG in millimetres and inches?", ["A) 3.251 mm (0.128 inches)", "B) 2.641 mm (0.104 inches)", "C) 2.032 mm (0.080 inches)", "D) 1.626 mm (0.064 inches)"], "A", "10 SWG has a thickness of 3.251 mm (0.128 inches).", "3. SWG Scale", "3.3 SWG Table", 2, "sec-3"],
+            [39, "According to the SWG Conversion Table, what is the typical use in India for 10 SWG sheet metal?", ["A) Decorative work", "B) Light panels", "C) Heavy fabrication", "D) Ducting and covers"], "C", "10 SWG (3.251 mm) is typically used in India for heavy fabrication.", "3. SWG Scale", "3.3 SWG Table", 2, "sec-3"],
+            [40, "According to the SWG Conversion Table, what is the thickness and typical use of 12 SWG?", ["A) 2.641 mm (0.104 inches); Structural components", "B) 3.251 mm (0.128 inches); Heavy fabrication", "C) 2.032 mm (0.080 inches); General engineering", "D) 1.219 mm (0.048 inches); Light fabrication"], "A", "12 SWG is 2.641 mm (0.104 inches) and is used for structural components.", "3. SWG Scale", "3.3 SWG Table", 2, "sec-3"],
+            [41, "According to the SWG Conversion Table, what is the thickness and typical use of 14 SWG?", ["A) 2.641 mm (0.104 inches); Structural components", "B) 2.032 mm (0.080 inches); General engineering", "C) 1.626 mm (0.064 inches); Enclosures and panels", "D) 0.914 mm (0.036 inches); Ducting and covers"], "B", "14 SWG is 2.032 mm (0.080 inches) and is used for general engineering.", "3. SWG Scale", "3.3 SWG Table", 2, "sec-3"],
+            [42, "According to the SWG Conversion Table, what is the thickness and typical use of 16 SWG?", ["A) 2.032 mm (0.080 inches); General engineering", "B) 1.626 mm (0.064 inches); Enclosures and panels", "C) 1.219 mm (0.048 inches); Light fabrication", "D) 0.711 mm (0.028 inches); Light panels"], "B", "16 SWG is 1.626 mm (0.064 inches) and is used for enclosures and panels.", "3. SWG Scale", "3.3 SWG Table", 2, "sec-3"],
+            [43, "According to the SWG Conversion Table, what is the thickness and typical use of 18 SWG?", ["A) 1.626 mm (0.064 inches); Enclosures and panels", "B) 1.219 mm (0.048 inches); Light fabrication", "C) 0.914 mm (0.036 inches); Ducting and covers", "D) 0.559 mm (0.022 inches); Decorative work"], "B", "18 SWG is 1.219 mm (0.048 inches) and is used for light fabrication.", "3. SWG Scale", "3.3 SWG Table", 2, "sec-3"],
+            [44, "According to the SWG Conversion Table, what is the thickness and typical use of 20 SWG?", ["A) 1.219 mm (0.048 inches); Light fabrication", "B) 0.914 mm (0.036 inches); Ducting and covers", "C) 0.711 mm (0.028 inches); Light panels", "D) 0.559 mm (0.022 inches); Decorative work"], "B", "20 SWG is 0.914 mm (0.036 inches) and is used for ducting and covers.", "3. SWG Scale", "3.3 SWG Table", 2, "sec-3"],
+            [45, "According to the SWG Conversion Table, what is the thickness and typical use of 22 SWG?", ["A) 0.914 mm (0.036 inches); Ducting and covers", "B) 0.711 mm (0.028 inches); Light panels", "C) 0.559 mm (0.022 inches); Decorative work", "D) 1.219 mm (0.048 inches); Light fabrication"], "B", "22 SWG is 0.711 mm (0.028 inches) and is used for light panels.", "3. SWG Scale", "3.3 SWG Table", 2, "sec-3"],
+            [46, "According to the SWG Conversion Table, what is the thickness and typical use of 24 SWG?", ["A) 0.711 mm (0.028 inches); Light panels", "B) 0.559 mm (0.022 inches); Decorative work", "C) 0.914 mm (0.036 inches); Ducting and covers", "D) 0.320 mm (0.012 inches); Heavy fabrication"], "B", "24 SWG is 0.559 mm (0.022 inches) and is used for decorative work.", "3. SWG Scale", "3.3 SWG Table", 2, "sec-3"],
+            [47, "What feature do the SWG and BWG systems share in common?", ["A) They give identical millimeter dimensions for every gauge number", "B) Both use gauge numbers with lower numbers indicating thicker material", "C) Both are exclusively metric standards", "D) Both use higher numbers to represent thicker material"], "B", "Both SWG and BWG use gauge numbers with lower numbers indicating thicker material, though their actual dimensions differ.", "3. SWG Scale", "3.4 SWG vs BWG", 2, "sec-3"],
+            [48, "In Section 3.4, how does SWG 16 compare numerically to BWG 16?", ["A) SWG 16 = 1.651 mm, whereas BWG 16 = 1.625 mm", "B) SWG 16 = 1.625 mm, whereas BWG 16 = 1.651 mm", "C) Both equal exactly 1.600 mm", "D) SWG 16 = 2.032 mm, whereas BWG 16 = 1.219 mm"], "B", "The text notes that SWG 16 = 1.625 mm, whereas BWG 16 = 1.651 mm.", "3. SWG Scale", "3.4 SWG vs BWG", 2, "sec-3"],
+            [49, "Why is it essential to explicitly state which gauge system is used on technical drawings and purchase orders?", ["A) Because gauge systems only apply to non-ferrous metals", "B) Because actual dimensions differ between systems like SWG and BWG for the same gauge number", "C) Because SWG measures width while BWG measures length", "D) Because purchase orders reject millimeter measurements"], "B", "Because the actual dimensions differ between systems (such as SWG vs. BWG), it is essential to specify which system is being used in technical drawings and purchase orders.", "3. SWG Scale", "3.4 SWG vs BWG", 2, "sec-3"],
+
+            // 4. Types of Sheet Metals (Q50 - Q98)
+            [50, "How are Hot Rolled (HR) steel sheets manufactured?", ["A) By rolling steel at room temperature", "B) By rolling steel at a temperature above its recrystallisation temperature (typically above 900°C)", "C) By electroplating molten steel onto a drum", "D) By casting liquid steel directly into thin sand moulds"], "B", "HR sheets are produced by rolling steel at a temperature above its recrystallisation temperature (typically above 900°C).", "4. Sheet Metal Types", "4.1 Hot Rolled (HR)", 3, "sec-4"],
+            [51, "What surface appearance characterizes Hot Rolled (HR) sheet?", ["A) Bright, mirror-like silver surface", "B) Bluish-black appearance with a rough, scaly surface", "C) Spangled bright crystalline zinc surface", "D) Smooth matte golden surface"], "B", "HR sheets have a bluish-black appearance with a rough, scaly surface.", "4. Sheet Metal Types", "4.1 Hot Rolled (HR)", 3, "sec-4"],
+            [52, "Why are Hot Rolled (HR) sheets prone to rapid corrosion?", ["A) Because they have high chromium content", "B) Because they are uncoated", "C) Because they are electro-galvanised", "D) Because they are rolled at room temperature"], "B", "HR sheets are uncoated and therefore prone to rapid corrosion.", "4. Sheet Metal Types", "4.1 Hot Rolled (HR)", 3, "sec-4"],
+            [53, "How do the dimensional accuracy and surface finish of HR sheets compare to CR sheets?", ["A) HR sheets have superior accuracy and smoother finish", "B) HR sheets have lower dimensional accuracy and poorer surface finish", "C) Both have identical dimensional accuracy", "D) HR sheets have tighter tolerances but rougher finish"], "B", "HR sheets have lower dimensional accuracy and poorer surface finish compared to CR sheets.", "4. Sheet Metal Types", "4.1 Hot Rolled (HR)", 3, "sec-4"],
+            [54, "What is the standard thickness range for Hot Rolled (HR) sheets under IS 1079?", ["A) 0.25 mm to 4.00 mm", "B) 1.60 mm to 10.00 mm", "C) 0.15 mm to 0.50 mm", "D) 0.30 mm to 3.00 mm"], "B", "HR sheets have a thickness range of 1.60 mm to 10.00 mm (IS 1079).", "4. Sheet Metal Types", "4.1 Hot Rolled (HR)", 3, "sec-4"],
+            [55, "Which of the following is a listed application of Hot Rolled (HR) sheet?", ["A) Food cans and beverage containers", "B) LPG cylinders, automotive structural parts, and press components", "C) Medical devices and kitchen sinks", "D) Aircraft skin and heat exchangers"], "B", "HR sheet applications include general fabrication, press components, automotive structural parts, LPG cylinders, and structural work where surface finish is not critical.", "4. Sheet Metal Types", "4.1 Hot Rolled (HR)", 3, "sec-4"],
+            [56, "What do the Hot Rolled sheet grades HR1, HR2, and HR3 represent?", ["A) HR1 = deep drawing, HR2 = commercial quality, HR3 = structural", "B) HR1 = commercial quality, HR2 = drawing quality, HR3 = deep drawing", "C) HR1 = food grade, HR2 = marine grade, HR3 = ferritic grade", "D) HR1 = thick, HR2 = medium, HR3 = thin"], "B", "HR grades are HR1 (commercial quality), HR2 (drawing quality), and HR3 (deep drawing).", "4. Sheet Metal Types", "4.1 Hot Rolled (HR)", 3, "sec-4"],
+            [57, "How are Cold Rolled (CR) steel sheets manufactured?", ["A) By pouring molten steel into cold dies", "B) By further rolling HR sheets at room temperature (cold state)", "C) By rolling steel above 900°C", "D) By hot-dipping steel sheets in zinc"], "B", "CR sheets are produced by further rolling HR sheets at room temperature (cold state).", "4. Sheet Metal Types", "4.2 Cold Rolled (CR)", 3, "sec-4"],
+            [58, "Which surface property makes Cold Rolled (CR) sheets ideal for painted products?", ["A) Rough, scaly bluish-black surface", "B) Smooth, bright surface with excellent paintability", "C) Thick zinc spangled layer", "D) Porous oxide layer"], "B", "CR sheets have a smooth, bright surface with excellent paintability.", "4. Sheet Metal Types", "4.2 Cold Rolled (CR)", 3, "sec-4"],
+            [59, "Why do Cold Rolled (CR) sheets exhibit higher strength and hardness than HR sheets?", ["A) Because of chromium alloying", "B) Due to work hardening during cold rolling", "C) Because they are coated with tin", "D) Because they are thicker"], "B", "CR sheets have higher strength and hardness due to work hardening.", "4. Sheet Metal Types", "4.2 Cold Rolled (CR)", 3, "sec-4"],
+            [60, "What is the thickness range for Cold Rolled (CR) sheets under IS 513?", ["A) 1.60 mm to 10.00 mm", "B) 0.25 mm to 4.00 mm", "C) 0.15 mm to 0.50 mm", "D) 0.25 mm to 2.00 mm"], "B", "CR sheets have a thickness range of 0.25 mm to 4.00 mm (IS 513).", "4. Sheet Metal Types", "4.2 Cold Rolled (CR)", 3, "sec-4"],
+            [61, "Which of the following is a primary application of Cold Rolled (CR) sheets?", ["A) LPG cylinders and rough structural beams", "B) Automotive body panels, appliances, furniture, and electronic enclosures", "C) Outdoor roofing and HVAC ducting", "D) Aerosol and food cans"], "B", "CR sheets are used for automotive body panels, appliances, furniture, electronic enclosures, and applications requiring a high-quality painted finish.", "4. Sheet Metal Types", "4.2 Cold Rolled (CR)", 3, "sec-4"],
+            [62, "Why are Cold Rolled (CR) sheets specifically preferred for deep drawing and bending operations?", ["A) Because they have poor weldability", "B) Due to their excellent formability", "C) Because they are coated with zinc", "D) Because they have lower dimensional accuracy"], "B", "CR sheets are the preferred choice for deep drawing and bending operations due to their excellent formability.", "4. Sheet Metal Types", "4.2 Cold Rolled (CR)", 3, "sec-4"],
+            [63, "What are Galvanised Iron (GI) sheets?", ["A) Aluminium sheets coated with iron", "B) Steel sheets coated with zinc to protect against corrosion", "C) Steel sheets coated with tin", "D) Iron alloyed with 10.5% chromium"], "B", "GI sheets are steel sheets coated with zinc to protect against corrosion.", "4. Sheet Metal Types", "4.3 Galvanised Iron (GI)", 3, "sec-4"],
+            [64, "What are the two methods used to apply the zinc coating on GI sheets?", ["A) Casting and forging", "B) Hot-dip galvanising and electro-galvanising", "C) Cold rolling and annealing", "D) TIG welding and MIG welding"], "B", "The zinc coating is applied by hot-dip galvanising or electro-galvanising.", "4. Sheet Metal Types", "4.3 Galvanised Iron (GI)", 3, "sec-4"],
+            [65, "How does the surface finish of hot-dip galvanising compare to electro-galvanising?", ["A) Hot-dip gives a more rugged, spangled finish; electro-galvanising gives a smoother finish with better paint adhesion", "B) Hot-dip gives a smoother finish; electro-galvanising gives a spangled finish", "C) Both produce an identical scaly black finish", "D) Electro-galvanising produces a thicker, rougher layer"], "A", "Hot-dip galvanising produces a more rugged, spangled finish, whereas electro-galvanising produces a smoother finish with better paint adhesion.", "4. Sheet Metal Types", "4.3 Galvanised Iron (GI)", 3, "sec-4"],
+            [66, "How does the zinc coating protect GI sheets from corrosion?", ["A) By melting over scratches", "B) Zinc acts as a sacrificial anode", "C) Zinc forms a magnetic shield", "D) Zinc increases the carbon content of steel"], "B", "GI sheets have excellent corrosion resistance because zinc acts as a sacrificial anode.", "4. Sheet Metal Types", "4.3 Galvanised Iron (GI)", 3, "sec-4"],
+            [67, "What formability limitation is noted for Galvanised Iron (GI) sheets?", ["A) They cannot be bent at all", "B) They can be bent, but deep drawing may crack the zinc coating", "C) They shatter during shearing", "D) They require heating above 900°C before bending"], "B", "GI sheets have good formability and can be bent, but deep drawing may crack the zinc coating.", "4. Sheet Metal Types", "4.3 Galvanised Iron (GI)", 3, "sec-4"],
+            [68, "What is the zinc coating mass range specified for GI sheets under IS 277?", ["A) Z10 to Z50 g/m²", "B) Z100 to Z275 g/m²", "C) Z500 to Z800 g/m²", "D) 0.5 to 1.5 μm"], "B", "Zinc coating mass for GI sheets is Z100 to Z275 g/m² (IS 277).", "4. Sheet Metal Types", "4.3 Galvanised Iron (GI)", 3, "sec-4"],
+            [69, "What is the typical base metal thickness range for Galvanised Iron (GI) sheets?", ["A) 0.15 mm to 0.50 mm", "B) 0.25 mm to 2.00 mm", "C) 1.60 mm to 10.00 mm", "D) 3.00 mm to 6.00 mm"], "B", "Base metal thickness for GI sheets is 0.25 mm to 2.00 mm.", "4. Sheet Metal Types", "4.3 Galvanised Iron (GI)", 3, "sec-4"],
+            [70, "Which set of applications is typical for Galvanised Iron (GI) sheets?", ["A) Roofing, cladding, ducting, HVAC systems, water tanks, and outdoor enclosures", "B) Aircraft skin and heat exchangers", "C) Food cans and beverage containers", "D) Medical devices and chemical vessels"], "A", "GI sheets are used for roofing, cladding, ducting, HVAC systems, water tanks, and outdoor enclosures.", "4. Sheet Metal Types", "4.3 Galvanised Iron (GI)", 3, "sec-4"],
+            [71, "What minimum percentage of chromium makes an iron alloy Stainless Steel (SS)?", ["A) 2.5% chromium", "B) 5.0% chromium", "C) 10.5% chromium", "D) 20.0% chromium"], "C", "Stainless steel is an alloy of iron with a minimum of 10.5% chromium.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [72, "How does chromium give Stainless Steel its excellent corrosion resistance?", ["A) By acting as a sacrificial anode like zinc", "B) By forming a passive oxide layer", "C) By increasing electrical conductivity", "D) By preventing work hardening"], "B", "The chromium forms a passive oxide layer that provides excellent corrosion resistance.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [73, "For which challenging environments is Stainless Steel (SS) sheet specifically noted as suitable?", ["A) Only dry indoor storage", "B) Food-grade, chemical, and coastal environments", "C) Only high-voltage electrical insulation", "D) Only temporary wooden formwork"], "B", "SS sheet has excellent corrosion resistance suitable for food-grade, chemical, and coastal environments.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [74, "What is the tensile strength range of SS 304 stated in the notes?", ["A) 90–130 MPa", "B) 250–350 MPa", "C) 515–620 MPa", "D) 800–950 MPa"], "C", "SS 304 has high tensile strength of 515–620 MPa.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [75, "Why does forming complex shapes out of Stainless Steel (SS) sheet require intermediate annealing?", ["A) Because it softens too quickly", "B) Because it work-hardens during forming", "C) Because its zinc coating cracks", "D) Because it loses its magnetism"], "B", "SS sheet has good formability, though it work-hardens during forming, requiring intermediate annealing for complex shapes.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [76, "By which welding processes is Stainless Steel (SS) sheet specifically noted as weldable?", ["A) Oxy-acetylene gas welding only", "B) TIG and MIG processes", "C) Forge welding only", "D) Ultrasonic welding only"], "B", "Stainless steel sheet is weldable by TIG and MIG processes.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [77, "What is the common thickness range for Stainless Steel (SS) sheets?", ["A) 0.15 mm to 0.50 mm", "B) 0.3 mm to 3.0 mm", "C) 1.6 mm to 10.0 mm", "D) 4.0 mm to 12.0 mm"], "B", "Stainless steel sheet thickness varies by grade, commonly 0.3 mm to 3.0 mm.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [78, "Which stainless steel grade is described as a general-purpose austenitic grade with excellent corrosion resistance and formability?", ["A) SS 304", "B) SS 316", "C) SS 430", "D) SS 1100"], "A", "SS 304 is the general-purpose austenitic grade with excellent corrosion resistance and formability.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [79, "What extra alloying element gives SS 316 superior corrosion resistance for marine and chemical environments?", ["A) Magnesium", "B) Manganese", "C) Molybdenum", "D) Tin"], "C", "SS 316 contains molybdenum, giving it superior corrosion resistance for marine and chemical environments.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [80, "Which stainless steel grade is ferritic, magnetic, lower in cost, and used for appliances?", ["A) SS 304", "B) SS 316", "C) SS 430", "D) SS 6061"], "C", "SS 430 is a ferritic grade that is magnetic, lower cost, and used for appliances.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [81, "Which applications are listed for Stainless Steel (SS) sheet?", ["A) Kitchen equipment, food processing machinery, chemical vessels, architectural cladding, and medical devices", "B) LPG cylinders and truck frames", "C) Roofing, water tanks, and HVAC ducts", "D) Beverage and aerosol cans"], "A", "SS sheet is used for kitchen equipment, food processing machinery, chemical vessels, architectural cladding, and medical devices.", "4. Sheet Metal Types", "4.4 Stainless Steel (SS)", 4, "sec-4"],
+            [82, "How are Aluminium sheets manufactured?", ["A) Only by cold rolling pure steel", "B) By hot rolling and cold rolling of aluminium alloys", "C) By electroplating aluminium onto steel", "D) By forging ingots in drop hammers"], "B", "Aluminium sheets are produced by hot rolling and cold rolling of aluminium alloys.", "4. Sheet Metal Types", "4.5 Aluminium Sheet", 4, "sec-4"],
+            [83, "What is the density of Aluminium sheet, and how does it compare to steel?", ["A) 7.85 g/cm³ (equal to steel)", "B) 2.70 g/cm³ (approximately one-third that of steel)", "C) 7.93 g/cm³ (heavier than steel)", "D) 1.35 g/cm³ (one-sixth that of steel)"], "B", "Aluminium has a low density of 2.70 g/cm³, approximately one-third that of steel.", "4. Sheet Metal Types", "4.5 Aluminium Sheet", 4, "sec-4"],
+            [84, "What gives Aluminium sheet its very good corrosion resistance?", ["A) A tin coating", "B) A natural oxide layer", "C) A hot-dip zinc layer", "D) High carbon content"], "B", "Aluminium has very good corrosion resistance due to its natural oxide layer.", "4. Sheet Metal Types", "4.5 Aluminium Sheet", 4, "sec-4"],
+            [85, "Besides low density and corrosion resistance, what two conductivity properties characterize Aluminium sheet?", ["A) Low thermal and low electrical conductivity", "B) High thermal and high electrical conductivity", "C) High thermal but zero electrical conductivity", "D) High magnetic permeability only"], "B", "Aluminium sheet exhibits high thermal and electrical conductivity.", "4. Sheet Metal Types", "4.5 Aluminium Sheet", 4, "sec-4"],
+            [86, "What is the tensile strength range of Aluminium alloy 1100?", ["A) 90–130 MPa", "B) 250–350 MPa", "C) 515–620 MPa", "D) 10–30 MPa"], "A", "Aluminium alloy 1100 has lower tensile strength, ranging from 90–130 MPa.", "4. Sheet Metal Types", "4.5 Aluminium Sheet", 4, "sec-4"],
+            [87, "Which aluminium alloy is commercially pure and known for excellent formability and corrosion resistance?", ["A) 1100", "B) 3003", "C) 5052", "D) 6061"], "A", "Alloy 1100 is commercially pure with excellent formability and corrosion resistance.", "4. Sheet Metal Types", "4.5 Aluminium Sheet", 4, "sec-4"],
+            [88, "Which aluminium alloy is a manganese alloy offering moderate strength and good workability?", ["A) 1100", "B) 3003", "C) 5052", "D) 6061"], "B", "Alloy 3003 is a manganese alloy with moderate strength and good workability.", "4. Sheet Metal Types", "4.5 Aluminium Sheet", 4, "sec-4"],
+            [89, "Which aluminium alloy is a magnesium alloy with high strength and excellent corrosion resistance suited for marine applications?", ["A) 1100", "B) 3003", "C) 5052", "D) 6061"], "C", "Alloy 5052 is a magnesium alloy with high strength and excellent corrosion resistance for marine applications.", "4. Sheet Metal Types", "4.5 Aluminium Sheet", 4, "sec-4"],
+            [90, "Which aluminium alloy is heat-treatable with good strength and weldability?", ["A) 1100", "B) 3003", "C) 5052", "D) 6061"], "D", "Alloy 6061 is heat-treatable and offers good strength and weldability.", "4. Sheet Metal Types", "4.5 Aluminium Sheet", 4, "sec-4"],
+            [91, "Which set of applications is typical for Aluminium sheet?", ["A) Aircraft skin, automotive panels, packaging, roofing, heat exchangers, and decorative panels", "B) LPG cylinders and heavy railway girders", "C) Food processing tanks requiring SS 316", "D) Aerosol cans and tin food tins"], "A", "Aluminium sheet is used for aircraft skin, automotive panels, packaging, roofing, heat exchangers, and decorative panels.", "4. Sheet Metal Types", "4.5 Aluminium Sheet", 4, "sec-4"],
+            [92, "What are Tin Plates and how thick is their tin coating?", ["A) Solid tin sheets 2 mm thick", "B) Thin steel sheets coated with a very thin layer of tin (typically 0.5–1.5 μm)", "C) Aluminium sheets dipped in molten zinc (100 μm)", "D) Copper sheets coated with lead"], "B", "Tin plates are thin steel sheets coated with a very thin layer of tin (typically 0.5–1.5 μm) by electroplating or hot-dipping.", "4. Sheet Metal Types", "4.6 Tin Plates", 5, "sec-4"],
+            [93, "By which two methods is the tin layer applied onto steel to manufacture Tin Plates?", ["A) Cold rolling or forging", "B) Electroplating or hot-dipping", "C) Spray painting or anodizing", "D) TIG welding or brazing"], "B", "The tin layer on tin plates is applied by electroplating or hot-dipping.", "4. Sheet Metal Types", "4.6 Tin Plates", 5, "sec-4"],
+            [94, "What is the typical base steel thickness of Tin Plates?", ["A) 0.15–0.50 mm", "B) 1.60–10.00 mm", "C) 0.50–4.00 mm", "D) 2.00–6.00 mm"], "A", "Base steel thickness of tin plates is usually very thin, typically 0.15–0.50 mm.", "4. Sheet Metal Types", "4.6 Tin Plates", 5, "sec-4"],
+            [95, "Besides being non-toxic and food-safe, what joining property is specifically highlighted for Tin Plates?", ["A) Excellent arc weldability", "B) Good solderability", "C) High forge weldability", "D) Magnetic bonding"], "B", "Tin plates have good formability and solderability, along with a bright, attractive appearance.", "4. Sheet Metal Types", "4.6 Tin Plates", 5, "sec-4"],
+            [96, "Which applications are listed for Tin Plates?", ["A) Heavy structural columns and bridges", "B) Food cans, beverage containers, aerosol cans, and decorative containers", "C) Aircraft skins and marine hulls", "D) HVAC ducting and water tanks"], "B", "Tin plates are used for food cans, beverage containers, aerosol cans, and decorative containers.", "4. Sheet Metal Types", "4.6 Tin Plates", 5, "sec-4"],
+            [97, "According to Table 2 (Comparison of Sheet Metal Types), what is the density of HR, CR, GI, and Tin Plate sheets compared to SS 304?", ["A) HR/CR/GI/Tin Plate = 7.85 g/cm³; SS 304 = 7.93 g/cm³", "B) HR/CR/GI/Tin Plate = 2.70 g/cm³; SS 304 = 7.85 g/cm³", "C) All steel sheets have identical density of 8.50 g/cm³", "D) SS 304 is lighter than HR sheet at 6.50 g/cm³"], "A", "Table 2 lists density as 7.85 g/cm³ for HR, CR, and GI (~ 7.85 g/cm³ for Tin Plate) and 7.93 g/cm³ for SS 304.", "4. Sheet Metal Types", "4.7 Comparison Matrix", 5, "sec-4"],
+            [98, "According to Table 2, which two sheet metal types are rated as having \"Poor\" corrosion resistance?", ["A) GI Sheet and SS 304", "B) HR Sheet and CR Sheet", "C) Aluminium 1100 and Tin Plate", "D) SS 304 and Tin Plate"], "B", "Both HR Sheet and CR Sheet are rated as having Poor corrosion resistance in Table 2.", "4. Sheet Metal Types", "4.7 Comparison Matrix", 5, "sec-4"],
+            [99, "According to Table 2, which two sheet metal types are rated as having \"Excellent\" formability?", ["A) HR Sheet and GI Sheet", "B) CR Sheet and Aluminium 1100", "C) SS 304 and Tin Plate", "D) HR Sheet and SS 304"], "B", "CR Sheet and Aluminium 1100 are both rated as having Excellent formability.", "4. Sheet Metal Types", "4.7 Comparison Matrix", 5, "sec-4"],
+            [100, "According to Table 2, which sheet metal type has \"Limited\" weldability, and which has \"Excellent\" weldability?", ["A) Limited: Tin Plate; Excellent: CR Sheet", "B) Limited: CR Sheet; Excellent: Tin Plate", "C) Limited: SS 304; Excellent: HR Sheet", "D) Limited: Aluminium 1100; Excellent: GI Sheet"], "A", "In Table 2, Tin Plate has Limited weldability while CR Sheet has Excellent weldability.", "4. Sheet Metal Types", "4.7 Comparison Matrix", 5, "sec-4"],
+            [101, "According to Table 2, how do HR Sheet, SS 304, and Aluminium 1100 compare in relative cost?", ["A) HR: Low; Aluminium 1100: Medium-High; SS 304: High", "B) HR: High; Aluminium 1100: Low; SS 304: Medium", "C) All three have Medium cost", "D) HR: Medium; Aluminium 1100: High; SS 304: Low"], "A", "Relative cost in Table 2 is Low for HR Sheet, Low-Med for CR, Medium for GI and Tin Plate, Medium-High for Aluminium 1100, and High for SS 304.", "4. Sheet Metal Types", "4.7 Comparison Matrix", 5, "sec-4"],
+
+            // 5. Sheet Metal Operations (Q102 - Q122)
+            [102, "Into which three major categories are sheet metal operations broadly classified?", ["A) Casting, welding, and machining", "B) Cutting, bending, and drawing", "C) Rolling, forging, and extrusion", "D) Drilling, reaming, and tapping"], "B", "Sheet metal operations are broadly classified into three major categories: cutting, bending, and drawing.", "5. Sheet Metal Operations", "5.0 Categories", 5, "sec-5"],
+            [103, "What is the definition of Shearing?", ["A) Cutting along a closed circular outline", "B) Cutting sheet metal along a straight line between two cutting edges", "C) Folding a sheet edge back over itself", "D) Pushing a flat blank into a deep cup cavity"], "B", "Shearing is the cutting of sheet metal along a straight line between two cutting edges; it is the simplest and most fundamental cutting operation.", "5. Sheet Metal Operations", "5.1 Shearing", 5, "sec-5"],
+            [104, "In the shearing mechanism, which blade is stationary and which blade moves?", ["A) Upper blade is stationary (die); lower blade moves (punch)", "B) Lower blade is stationary (die); upper blade moves (punch)", "C) Both blades move toward each other simultaneously", "D) Both blades remain stationary while the sheet moves"], "B", "The sheet is placed between a stationary lower blade (die) and a moving upper blade (punch).", "5. Sheet Metal Operations", "5.1 Shearing", 5, "sec-5"],
+            [105, "What physical stress causes the metal to separate during a shearing operation?", ["A) Pure tensile stress", "B) Shear stress until fracture occurs along the cut line", "C) Thermal shock", "D) Compressive buckling"], "B", "When the punch descends, the metal is stressed in shear until fracture occurs along the cut line.", "5. Sheet Metal Operations", "5.1 Shearing", 5, "sec-5"],
+            [106, "On what machine is straight-line shearing performed?", ["A) Press brake", "B) Power shear (or guillotine shear)", "C) Muffle furnace", "D) Bench drill"], "B", "Shearing is performed on a machine called a power shear (or guillotine shear).", "5. Sheet Metal Operations", "5.1 Shearing", 5, "sec-5"],
+            [107, "What is the primary purpose of shearing in sheet metalworking?", ["A) To create deep hollow cups", "B) To cut larger sheets into smaller sections for subsequent presswork operations", "C) To remove burrs from cut edges", "D) To eliminate springback"], "B", "Shearing is used to cut larger sheets into smaller sections for subsequent presswork operations.", "5. Sheet Metal Operations", "5.1 Shearing", 5, "sec-5"],
+            [108, "What is the definition of Blanking?", ["A) Cutting along a straight line", "B) A shearing operation cutting along a closed outline in a single step where the cut-out piece is the desired product", "C) Making a hole where the cut-out piece is discarded as scrap", "D) Folding an edge back onto itself"], "B", "Blanking cuts sheet metal along a closed outline in a single step, and the cut-out piece is the desired product called the blank.", "5. Sheet Metal Operations", "5.2 Blanking", 5, "sec-5"],
+            [109, "In a blanking operation, what becomes of the sheet surrounding the cut-out blank?", ["A) It is the finished workpiece", "B) It becomes scrap", "C) It is called a slug", "D) It is folded into a hem"], "B", "In blanking, the punched-out blank is the final workpiece, while the surrounding sheet becomes scrap.", "5. Sheet Metal Operations", "5.2 Blanking", 5, "sec-5"],
+            [110, "In the example of producing a circular washer, which part is produced by blanking?", ["A) The central hole slug", "B) The outer disc (the blank)", "C) The deburred edge", "D) The surrounding scrap strip"], "B", "When producing a circular washer, the outer disc is the blank cut out during blanking.", "5. Sheet Metal Operations", "5.2 Blanking", 6, "sec-5"],
+            [111, "What is another name for the Punching operation?", ["A) Coining", "B) Piercing", "C) Hemming", "D) Shearing"], "B", "Punching is also called piercing.", "5. Sheet Metal Operations", "5.3 Punching (Piercing)", 6, "sec-5"],
+            [112, "In a punching (piercing) operation, what is the piece cut out called, and what is the desired part?", ["A) Cut-out piece is the blank; remaining sheet is scrap", "B) Cut-out piece is scrap (called a slug); remaining sheet with the hole is the desired part", "C) Both pieces are scrap", "D) Both pieces are finished products"], "B", "In punching, the cut-out piece is scrap (called a slug) and falls through the die opening to be discarded, while the remaining sheet with the hole is the desired part.", "5. Sheet Metal Operations", "5.3 Punching (Piercing)", 6, "sec-5"],
+            [113, "In the washer example, how does punching apply to making a washer?", ["A) The outer disc is discarded", "B) The hole is punched out as a slug, and the washer remains as the useful product", "C) The washer is bent into a V-shape", "D) The washer edge is notched"], "B", "In making a hole in a washer, the hole is punched and the surrounding washer remains as the useful product.", "5. Sheet Metal Operations", "5.3 Punching (Piercing)", 6, "sec-5"],
+            [114, "What is the key distinction between Blanking and Punching?", ["A) Blanking uses heat; punching is cold", "B) In blanking, the cut-out piece is the product; in punching, the cut-out piece is scrap and the surrounding sheet is the product", "C) Blanking only cuts straight lines; punching cuts curves", "D) Blanking produces no burrs; punching produces burrs"], "B", "In blanking, the cut-out piece is the product; in punching, the cut-out piece is scrap, and the surrounding sheet is the product.", "5. Sheet Metal Operations", "5.3 Punching (Piercing)", 6, "sec-5"],
+            [115, "What is the definition of Bending in sheet metal practice?", ["A) Cutting metal along a straight line", "B) Straining metal around a straight axis to form a desired angle or shape", "C) Pushing a flat blank into a deep hollow cup", "D) Removing a small notch from an edge"], "B", "Bending is the straining of metal around a straight axis to form a desired angle or shape.", "5. Sheet Metal Operations", "5.4 Bending", 6, "sec-5"],
+            [116, "During bending, what types of stress occur on the outside versus the inside of the neutral plane?", ["A) Outside is compressed; inside is stretched (tension)", "B) Outside is stretched (tension); inside is compressed", "C) Both sides experience pure tension", "D) Both sides experience pure compression"], "B", "During bending, the metal on the outside of the neutral plane is stretched (tension), while the metal on the inside is compressed.", "5. Sheet Metal Operations", "5.4 Bending", 6, "sec-5"],
+            [117, "What die cavity shapes are commonly used in the bending mechanism described in Section 5.4?", ["A) Circular or hexagonal cavities", "B) V-shaped or U-shaped cavities", "C) Spherical cavities", "D) Conical cavities"], "B", "The sheet is placed over a die with a V-shaped or U-shaped cavity, and a punch descends to create a permanent bend.", "5. Sheet Metal Operations", "5.4 Bending", 6, "sec-5"],
+            [118, "What are the three types of bending listed in Section 5.4?", ["A) V-bending, Edge bending, and U-bending", "B) Blanking, piercing, and notching", "C) Deep drawing, coining, and shearing", "D) Hot rolling, cold rolling, and galvanising"], "A", "The three listed types of bending are V-bending, edge bending, and U-bending.", "5. Sheet Metal Operations", "5.4 Bending", 6, "sec-5"],
+            [119, "How is Edge bending performed?", ["A) Using a U-shaped punch and die", "B) The sheet is clamped and bent over the edge of a die", "C) Using a V-shaped punch and die", "D) By folding an edge completely flat over itself"], "B", "In edge bending, the sheet is clamped and bent over the edge of a die.", "5. Sheet Metal Operations", "5.4 Bending", 6, "sec-5"],
+            [120, "On what equipment is bending performed, and for what production volume is it suitable?", ["A) Power shear; high-volume mass production", "B) Press brake using long dies in a mechanical or hydraulic press; suitable for low-volume production with simple tooling", "C) Muffle furnace; continuous production", "D) Rolling mill; ultra-high-volume production"], "B", "Bending is performed on a press brake using long dies in a mechanical or hydraulic press, suitable for low-volume production with simple tooling.", "5. Sheet Metal Operations", "5.4 Bending", 6, "sec-5"],
+            [121, "Besides forming sheet metal parts into required shapes, what structural purpose does bending serve?", ["A) It reduces the density of the metal", "B) It increases the stiffness of a part without adding material", "C) It eliminates corrosion", "D) It removes burrs automatically"], "B", "Bending is used to form sheet metal parts into their required shapes and to increase the stiffness of a part without adding material.", "5. Sheet Metal Operations", "5.4 Bending", 6, "sec-5"],
+            [122, "According to Table 3 (Summary of Sheet Metal Operations), what is the nature, product, and scrap of Shearing?", ["A) Nature: Hole-making; Product: Holed sheet; Scrap: Slug", "B) Nature: Straight-line cutting; Product: Smaller sheets; Scrap: Trimmings", "C) Nature: Closed-outline cutting; Product: Blank; Scrap: Surrounding sheet", "D) Nature: Forming around an axis; Product: Bent part; Scrap: None"], "B", "Table 3 lists Shearing as Straight-line cutting producing smaller sheets with trimmings as scrap.", "5. Sheet Metal Operations", "5.5 Summary Table", 6, "sec-5"],
+            [123, "According to Table 3, how much scrap is produced during a Bending operation?", ["A) Trimmings", "B) The slug", "C) Surrounding sheet", "D) None"], "D", "Bending is a forming operation around an axis whose product is a bent part and whose scrap is None.", "5. Sheet Metal Operations", "5.5 Summary Table", 6, "sec-5"],
+
+            // 6. Important Terms in Sheet Metal Practice (Q124 - Q150)
+            [124, "What is Clearance in sheet metal pressworking?", ["A) The distance between the floor and the press bed", "B) The gap between the punch and the die", "C) The thickness of the sheet metal", "D) The arc length of the neutral axis"], "B", "Clearance is the gap between the punch and the die.", "6. Important Terms", "6.1 Clearance", 7, "sec-6"],
+            [125, "What happens in a cutting operation if the clearance between punch and die is too small?", ["A) The sheet is pulled cleanly into the die", "B) The punch wears rapidly and the cut edges may be rough", "C) Springback increases dramatically", "D) No cutting force is required"], "B", "If the clearance is too small, the punch wears rapidly and the cut edges may be rough.", "6. Important Terms", "6.1 Clearance", 7, "sec-6"],
+            [126, "What happens in a cutting operation if the clearance between punch and die is too large?", ["A) The punch becomes sharper", "B) The sheet may be pulled into the die rather than sheared cleanly", "C) The cut edges become mirror-smooth", "D) The sheet melts from friction"], "B", "If the clearance is too large, the sheet may be pulled into the die rather than sheared cleanly.", "6. Important Terms", "6.1 Clearance", 7, "sec-6"],
+            [127, "What is the typical clearance value for steel in cutting operations?", ["A) 0.5–1% of sheet thickness", "B) 5–10% of sheet thickness", "C) 20–30% of sheet thickness", "D) 50% of sheet thickness"], "B", "Clearance is typically 5–10% of sheet thickness for steel.", "6. Important Terms", "6.1 Clearance", 7, "sec-6"],
+            [128, "How does punch-die clearance affect bending behaviour?", ["A) Small clearances tend to induce spring-go, while large clearances promote springback", "B) Small clearances promote springback, while large clearances induce spring-go", "C) Clearance has no effect on bending", "D) Clearance only affects burr height"], "A", "In bending, small clearances tend to induce spring-go, while large clearances promote springback.", "6. Important Terms", "6.1 Clearance", 7, "sec-6"],
+            [129, "What is Springback in sheet metal bending?", ["A) Permanent plastic thickening of the sheet", "B) The elastic recovery of the sheet after the bending load is removed", "C) The recoil of the press hydraulic cylinder", "D) The snapping back of a sheared slug"], "B", "Springback refers to the elastic recovery of the sheet after the bending load is removed.", "6. Important Terms", "6.2 Springback", 7, "sec-6"],
+            [130, "Why does springback occur when the punch is withdrawn?", ["A) Because sheet metal is perfectly plastic", "B) Because sheet metal is not perfectly plastic and tends to return partially toward its original flat shape", "C) Because the die heats up the metal", "D) Because the neutral axis breaks"], "B", "Because sheet metal is not perfectly plastic, the material tends to return partially toward its original flat shape after the punch is withdrawn.", "6. Important Terms", "6.2 Springback", 7, "sec-6"],
+            [131, "How does springback affect the final bend angle compared to the angle set by the tooling?", ["A) The final bend angle is smaller than the tooling angle (the bend \"opens up\" slightly)", "B) The final bend angle becomes much sharper than the tooling angle", "C) The final bend angle equals exactly 180°", "D) The angle remains completely unchanged"], "A", "Springback results in the final bend angle being smaller than the angle set by the tooling (i.e., the bend \"opens up\" slightly).", "6. Important Terms", "6.2 Springback", 7, "sec-6"],
+            [132, "Which four factors affect the amount of springback in bending?", ["A) Sheet length, colour, density, and melting point", "B) Sheet thickness, punch corner radius, material properties (strength), and clearance", "C) Press colour, operator speed, ambient humidity, and lubrication", "D) Alloy density, weldability, and grain size only"], "B", "The four factors affecting springback are sheet thickness, punch corner radius, material properties, and clearance.", "6. Important Terms", "6.2 Springback", 7, "sec-6"],
+            [133, "How do sheet thickness, punch corner radius, and material strength each influence springback?", ["A) Thick sheets, small radii, and weak materials increase springback", "B) Thin sheets, larger punch corner radii, and higher-strength materials increase springback", "C) Thin sheets decrease springback while larger radii eliminate it", "D) Only material strength affects springback"], "B", "Thin sheets are more prone to springback than thick sheets; larger punch corner radii, higher-strength materials, and larger punch-die clearance all increase springback.", "6. Important Terms", "6.2 Springback", 7, "sec-6"],
+            [134, "By which two methods is springback compensated in sheet metal bending?", ["A) Under-bending or annealing", "B) Over-bending or coining", "C) Deburring or notching", "D) Hemming or shearing"], "B", "Springback is compensated by over-bending (bending to a slightly smaller angle than required) or by coining.", "6. Important Terms", "6.2 Springback", 7, "sec-6"],
+            [135, "What is \"coining\" in the context of compensating for springback?", ["A) Stamping decorative logos onto a sheet", "B) Applying high pressure at the bottom of the bending stroke", "C) Increasing the punch-die clearance", "D) Pre-heating the sheet above 900°C"], "B", "Coining compensates for springback by applying high pressure at the bottom of the stroke.", "6. Important Terms", "6.2 Springback", 7, "sec-6"],
+            [136, "What is Spring-Go?", ["A) The same phenomenon as springback", "B) The opposite of springback, where the final bend angle becomes larger than the original angle after unloading", "C) A cutting defect caused by dull blades", "D) The initial downward stroke of the punch"], "B", "Spring-go is the opposite of springback: the final bend angle becomes larger than the original angle after unloading.", "6. Important Terms", "6.3 Spring-Go", 7, "sec-6"],
+            [137, "Under what two tooling conditions is Spring-Go more likely to occur?", ["A) Large punch-die clearance and large punch corner radius", "B) Small punch-die clearance and small punch corner radius", "C) High sheet strength and very thin sheets", "D) Using a power shear instead of a press brake"], "B", "Spring-go is more likely to occur with small punch-die clearance and small punch corner radius.", "6. Important Terms", "6.3 Spring-Go", 7, "sec-6"],
+            [138, "What is Bend Allowance (BA)?", ["A) The extra sheet thickness added for machining", "B) The arc length of the neutral axis between the bend lines", "C) The clearance gap between punch and die", "D) The difference between outside dimensions and blank length"], "B", "Bend allowance is the arc length of the neutral axis between the bend lines.", "6. Important Terms", "6.4 Bend Allowance", 7, "sec-6"],
+            [139, "Why must Bend Allowance be calculated before bending?", ["A) To determine the required stamping press tonnage", "B) To determine the flat blank length required before bending", "C) To calculate the zinc coating mass", "D) To determine the burr size"], "B", "Because the neutral axis retains its original length, bend allowance must be calculated to determine the flat blank length required before bending.", "6. Important Terms", "6.4 Bend Allowance", 7, "sec-6"],
+            [140, "What is the approximate formula for Bend Allowance (BA)?", ["A) BA = R × (K + T)", "B) BA = θ × (R + K × T)", "C) BA = θ × (R - K × T)", "D) BA = K × T / R"], "B", "The approximate bend allowance formula is BA = θ × (R + K × T).", "6. Important Terms", "6.4 Bend Allowance", 7, "sec-6"],
+            [141, "In the Bend Allowance formula BA = θ × (R + K × T), what do θ, R, and T represent?", ["A) θ = bend angle in radians; R = inside bend radius; T = sheet thickness", "B) θ = bend angle in degrees; R = outside radius; T = tensile strength", "C) θ = clearance; R = roller diameter; T = temperature", "D) θ = K-factor; R = blank length; T = tonnage"], "A", "In the formula, θ = bend angle (in radians), R = inside bend radius, K = K-factor, and T = sheet thickness.", "6. Important Terms", "6.4 Bend Allowance", 7, "sec-6"],
+            [142, "What is Bend Deduction (BD), and how is it used?", ["A) The arc length of the neutral axis; used to measure springback", "B) The difference between the sum of the outside dimensions of the bent part and the flat blank length; used to calculate the flat pattern from finished part dimensions", "C) The reduction in thickness on the outside of a bend", "D) The percentage of scrap lost in blanking"], "B", "Bend deduction is the difference between the sum of the outside dimensions of the bent part and the flat blank length, used to calculate the flat pattern from finished part dimensions.", "6. Important Terms", "6.5 Bend Deduction", 8, "sec-6"],
+            [143, "What is the Neutral Axis in a bent sheet, and what determines its position?", ["A) The outside stretched surface; determined by sheet width", "B) The imaginary line within the sheet thickness where material neither stretches nor compresses; its position depends on bend radius and material properties", "C) The bottom edge of the die cavity; determined by clearance", "D) The center line of the stamping press"], "B", "The neutral axis is the imaginary line within the sheet thickness where the material neither stretches nor compresses during bending; its position depends on bend radius and material properties.", "6. Important Terms", "6.6 Neutral Axis", 8, "sec-6"],
+            [144, "How is the K-Factor defined, and what is its typical numerical range?", ["A) Ratio of bend radius to bend angle; ranges from 1.0 to 2.0", "B) Ratio of the distance of the neutral axis from the inside surface to the sheet thickness; typically ranges from 0.3 to 0.5", "C) Ratio of punch clearance to die width; ranges from 5% to 10%", "D) Ratio of tensile strength to density; ranges from 0.1 to 0.2"], "B", "The K-factor is the ratio of the distance of the neutral axis from the inside surface to the sheet thickness, typically ranging from 0.3 to 0.5 depending on material and radius-to-thickness ratio.", "6. Important Terms", "6.7 K-Factor", 8, "sec-6"],
+            [145, "What is a \"Slug\" in sheet metal practice?", ["A) The desired outer workpiece cut out during blanking", "B) The piece of scrap metal punched out of a sheet during a punching operation that falls through the die opening and is discarded", "C) A sharp edge left after shearing", "D) A heavy metal bar used to clamp sheets"], "B", "A slug is the piece of scrap metal punched out of a sheet during a punching operation; it falls through the die opening and is discarded.", "6. Important Terms", "6.8 Slug & 6.9 Blank", 8, "sec-6"],
+            [146, "What happens to a \"Blank\" after it is cut out during a blanking operation?", ["A) It is discarded as scrap", "B) It is the desired workpiece, subsequently formed into the final part by bending, drawing, or other operations", "C) It is remelted immediately", "D) It is used as a die clearance shim"], "B", "A blank is the desired workpiece cut out during blanking and is subsequently formed into the final part by bending, drawing, or other operations.", "6. Important Terms", "6.8 Slug & 6.9 Blank", 8, "sec-6"],
+            [147, "What is a \"Burr\", and after which operations does it appear?", ["A) A smooth folded edge formed during hemming", "B) A sharp, rough edge remaining on the cut edge of sheet metal after shearing, blanking, or punching", "C) A decorative zinc crystal on GI sheets", "D) A crack in a deep-drawn cup"], "B", "A burr is a sharp, rough edge that remains on the cut edge of sheet metal after shearing, blanking, or punching.", "6. Important Terms", "6.10 Burr", 8, "sec-6"],
+            [148, "By which three deburring methods are burrs removed, and for what reasons?", ["A) Welding, brazing, or soldering; for cosmetic shine", "B) Filing, grinding, or tumbling; for safety and functional reasons", "C) Rolling, annealing, or quenching; to increase hardness", "D) Coining, hemming, or notching; to reduce weight"], "B", "Burrs are undesirable and must be removed by deburring (filing, grinding, or tumbling) for safety and functional reasons.", "6. Important Terms", "6.10 Burr", 8, "sec-6"],
+            [149, "In a punch-and-die set, which component is stationary and which is moving?", ["A) The punch is stationary with the cavity; the die moves", "B) The die is stationary and contains the cavity/opening; the punch is the moving component that forces the sheet into or through the die", "C) Both components are stationary", "D) Both components rotate at high speed"], "B", "The die is the stationary tool component containing the cavity or opening, while the punch is the moving component forcing the sheet into or through the die.", "6. Important Terms", "6.11 Die & Punch", 8, "sec-6"],
+            [150, "How does a Shearing Machine (Power Shear) hold and cut sheet metal?", ["A) It spins the sheet against a fixed carbide bit", "B) The sheet is clamped between a stationary bed and a moving upper blade, which descends to shear the metal along a straight line", "C) It uses an electric arc to melt a straight cut", "D) It bends the sheet repeatedly until it snaps"], "B", "In a power shear (guillotine shear), the sheet is clamped between a stationary bed and a moving upper blade, which descends to shear the metal along a straight line.", "6. Important Terms", "6.13 Power Shear", 8, "sec-6"]
+        ];
+
+        // Note: Let's also include the remaining 6 items from the 150-question deck so every single question from the file is present!
+        // Wait: let's check count — rawQuestions has 150 items? No, let's check: Q151-156 in the list above were actually items 145-150 in the file! Let's verify:
+        // In the file, after Q150 (Power Shear), there were 6 more questions (Stamping Press, Deep Drawing x2, Hemming, Notching, Summary). Let's include ALL 156 or map cleanly!
+        const extraQuestions = [
+            [151, "How does a Stamping Press differ from other industrial presses mentioned in Section 6.14?", ["A) It only works on molten metal", "B) It applies force to a punch for sheet metal cutting or forming, differing from presses used for forging and extrusion", "C) It operates manually without any dies", "D) It is exclusively used for wood bending"], "B", "A stamping press applies force to a punch to perform cutting or forming operations on sheet metal and differs from presses used for forging and extrusion.", "6. Important Terms", "6.14 Stamping Press", 9, "sec-6"],
+            [152, "What is Deep Drawing?", ["A) Cutting intricate sketches onto a sheet surface", "B) A forming operation in which a flat blank is placed over a die cavity and pushed into the cavity by a punch to produce a cup-shaped, box-shaped, or complex hollow part", "C) Folding a sharp sheet edge back onto itself", "D) Punching a series of holes along a straight line"], "B", "Deep drawing pushes a flat blank over a die cavity using a punch to produce a cup-shaped, box-shaped, or other complex hollow part.", "6. Important Terms", "6.15 Deep Drawing", 9, "sec-6"],
+            [153, "Which four household/commercial items are cited as common examples of Deep Drawing?", ["A) Washers, nuts, bolts, and rivets", "B) Cooking pots, metal tumblers, kitchen sinks, and food containers", "C) Flat wall panels, rulers, and door hinges", "D) Structural I-beams and steel rails"], "B", "Cooking pots, metal tumblers, kitchen sinks, and food containers are common examples of deep drawing.", "6. Important Terms", "6.15 Deep Drawing", 9, "sec-6"],
+            [154, "What is Hemming, and what are its two main purposes?", ["A) Cutting a recess in an edge to prepare for welding", "B) A bending operation folding the edge of a sheet back over itself to eliminate sharp edges and improve stiffness", "C) Pushing a flat blank into a deep hollow cup", "D) Applying a thin tin coating to steel"], "B", "Hemming folds the edge of a sheet back over itself to create a smooth, reinforced edge, eliminating sharp edges and improving stiffness.", "6. Important Terms", "6.16 Hemming", 9, "sec-6"],
+            [155, "What is Notching, and why is it often performed?", ["A) Folding a sheet edge back onto itself for stiffness", "B) A cutting operation removing a small piece from the edge of a sheet to create a notch or recess, often to prepare sheet edges for bending or assembly", "C) Cutting a circular blank from the middle of a sheet", "D) Removing burrs by tumbling"], "B", "Notching removes a small piece from the edge of a sheet to create a notch or recess, often to prepare sheet edges for bending or assembly.", "6. Important Terms", "6.17 Notching", 9, "sec-6"],
+            [156, "According to the Summary (Section 7), which three production issues must undergraduate engineers be able to troubleshoot using sheet metal fundamentals?", ["A) Porosity, hot tears, and arc blow", "B) Excessive springback, burr formation, and premature tool wear", "C) Warping, fungal decay, and insect attack", "D) Slag entrapment, undercut, and hydrogen cracking"], "B", "Mastery of sheet metal fundamentals is essential for designing components, selecting materials, and troubleshooting production issues such as excessive springback, burr formation, and premature tool wear.", "7. Summary", "7.0 Troubleshooting", 9, "sec-7"]
+        ];
+
+        const allRaw = [...rawQuestions, ...extraQuestions];
+
+        const questions = allRaw.map((d, index) => ({
+            id: index + 1,
+            question: cleanMath(d[1]),
+            options: d[2].map(o => cleanMath(o)),
+            correctAnswer: d[3],
+            explanation: cleanMath(d[4]),
+            chapter: d[5],
+            subtopic: d[6],
+            page: d[7],
+            secId: d[8]
+        }));
+
+        // Update header pill & labels dynamically to exact question count
+        const totalQs = questions.length;
+
+        let currentIdx = 0;
+        let userAnswers = {};
+
+        // Interactive Bend Allowance Calculator
+        function calcBA() {
+            const deg = parseFloat(document.getElementById('ba-deg').value) || 0;
+            const r = parseFloat(document.getElementById('ba-r').value) || 0;
+            const k = parseFloat(document.getElementById('ba-k').value) || 0;
+            const t = parseFloat(document.getElementById('ba-t').value) || 0;
+            const rad = deg * (Math.PI / 180);
+            const ba = rad * (r + k * t);
+            document.getElementById('ba-out').innerHTML = `&theta; = ${rad.toFixed(4)} rad &rarr; BA = ${ba.toFixed(3)} mm`;
+        }
+
+        function switchTab(mode) {
+            const notesView = document.getElementById('view-notes');
+            const quizView = document.getElementById('view-quiz');
+            const btnNotes = document.getElementById('tab-btn-notes');
+            const btnQuiz = document.getElementById('tab-btn-quiz');
+
+            if (mode === 'notes') {
+                notesView.classList.remove('hidden');
+                quizView.classList.add('hidden');
+                btnNotes.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-cyan-500 text-slate-950 shadow-md";
+                btnQuiz.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/60";
+            } else {
+                notesView.classList.add('hidden');
+                quizView.classList.remove('hidden');
+                btnQuiz.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-cyan-500 text-slate-950 shadow-md";
+                btnNotes.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/60";
+                renderQuestion();
+                renderSidebar();
+            }
+        }
+
+        function toggleInfoPopover() {
+            document.getElementById('info-popover').classList.toggle('hidden');
+        }
+
+        function jumpToNotesSection() {
+            const q = questions[currentIdx];
+            document.getElementById('info-popover').classList.add('hidden');
+            switchTab('notes');
+            setTimeout(() => {
+                const el = document.getElementById(q.secId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 80);
+        }
+
+        function renderQuestion() {
+            const q = questions[currentIdx];
+            const selected = userAnswers[currentIdx] || null;
+
+            const answeredKeys = Object.keys(userAnswers);
+            let correctCount = 0;
+            answeredKeys.forEach(k => {
+                if (userAnswers[k] === questions[k].correctAnswer) correctCount++;
+            });
+            const pct = answeredKeys.length > 0 ? Math.round((correctCount / answeredKeys.length) * 100) : 0;
+
+            document.getElementById('quiz-progress-label').textContent = `Question ${currentIdx + 1} of ${totalQs}`;
+            document.getElementById('quiz-score-label').textContent = `${correctCount} Correct (${pct}%)`;
+            document.getElementById('header-score-pill').textContent = `${correctCount}/${totalQs}`;
+            document.getElementById('sidebar-answered-count').textContent = `${answeredKeys.length}/${totalQs} Answered`;
+
+            document.getElementById('q-chapter-badge').textContent = q.chapter;
+            document.getElementById('q-subtopic-badge').textContent = q.subtopic;
+            document.getElementById('info-chapter').textContent = q.chapter;
+            document.getElementById('info-subtopic').textContent = q.subtopic;
+            document.getElementById('info-location').textContent = `PDF Page ${q.page}`;
+
+            document.getElementById('q-text').textContent = `${currentIdx + 1}. ${q.question}`;
+
+            const optsContainer = document.getElementById('q-options');
+            optsContainer.innerHTML = '';
+
+            q.options.forEach(optText => {
+                const letter = optText.charAt(0);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                let baseClasses = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 font-semibold text-sm md:text-base transition-all flex items-center justify-between gap-2 ";
+
+                if (!selected) {
+                    baseClasses += "bg-slate-50 border-slate-200 text-slate-900 hover:border-cyan-500 hover:bg-cyan-50/60";
+                } else {
+                    if (letter === q.correctAnswer) {
+                        baseClasses += "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm";
+                    } else if (letter === selected && letter !== q.correctAnswer) {
+                        baseClasses += "bg-rose-50 border-rose-500 text-rose-950";
+                    } else {
+                        baseClasses += "bg-gray-50 border-gray-200 text-gray-400 opacity-70";
+                    }
+                }
+
+                btn.className = baseClasses;
+                btn.disabled = !!selected;
+                btn.onclick = () => selectOption(letter);
+
+                const spanText = document.createElement('span');
+                spanText.textContent = optText;
+                btn.appendChild(spanText);
+
+                if (selected) {
+                    const icon = document.createElement('i');
+                    if (letter === q.correctAnswer) {
+                        icon.className = "fa-solid fa-circle-check text-emerald-600 text-lg shrink-0";
+                        btn.appendChild(icon);
+                    } else if (letter === selected) {
+                        icon.className = "fa-solid fa-circle-xmark text-rose-600 text-lg shrink-0";
+                        btn.appendChild(icon);
+                    }
+                }
+
+                optsContainer.appendChild(btn);
+            });
+
+            const expBox = document.getElementById('q-explanation-box');
+            if (selected) {
+                const isCorrect = selected === q.correctAnswer;
+                expBox.className = `rounded-xl p-4 mb-6 border-l-4 animate-fade ${isCorrect ? 'bg-emerald-50 border-emerald-600' : 'bg-cyan-50 border-cyan-600'}`;
+                document.getElementById('q-feedback-title').innerHTML = isCorrect
+                    ? '<i class="fa-solid fa-check-circle text-emerald-600 mr-1.5"></i>Spot On! Correct Answer'
+                    : `<i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1.5"></i>Incorrect — Correct Answer is ${q.correctAnswer}`;
+                document.getElementById('q-explanation-citation').innerHTML = `<i class="fa-regular fa-file-pdf mr-1 text-cyan-700"></i>PDF Page ${q.page}`;
+                document.getElementById('q-explanation-text').textContent = q.explanation;
+            } else {
+                expBox.className = 'hidden';
+            }
+
+            document.getElementById('btn-prev').disabled = currentIdx === 0;
+            document.getElementById('btn-next').disabled = currentIdx === totalQs - 1;
+        }
+
+        function selectOption(letter) {
+            if (userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = letter;
+            renderQuestion();
+            renderSidebar();
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                document.getElementById('info-popover').classList.add('hidden');
+                renderQuestion();
+                renderSidebar();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIdx < totalQs - 1) {
+                currentIdx++;
+                document.getElementById('info-popover').classList.add('hidden');
+                renderQuestion();
+                renderSidebar();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentIdx = index;
+            document.getElementById('info-popover').classList.add('hidden');
+            renderQuestion();
+            renderSidebar();
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            currentIdx = 0;
+            document.getElementById('info-popover').classList.add('hidden');
+            renderQuestion();
+            renderSidebar();
+        }
+
+        function renderSidebar() {
+            const container = document.getElementById('sidebar-topics-container');
+            container.innerHTML = '';
+
+            const chaptersMap = {};
+            questions.forEach((q, idx) => {
+                if (!chaptersMap[q.chapter]) chaptersMap[q.chapter] = [];
+                chaptersMap[q.chapter].push({ ...q, idx });
+            });
+
+            Object.keys(chaptersMap).forEach(chapterTitle => {
+                const groupItems = chaptersMap[chapterTitle];
+                const sectionEl = document.createElement('div');
+                sectionEl.className = "bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm";
+
+                const headerEl = document.createElement('div');
+                headerEl.className = "flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5";
+                headerEl.innerHTML = `
+                    <span class="font-extrabold text-slate-900 text-xs">${chapterTitle}</span>
+                    <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">${groupItems.length} Qs</span>
+                `;
+                sectionEl.appendChild(headerEl);
+
+                const gridEl = document.createElement('div');
+                gridEl.className = "grid grid-cols-6 gap-1.5";
+
+                groupItems.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const ans = userAnswers[item.idx];
+                    const isCurrent = item.idx === currentIdx;
+
+                    let cls = "h-8 rounded-lg font-bold text-xs transition-all flex items-center justify-center ";
+                    if (ans) {
+                        cls += (ans === item.correctAnswer) ? "bg-emerald-600 text-white " : "bg-rose-600 text-white ";
+                    } else {
+                        cls += "bg-slate-100 text-slate-800 hover:bg-slate-200 ";
+                    }
+                    if (isCurrent) cls += "ring-2 ring-cyan-500 ring-offset-1 font-black scale-105";
+
+                    btn.className = cls;
+                    btn.textContent = item.idx + 1;
+                    btn.title = `${item.subtopic} (Page ${item.page}): ${item.question}`;
+                    btn.onclick = () => jumpToQuestion(item.idx);
+                    gridEl.appendChild(btn);
+                });
+
+                sectionEl.appendChild(gridEl);
+                container.appendChild(sectionEl);
+            });
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('view-quiz').classList.contains('hidden')) return;
+            const key = e.key.toUpperCase();
+            if (['A', 'B', 'C', 'D'].includes(key)) selectOption(key);
+            else if (e.key === 'ArrowRight') nextQuestion();
+            else if (e.key === 'ArrowLeft') prevQuestion();
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('header-score-pill').textContent = `0/${totalQs}`;
+            document.querySelector('#tab-btn-quiz span:nth-child(2)').textContent = `Quiz (${totalQs} MCQs)`;
+            document.querySelector('#sidebar-topics-container').previousElementSibling.querySelector('span').textContent = `Question Overview (${totalQs})`;
+            calcBA();
+            renderQuestion();
+            renderSidebar();
+        });
+    </script>
 </body>
 </html>
