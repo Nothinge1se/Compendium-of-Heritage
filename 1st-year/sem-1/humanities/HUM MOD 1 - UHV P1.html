@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 1: Introduction to Human Values — Complete Master Study Hub</title>
+
+  <!-- Google Fonts: Inter (UI/Headings) + Source Serif 4 (Reading Prose) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#faf9f5',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Key term highlighter (toggleable via body.highlights-on) */
+    .key-term, mark.key-term {
+      background: transparent;
+      color: inherit;
+      font-weight: 600;
+      border-radius: 0.25rem;
+      transition: background-color 0.2s ease, color 0.2s ease, padding 0.2s ease;
+    }
+    body.highlights-on .key-term, body.highlights-on mark.key-term {
+      background-color: #fef08a;
+      color: #1e1b4b;
+      padding: 0.05rem 0.28rem;
+    }
+    html.dark body.highlights-on .key-term, html.dark body.highlights-on mark.key-term {
+      background-color: rgba(245, 158, 11, 0.28);
+      color: #fef08a;
+      padding: 0.05rem 0.28rem;
+    }
+
+    /* Interactive Bouncy Hover / Tap Uncertainty Tooltips */
+    .u-word {
+      position: relative;
+      display: inline-block;
+      border-bottom: 2px dotted #d97706;
+      padding-bottom: 1px;
+      cursor: help;
+      border-radius: 2px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .u-word:hover, .u-word:focus {
+      background-color: rgba(245, 158, 11, 0.14);
+      outline: none;
+    }
+    html.dark .u-word {
+      border-bottom-color: #fbbf24;
+    }
+    html.dark .u-word:hover, html.dark .u-word:focus {
+      background-color: rgba(251, 191, 36, 0.18);
+    }
+
+    /* Hide underlines & tooltips when toggled OFF */
+    body.hide-uncertainties .u-word {
+      border-bottom-color: transparent;
+      cursor: text;
+    }
+    body.hide-uncertainties .u-word:hover, body.hide-uncertainties .u-word:focus {
+      background-color: transparent;
+    }
+    body.hide-uncertainties .u-tip {
+      display: none !important;
+    }
+
+    /* Floating Popover Tooltip */
+    .u-tip {
+      --tx: -50%;
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(var(--tx)) translateY(6px) scale(0.86);
+      width: max-content;
+      max-width: min(290px, 84vw);
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.75rem;
+      background: #1e1b4b;
+      color: #fef3c7;
+      border: 1px solid #f59e0b;
+      box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.42), 0 4px 10px -2px rgba(245, 158, 11, 0.25);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.45;
+      text-align: left;
+      white-space: normal;
+      z-index: 60;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform-origin: bottom center;
+    }
+    html.dark .u-tip {
+      background: #0f172a;
+      color: #fef08a;
+      border-color: #fbbf24;
+      box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(251, 191, 36, 0.2);
+    }
+    .u-tip strong.tip-badge {
+      display: inline-block;
+      background: #f59e0b;
+      color: #1e1b4b;
+      font-weight: 800;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.05rem 0.35rem;
+      border-radius: 0.3rem;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    /* Springy Bounce Keyframe Animation */
+    @keyframes tipBounce {
+      0% {
+        opacity: 0;
+        transform: translateX(var(--tx)) translateY(10px) scale(0.72);
+      }
+      55% {
+        opacity: 1;
+        transform: translateX(var(--tx)) translateY(-4px) scale(1.05);
+      }
+      80% {
+        transform: translateX(var(--tx)) translateY(1px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(var(--tx)) translateY(0) scale(1);
+      }
+    }
+
+    .u-word:hover .u-tip,
+    .u-word:focus .u-tip,
+    .u-word:focus-within .u-tip {
+      visibility: visible;
+      animation: tipBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Diff highlight between Module-1.pdf and mod1 mod3.pdf */
+    body.diff-on .pdf-diff {
+      background-color: rgba(20, 184, 166, 0.18);
+      border-bottom: 2px solid #0d9488;
+      padding: 0 0.2rem;
+      border-radius: 0.2rem;
+    }
+    html.dark body.diff-on .pdf-diff {
+      background-color: rgba(45, 212, 191, 0.22);
+      border-bottom: 2px solid #2dd4bf;
+    }
+
+    /* Page-Break Blocks Mode (Default: OFF = Continuous Unbroken Flow) */
+    .pb-card-header {
+      display: none;
+    }
+    .pb-inline-marker {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0.05rem 0.42rem;
+      margin: 0 0.25rem;
+      border-radius: 0.375rem;
+      background-color: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+      vertical-align: middle;
+      user-select: none;
+    }
+    html.dark .pb-inline-marker {
+      background-color: rgba(67, 56, 202, 0.28);
+      color: #a5b4fc;
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+    .pb-inline-marker.teal-marker {
+      background-color: #f0fdfa;
+      color: #0f766e;
+      border-color: #99f6e4;
+    }
+    html.dark .pb-inline-marker.teal-marker {
+      background-color: rgba(15, 118, 110, 0.28);
+      color: #5eead4;
+      border-color: rgba(20, 184, 166, 0.4);
+    }
+    .pb-segment {
+      display: inline;
+    }
+    .pb-segment + .pb-segment {
+      margin-top: 0;
+    }
+    .pb-block-space {
+      display: block;
+      margin-top: 1rem;
+    }
+
+    /* When Page-Break Blocks Mode is ON: Split into separate per-page bordered cards */
+    body.page-breaks-on .source-flow-card {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    body.page-breaks-on .pb-inline-marker {
+      display: none !important;
+    }
+    body.page-breaks-on .pb-segment {
+      display: block;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      margin-bottom: 1.25rem;
+    }
+    html.dark body.page-breaks-on .pb-segment {
+      background-color: #0f172a;
+      border-color: #1e293b;
+    }
+    body.page-breaks-on .source-block[data-source="src-b"] .pb-segment {
+      border-color: rgba(153, 246, 228, 0.8);
+    }
+    html.dark body.page-breaks-on .source-block[data-source="src-b"] .pb-segment {
+      border-color: rgba(19, 78, 74, 0.6);
+    }
+    body.page-breaks-on .pb-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    html.dark body.page-breaks-on .pb-card-header {
+      border-bottom-color: #1e293b;
+    }
+
+    /* Page visibility */
+    .spa-page {
+      display: none;
+    }
+    .spa-page.active-page {
+      display: block;
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Interactive Maslow Pyramid tiers */
+    .maslow-tier {
+      cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .maslow-tier:hover {
+      filter: brightness(1.08);
+    }
+    .maslow-tier.active-tier {
+      stroke: #1e1b4b;
+      stroke-width: 3px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22));
+    }
+    html.dark .maslow-tier.active-tier {
+      stroke: #fef08a;
+    }
+
+    /* Print / Export Current Page to PDF */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .spa-page {
+        display: none !important;
+      }
+      .spa-page.active-page {
+        display: block !important;
+      }
+      section, article, .print-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .broad-answer-body {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased highlights-on transition-colors duration-200">
+
+  <!-- ========================================================= -->
+  <!-- STICKY TOP NAVIGATION BAR & GLOBAL CONTROLS               -->
+  <!-- ========================================================= -->
+  <header class="no-print sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Row: Brand + Global Controls -->
+      <div class="h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../../../index.html"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition shrink-0"
+            title="Back to Library">
+            <span>&larr;</span>
+            <span class="hidden sm:inline">Back to Library</span>
+          </a>
+          <div class="w-9 h-9 rounded-xl bg-indigo-700 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+            M1
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+              Module 1: Introduction to Human Values
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+              Complete Master Study Hub • Sources: Module-1.pdf (p.1–9) &amp; mod1 mod3.pdf (p.2,3,9,10)
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Page-Break Blocks Toggle (Default: OFF = Continuous Flow) -->
+          <button id="btn-page-breaks" type="button"
+            class="page-breaks-toggle inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition"
+            title="Toggle Splitting Notes by PDF Page Breaks (OFF = Continuous Flow)">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7" /></svg>
+            <span class="hidden lg:inline page-breaks-lbl">Page-Break Blocks: OFF</span>
+          </button>
+
+          <!-- Highlight Key Terms -->
+          <button id="btn-highlights" type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200 dark:bg-amber-500/20 dark:text-amber-300 transition"
+            title="Toggle Key Term Highlights">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+            <span class="hidden xl:inline" id="lbl-highlights">Highlights: ON</span>
+          </button>
+
+          <!-- Uncertainty Notes -->
+          <button id="btn-uncertainty" type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-orange-100 text-orange-900 hover:bg-orange-200 dark:bg-orange-500/20 dark:text-orange-300 transition"
+            title="Show/Hide Amber Underlines & Bouncy Hover Notes">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span class="hidden xl:inline" id="lbl-uncertainty">Underlines: ON</span>
+          </button>
+
+          <!-- Dark/Light Mode -->
+          <button id="btn-theme" type="button"
+            class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition"
+            title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+          </button>
+
+          <!-- Print / Export PDF -->
+          <button id="btn-print" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-700 text-white hover:bg-indigo-800 shadow-sm transition"
+            title="Print or Export Current Page to PDF">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+            <span class="hidden sm:inline">Print / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: 5-Page Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5 no-scrollbar" aria-label="Main 5-Page Navigation">
+        <button data-page="page-1" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-indigo-700 text-white shadow-sm">
+          <span class="px-1.5 py-0.5 rounded-md bg-white/20 text-[11px]">1</span> Verbatim Notes
+        </button>
+        <button data-page="page-2" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+          <span class="px-1.5 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-[11px]">2</span> Visual Short Notes
+        </button>
+        <button data-page="page-3" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+          <span class="px-1.5 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-[11px]">3</span> One-Shot Summary
+        </button>
+        <button data-page="page-4" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+          <span class="px-1.5 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-[11px]">4</span> 100 MCQ Quiz
+        </button>
+        <button data-page="page-5" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+          <span class="px-1.5 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-[11px]">5</span> 25 Broad Q&amp;As
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Shell -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 1: VERBATIM HANDWRITTEN NOTES (UNABRIDGED — ZERO TRUNCATION)         -->
+    <!-- ========================================================================= -->
+    <div id="page-1" class="spa-page active-page space-y-6">
+      <!-- Page 1 Header -->
+      <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">Page 1 of 5</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">Zero Truncation • Word-for-Word</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/25 text-amber-200 border border-amber-300/40">✨ Hover or tap amber-underlined words for handwriting notes</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Verbatim Handwritten Notes</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+          Complete, unabridged transcription of Module 1 from both handwritten PDFs: <strong>Module-1.pdf (Pages 1–9)</strong> and <strong>mod1 mod3.pdf (Module 1 Pages ONLY: 2, 3, 9, 10)</strong>. Hover over or tap any dotted amber-underlined word to pop up its handwriting interpretation.
+        </p>
+      </div>
+
+      <!-- Source Filter Bar -->
+      <div class="no-print bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-src-filter="all" class="src-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-700 text-white transition">
+            All Sources (Unified with Badges)
+          </button>
+          <button data-src-filter="src-a" class="src-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition">
+            Module-1.pdf Only (Pages 1–9)
+          </button>
+          <button data-src-filter="src-b" class="src-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition">
+            mod1 mod3.pdf Only (Pages 2, 3, 9, 10)
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button"
+            class="page-breaks-toggle px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 transition">
+            <span class="page-breaks-lbl">Page-Break Blocks: OFF</span>
+          </button>
+          <button id="btn-diff-toggle" type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800 transition">
+            Side-by-Side Diff Highlights: OFF
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== SOURCE A: Module-1.pdf (Pages 1–9) ==================== -->
+      <div class="source-block space-y-4" data-source="src-a">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-indigo-700 text-white text-xs font-extrabold uppercase tracking-wider">Source A</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Module-1.pdf — Pages 1 to 9 (Complete Continuous Flow)</h3>
+          </div>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Inline badges (<code class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-bold">p.2</code>) show exact PDF page turns</span>
+        </div>
+
+        <article class="source-flow-card bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm font-serif text-[16.5px] leading-relaxed text-slate-800 dark:text-slate-200">
+          <!-- Page 1 -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Source: Module-1.pdf — Page 1</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Date: <span class="u-word" tabindex="0">96/8/16<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Raw handwritten date looks like <em>"96/8/16"</em> or <em>"21/8/26"</em> — likely <strong>26/8/26</strong> (consistent with the August 2026 dates on later pages).</span></span></span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3 mb-4 font-sans">
+              <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Module 1: Introduction to Human Values — Harmony between the self and the body.</h4>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">p.1 Date: <span class="u-word" tabindex="0">96/8/16<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Raw handwritten date looks like <em>"96/8/16"</em> or <em>"21/8/26"</em> — likely <strong>26/8/26</strong>.</span></span></span>
+            </div>
+            <span>
+              Any human existence we think of <span class="pdf-diff">comprises of</span> two separate constructs, the <mark class="key-term">self</mark> and the <mark class="key-term">body</mark>. The body is the <mark class="key-term">shell</mark> or the <mark class="key-term">receptacle</mark> that houses the self. The body carries the <mark class="key-term">soul</mark> and the <mark class="key-term">spirit</mark> within that soul, and it is this soul and spirit that carries <mark class="key-term">consciousness</mark>. It is this consciousness that leads to the <span class="pdf-diff"><mark class="key-term">framing of the self</mark></span>. So, on one hand the self and the body are two <mark class="key-term">distinct constructs</mark> and on the other hand, they <mark class="key-term">overlap</mark>. Going by the parameter of being distinct, it can be said that the needs of the self are <mark class="key-term">qualitative</mark> in nature. As the self embodies <mark class="key-term">paraphernalia of basic human aspirations</mark>, which desires to be in <span class="pdf-diff">continuous happiness and prosperity</span>. The needs of the body on the other hand are <mark class="key-term">physical facilities</mark> and are <mark class="key-term">quantitative</mark> in nature. All these qualitative and quantitative needs taken together help in creating a <mark class="key-term">sync between the body and the self</mark>. It is the self
+            </span>
+          </div>
+
+          <!-- Page 2 (continues mid-sentence seamlessly in continuous mode) -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Source: Module-1.pdf — Page 2</span>
+              <span class="text-xs text-slate-400">Continuation from Page 1</span>
+            </div>
+            <span class="pb-inline-marker" title="Page 2 of Module-1.pdf">p.2</span>
+            <span>
+              that gets instilled with the right values that are taught from our homes. The values that help in framing the self along with the body help the humans to be in <mark class="key-term">harmony with the self first and then with the society</mark>. The values that get instilled in us in forming the self are:
+            </span>
+            <ol class="list-decimal list-inside text-[16px] space-y-1 text-slate-800 dark:text-slate-200 pl-2 my-3">
+              <li><mark class="key-term">Human values</mark> :-</li>
+              <li><mark class="key-term">Spiritual values</mark> :-</li>
+              <li><mark class="key-term">Religious values</mark> :-</li>
+              <li><mark class="key-term">Ethical values</mark> :-</li>
+              <li><mark class="key-term">Environmental values</mark> :-</li>
+              <li><mark class="key-term">Social values</mark> :-</li>
+            </ol>
+          </div>
+
+          <!-- Page 3 -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Source: Module-1.pdf — Page 3</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Date: <span class="u-word" tabindex="0">28/8/20<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Handwriting/OCR looks like <em>"28/8/20"</em> — likely <strong>28/8/26</strong>.</span></span></span>
+            </div>
+            <div class="pb-block-space border-t border-slate-100 dark:border-slate-800 pt-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-sans">
+                <h4 class="font-bold text-base text-slate-900 dark:text-white"><span class="pb-inline-marker ml-0">p.3</span> Module 1 :- (Definitions of Values)</h4>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Date: <span class="u-word" tabindex="0">28/8/20<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Handwriting/OCR looks like <em>"28/8/20"</em> — likely <strong>28/8/26</strong>.</span></span></span>
+              </div>
+              <div class="space-y-3">
+                <p><strong><mark class="key-term">Human values</mark>:</strong> The values that are <span class="u-word" tabindex="0">inculcated<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Cramped handwriting looks like <em>"meanarated / ineleated"</em> — clearly meant to be <strong>inculcated</strong>.</span></span> within us right from the home from the time when we start developing our <mark class="key-term">conscience</mark> are considered to be the basic human values which we carry forward all through our life in order to comply with the laws and <span class="u-word" tabindex="0">precepts<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Slightly smudged handwriting — confirmed as <strong>precepts</strong> (also matches <code>mod1 mod3.pdf</code> p.2).</span></span> set by institutions.</p>
+                <p><strong><mark class="key-term">Social values</mark> :-</strong> The values that we as human beings integrate as a part of the society. The values vary according to <mark class="key-term">context and situations</mark> depending on the <mark class="key-term">feedback and judgement of others</mark>.</p>
+                <p><strong><mark class="key-term">Spiritual values</mark> :-</strong> Spiritual values are the ones that cannot be mixed with religious values because spirit is something that is supposed to be <mark class="key-term">internalized</mark> by an individual and that can be something within or external forces beyond God, which can include even something like the <mark class="key-term">nature</mark>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Page 4 -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Source: Module-1.pdf — Page 4</span>
+              <span class="text-xs text-slate-400">Values (contd.) &amp; 3 Modes</span>
+            </div>
+            <div class="space-y-3 mt-3">
+              <p><span class="pb-inline-marker ml-0">p.4</span> <strong><mark class="key-term">Religious values</mark> :-</strong> Religious values are the ones that are once again initiated by homes or families in majority of cases. These values are <span class="u-word" tabindex="0"><mark class="key-term">dogmatic</mark><span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Raw handwriting looks like <em>"log bratic / dogenatic"</em> — meant to be <strong>dogmatic</strong>.</span></span> in nature and are different from spiritual values.</p>
+              <p><strong><mark class="key-term">Ethical values</mark> :-</strong> Ethical values differ from person to person, working as a <mark class="key-term">catalyst</mark> in supporting a person putting his or her full potential in the situation which demands utmost display of <mark class="key-term">ethicality</mark>.</p>
+              <p><strong><mark class="key-term">Environmental values</mark> :-</strong> Environmental values though are not as such initiated from home, but we get sensitized about it as we grow older, by seeing the hazards the planet is facing because of <span class="u-word" tabindex="0">hurling<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Handwriting looks like <em>"murcing / hurting"</em> — meant to be <strong>hurling</strong> (harm upon the environment).</span></span> harm upon the environment.</p>
+              <p>Having spoken about the values, it is important to mention that the self, besides possessing the aforesaid values, also houses three very important <span class="u-word" tabindex="0"><mark class="key-term">[modes]</mark><span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Word before <em>"of desire"</em> is struck/unclear and reads like <em>"todes"</em> — likely <strong>modes</strong> (or traits).</span></span> of <mark class="key-term">desire</mark>, <mark class="key-term">thought</mark> and <span class="u-word pdf-diff" tabindex="0"><mark class="key-term">[expectations]</mark><span class="u-tip" role="tooltip"><strong class="tip-badge">Confirmed</strong>Clipped off the bottom edge of Page 4 in <code>Module-1.pdf</code> — confirmed as <strong>expectations</strong> from <code>mod1 mod3.pdf</code> Page 3.</span></span>.</p>
+            </div>
+          </div>
+
+          <!-- Page 5 -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Source: Module-1.pdf — Page 5</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Date: <span class="u-word" tabindex="0">29/6/26<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Written as <em>"29/6/26"</em> — likely <strong>29/8/26</strong> in chronological sequence with Pages 1 &amp; 3.</span></span></span>
+            </div>
+            <div class="pb-block-space border-t border-slate-100 dark:border-slate-800 pt-4 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-sans">
+                <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white"><span class="pb-inline-marker ml-0">p.5</span> Module 1 :- Maslow's Hierarchy of Needs — Theory explained through the pyramid</h4>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Date: <span class="u-word" tabindex="0">29/6/26<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Written as <em>"29/6/26"</em> — likely <strong>29/8/26</strong>.</span></span></span>
+              </div>
+
+              <!-- Exact inline SVG reproduction of handwritten 8-tier pyramid -->
+              <div class="bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 font-sans">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 text-center mb-2">Handwritten Pyramid Reproduction (As Drawn in Both PDFs)</p>
+                <svg viewBox="0 0 720 332" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="Handwritten Maslow's 8-tier pyramid reproduction">
+                  <g class="fill-indigo-50 dark:fill-slate-800 stroke-slate-600 dark:stroke-slate-400" stroke-width="1.5">
+                    <path d="M355 14H525L546.9 52H333.1Z"/>
+                    <path d="M333.1 52H546.9L568.75 90H311.25Z"/>
+                    <path d="M311.25 90H568.75L590.6 128H289.4Z"/>
+                    <path d="M289.4 128H590.6L612.5 166H267.5Z"/>
+                    <path d="M267.5 166H612.5L634.4 204H245.6Z"/>
+                    <path d="M245.6 204H634.4L656.25 242H223.75Z"/>
+                    <path d="M223.75 242H656.25L678.1 280H201.9Z"/>
+                    <path d="M201.9 280H678.1L700 318H180Z"/>
+                  </g>
+                  <g text-anchor="middle" class="fill-slate-900 dark:fill-slate-100 text-[13px] font-semibold">
+                    <text x="440" y="38">Transcendence</text>
+                    <text x="440" y="76">Self Actualization</text>
+                    <text x="440" y="114">Cognitive Needs</text>
+                    <text x="440" y="152">Aesthetic Needs</text>
+                    <text x="440" y="190">Esteem Needs</text>
+                    <text x="440" y="228">Love &amp; Belongingness Needs</text>
+                    <text x="440" y="266">Safety Needs</text>
+                    <text x="440" y="304">Physiological Needs</text>
+                    <text transform="translate(38 133) rotate(-90)" class="fill-indigo-700 dark:fill-indigo-300 font-bold">Growth Needs</text>
+                    <text transform="translate(140 280) rotate(-90)" class="fill-amber-700 dark:fill-amber-400 font-bold">Deficiency Needs</text>
+                  </g>
+                  <path d="M64 236V30M57 40l7-10 7 10" fill="none" stroke="#4f46e5" stroke-width="2" />
+                  <path d="M170 244H160V316H170" fill="none" stroke="#d97706" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+            <span>
+              <mark class="key-term">Abraham Maslow</mark> is an American psychologist who proposed the <mark class="key-term">hierarchy of needs</mark> theory in a paper called '<mark class="key-term">Theory of Human Motivation</mark>' in the year <span class="u-word" tabindex="0">1945<span class="u-tip" role="tooltip"><strong class="tip-badge">Fact-Check</strong>Written/smudged as <em>"1945"</em> in both PDFs — historically published in <strong>1943</strong>.</span></span>. He explained the theory with the aid of a <mark class="key-term">pyramid</mark> in which he has put the different human needs in several <mark class="key-term">tiers</mark>, with the <mark class="key-term">physiological needs</mark> occupying the lowest rung of the ladder and <mark class="key-term">transcendence</mark> at the top. With the help of the pyramid, he tries to explain how human beings <span class="u-word" tabindex="0">evolve<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Raw cursive looks like <em>"encre / елосне"</em> — meant to be <strong>evolve</strong>.</span></span> in real life passing
+            </span>
+          </div>
+
+          <!-- Page 6 (continues mid-sentence seamlessly in continuous mode) -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Source: Module-1.pdf — Page 6</span>
+              <span class="text-xs text-slate-400">Case Study &amp; Cooley</span>
+            </div>
+            <span class="pb-inline-marker" title="Page 6 of Module-1.pdf">p.6</span>
+            <span>through the different levels of needs.</span>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 my-4 font-sans">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-2">For any case study :-</h4>
+              <ol class="list-decimal list-inside font-serif text-[15.5px] space-y-1 text-slate-800 dark:text-slate-200">
+                <li><mark class="key-term">Background</mark> of the problem</li>
+                <li><mark class="key-term">Analysis</mark> of the problem</li>
+                <li><mark class="key-term">Conclusion</mark> of the problem</li>
+                <li><mark class="key-term">Recommendation / solution</mark> to the problem</li>
+              </ol>
+            </div>
+
+            <div class="pb-block-space space-y-3">
+              <h4 class="font-sans font-bold text-base sm:text-lg text-slate-900 dark:text-white">Cooley's Looking Glass Self Theory</h4>
+              <p>
+                The <mark class="key-term">looking glass self</mark> theory proposed by the American sociologist-psychologist <mark class="key-term">Charles Horton Cooley</mark> in the year <span class="u-word" tabindex="0">1930<span class="u-tip" role="tooltip"><strong class="tip-badge">Fact-Check</strong>Written as <em>"1930"</em> in both PDFs — historically published in <strong>1902</strong>.</span></span> in a book called '<mark class="key-term">Human Nature and Social Order</mark>', tried to explain that human behaviour conforms to the assessment done by the society after getting to experience human attitude through different actions or social acts. Based on this, Cooley proposed three stages of development of a human being:
+              </p>
+              <ol class="list-decimal list-inside text-[16px] space-y-1 text-slate-800 dark:text-slate-200 pl-2">
+                <li><mark class="key-term">Imagination of appearance</mark></li>
+                <li><mark class="key-term">Imagination of judgement</mark></li>
+                <li><span class="u-word" tabindex="0"><mark class="key-term">Developing of self-feeling, acting upon the judgement</mark><span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Phrasing is cramped at the bottom edge of Page 6 — reads as <em>"Imagination of self feeling, acting upon the judgement"</em>.</span></span></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Page 7 -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Source: Module-1.pdf — Page 7</span>
+              <span class="text-xs text-slate-400">Mead's Theory</span>
+            </div>
+            <div class="pb-block-space border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
+              <h4 class="font-sans font-bold text-base sm:text-lg text-slate-900 dark:text-white"><span class="pb-inline-marker ml-0">p.7</span> Mead's Theory of Social Development</h4>
+              <p>
+                <mark class="key-term">George Herbert Mead</mark> identifies three entities within an individual — '<mark class="key-term">I</mark>', '<mark class="key-term">Me</mark>' and '<mark class="key-term">Self</mark>'.
+              </p>
+              <ul class="list-disc list-inside text-[16px] space-y-1 text-slate-800 dark:text-slate-200 pl-2">
+                <li><strong>'I' →</strong> <mark class="key-term">Instinctive</mark> display towards different situations.</li>
+                <li><strong>'Me' →</strong> <mark class="key-term">Socialized, conscious</mark> display of attitude towards different situations.</li>
+                <li><strong>'Self' →</strong> <mark class="key-term">Balance between 'I' and 'Me'</mark>.</li>
+              </ul>
+              <p>
+                Mead proposes three different phases to display oneself as a part of the society, which is an important aspect of social development:
+              </p>
+              <ol class="list-decimal list-inside text-[16px] space-y-1 text-slate-800 dark:text-slate-200 pl-2">
+                <li><mark class="key-term">Preparatory stage</mark> → (0–2) years</li>
+                <li><mark class="key-term">Play stage</mark> → (2–6) years</li>
+                <li><span class="u-word" tabindex="0"><mark class="key-term">Imitation stage</mark> → 6–beyond<span class="u-tip" role="tooltip"><strong class="tip-badge">Fact-Check</strong>Both handwritten PDFs write <em>"Imitation stage → 6–beyond"</em>. Standard sociology textbooks call Stage 3 the <strong>Game stage</strong> (and place imitation in Stage 1).</span></span></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Page 8 -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Source: Module-1.pdf — Page 8</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300">Exclusive to Module-1.pdf</span>
+              </div>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Date: 3/11/26</span>
+            </div>
+            <div class="pb-block-space border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-sans">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="pb-inline-marker ml-0">p.8</span>
+                  <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Module 1 :- Talcott Parsons' Social Action Theory <span class="text-xs font-normal text-slate-400">(handwritten as Talcot Parson's)</span></h4>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300">Exclusive to Module-1.pdf</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Date: 3/11/26</span>
+              </div>
+              <p>
+                <mark class="key-term">Talcott Parsons</mark>, an American sociologist, talked about the <mark class="key-term">social action theory</mark> in his book called '<mark class="key-term">Structure of Social Action</mark>' in the year <mark class="key-term">1937</mark>. The purpose behind proposing this theory was to <mark class="key-term">bridge the gap between individual human intent and the universal social order</mark>. In a bid to do this, he proposed certain key elements, which are:
+              </p>
+              <ol class="list-decimal list-inside text-[16px] space-y-1 text-slate-800 dark:text-slate-200 pl-2">
+                <li><mark class="key-term">The actor</mark></li>
+                <li><mark class="key-term">Goal</mark></li>
+                <li><mark class="key-term">Situation</mark></li>
+                <li><span class="u-word" tabindex="0"><mark class="key-term">Social system</mark><span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Raw cursive looks like <em>"Social suster"</em> — clearly meant to be <strong>Social system</strong>.</span></span></li>
+              </ol>
+              <p>The social actions according to this theory are:</p>
+              <ol class="list-decimal list-inside text-[16px] space-y-1 text-slate-800 dark:text-slate-200 pl-2">
+                <li><mark class="key-term">Purposeful or goal-oriented</mark></li>
+                <li><mark class="key-term">Contextually embedded</mark></li>
+                <li><mark class="key-term">Normatively regulated</mark></li>
+                <li><mark class="key-term">Energetic</mark></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Page 9 -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Source: Module-1.pdf — Page 9</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300">Exclusive to Module-1.pdf</span>
+              </div>
+              <span class="text-xs text-slate-400">Characteristics of Social Actions</span>
+            </div>
+            <div class="space-y-3 mt-3">
+              <p><span class="pb-inline-marker ml-0">p.9</span> <strong><mark class="key-term">Purposeful or goal-oriented</mark>:</strong> Every social action that is undertaken by every member of the society is spearheaded towards the goal, without which the communication / the actions become <mark class="key-term">futile</mark>.</p>
+              <p><strong><mark class="key-term">Contextually embedded</mark>:</strong> Every social action is dependent on a context and thus our actions vary contextually.</p>
+              <p><strong><mark class="key-term">Normatively regulated</mark>:</strong> Every social action depends on our <mark class="key-term">shared cultural values</mark> and are regulated largely by the <mark class="key-term">norms of the society</mark>.</p>
+              <p><strong><mark class="key-term">Energetic</mark>:</strong> As humans whenever we interact with society, we do it with a lot of <mark class="key-term">energy and vigour</mark>, so that the action becomes purposeful.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ==================== SOURCE B: mod1 mod3.pdf (Pages 2, 3, 9, 10) ==================== -->
+      <div class="source-block space-y-4 pt-4" data-source="src-b">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-teal-700 text-white text-xs font-extrabold uppercase tracking-wider">Source B</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">mod1 mod3.pdf — Module 1 Pages ONLY (Pages 2, 3, 9, 10 Continuous Flow)</h3>
+          </div>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Inline badges (<code class="px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 font-bold">p.3</code>) show exact PDF page turns</span>
+        </div>
+
+        <article class="source-flow-card bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-teal-200/80 dark:border-teal-900/60 shadow-sm font-serif text-[16.5px] leading-relaxed text-slate-800 dark:text-slate-200">
+          <!-- Page 2 -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300">Source: mod1 mod3.pdf — Page 2</span>
+              <span class="text-xs text-slate-400">Module 1: Interaction with human values</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3 mb-4 font-sans">
+              <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Module - 1: Interaction with human values — Harmony b/w self and the body :-</h4>
+              <span class="text-xs font-semibold text-teal-700 dark:text-teal-300">p.2</span>
+            </div>
+            <div class="space-y-3">
+              <p>
+                Any human existence we think of <span class="u-word pdf-diff" tabindex="0">[as] comprised of<span class="u-tip" role="tooltip"><strong class="tip-badge">Edit Note</strong>Original handwriting omits <em>"as"</em> (<em>"we think of comprised of"</em>) and misspells <em>"existance"</em>.</span></span> two separate constructs: the <mark class="key-term">self</mark> and the <mark class="key-term">body</mark>. The body is the shell or the receptacle that houses the self. The body carries the soul and the spirit within the soul, and it is this soul and spirit that carries consciousness, and it is this consciousness that leads to the <span class="u-word pdf-diff" tabindex="0"><mark class="key-term">framing of the shell</mark><span class="u-tip" role="tooltip"><strong class="tip-badge">Cross-PDF Diff</strong><code>mod1 mod3.pdf</code> writes <strong>"framing of the shell"</strong>, whereas <code>Module-1.pdf</code> (p.1) writes <strong>"framing of the self"</strong>.</span></span>. So, on one hand soul and body are two distinct constructs and on the other they overlap. Going by the parameter of being distinct, it can be said that the needs of the self are qualitative in nature. As the self embodies paraphernalia of basic human aspirations, which desires to be in <span class="pdf-diff">continuous happiness and prosperities</span>, the needs of the body on the other hand are physical facilities and are quantitative in nature. All these qualitative and quantitative needs taken together help in creating a sync between body and the self. It is the self that gets instilled with the values that are taught right from our homes. The values that help in framing the self along with the body help the humans to be in harmony with the self first and then with the society. The values that got instilled in us in forming the self are:
+              </p>
+              <p>
+                <strong>1. <mark class="key-term">Human values</mark>:</strong> The values that are inculcated from home within us right from the time when we start developing our conscience are considered to be the basic human values which we carry forward all through our life in order to comply with the laws and precepts set by institutions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Page 3 (continues items 2–6 seamlessly in continuous mode) -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300">Source: mod1 mod3.pdf — Page 3</span>
+              <span class="text-xs text-slate-400">Values (Items 2–6) &amp; 3 Modes</span>
+            </div>
+            <div class="space-y-3 mt-3">
+              <p><span class="pb-inline-marker teal-marker ml-0">p.3</span> <strong>2. <mark class="key-term">Social values</mark>:</strong> The values that we as human beings integrate as a part of the society are social values. These values vary according to context and situations depending on the feedback and judgement of others.</p>
+              <p><strong>3. <mark class="key-term">Spiritual values</mark> :-</strong> Spiritual values are the ones that cannot be mixed with religious values because spirit is something that is supposed to be internalized by an individual and that can be something within or maybe external forces beyond god, which can include even something like the nature.</p>
+              <p><strong>4. <mark class="key-term">Religious values</mark> :-</strong> Religious values are the ones that are initiated from home or family in majority of the cases. These values are dogmatic in nature and thus different from spiritual values.</p>
+              <p><strong>5. <mark class="key-term">Ethical values</mark> :-</strong> Ethical values differ from person to person working as catalyst in supporting a person putting his or her full potential in a situation which demands utmost display of Ethicality.</p>
+              <p><strong>6. <mark class="key-term">Environmental values</mark> :-</strong> Environmental values though are not as such initiated from home but we get sensitized about it as we grow older, by seeing the hazards the planet is facing because of hurling harm upon the environment.</p>
+              <p>Having spoken about the values, it is important to mention that the self, besides possessing the aforesaid values, also houses three very imp. <span class="u-word" tabindex="0"><mark class="key-term">[todes → modes]</mark><span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>Raw word before <em>"of desire"</em> looks like <em>"todes"</em> (with a crossed-out word before it) — likely <strong>modes</strong> (or traits).</span></span> of desire, thought and <span class="u-word pdf-diff" tabindex="0"><mark class="key-term">expectations</mark><span class="u-tip" role="tooltip"><strong class="tip-badge">Key Confirmation</strong>This page confirms the final word <strong>expectations</strong>, which was clipped off the bottom of Page 4 in <code>Module-1.pdf</code>.</span></span>.</p>
+            </div>
+          </div>
+
+          <!-- Page 9 -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300">Source: mod1 mod3.pdf — Page 9</span>
+              <span class="text-xs text-slate-400">Maslow &amp; Case Study</span>
+            </div>
+            <div class="pb-block-space border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
+              <h4 class="font-sans font-bold text-base sm:text-lg text-slate-900 dark:text-white"><span class="pb-inline-marker teal-marker ml-0">p.9</span> Module-1: Maslow's Hierarchy of Needs theory explained through the pyramid</h4>
+              <p>
+                <em>[8-tier pyramid drawn from bottom to top: Physiological needs, Safety needs, Love &amp; Belongingness needs, Esteem needs, Aesthetic needs, Cognitive needs, Self Actualization, Transcendence — with Deficiency Needs bracket on bottom 2 tiers and Growth Needs upward arrow on the left.]</em><br /><br />
+                Abraham Maslow is an American psychologist who proposed the hierarchy of needs theory in a paper called "Theory of Human Motivation" in the year <span class="u-word" tabindex="0">1945<span class="u-tip" role="tooltip"><strong class="tip-badge">Fact-Check</strong>Written as <em>"1945"</em> in the notes — historically published in <strong>1943</strong>.</span></span>. He explained the theory with the aid of a pyramid in which he has put the human needs in several tiers, with the physiological needs occupying the lowest rung of the ladder and transcendence at the top. With the help of the pyramid he tries to explain how human beings evolve in real life passing through the different levels of needs.
+              </p>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 font-sans">
+                <h5 class="font-bold text-sm text-slate-900 dark:text-white mb-2">For any case study:</h5>
+                <ul class="list-disc list-inside font-serif text-[15.5px] space-y-1 text-slate-800 dark:text-slate-200">
+                  <li><span class="u-word pdf-diff" tabindex="0">Heading<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>First bullet starts with an unclear word looking like <em>"hearing / head"</em> — likely <strong>Heading: Background of the problem</strong>.</span></span>: Background of the problem</li>
+                  <li>Analysis of the problem</li>
+                  <li>Conclusion of the problem</li>
+                  <li>Recommendation of solution</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Page 10 -->
+          <div class="pb-segment">
+            <div class="pb-card-header font-sans">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300">Source: mod1 mod3.pdf — Page 10</span>
+              <span class="text-xs text-slate-400">Cooley &amp; Mead</span>
+            </div>
+            <div class="pb-block-space border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
+              <h4 class="font-sans font-bold text-base sm:text-lg text-slate-900 dark:text-white"><span class="pb-inline-marker teal-marker ml-0">p.10</span> # Cooley's Looking glass self Theory</h4>
+              <p>
+                Looking glass self theory, proposed by Charles Horton Cooley, the American sociologist-psychologist, in the year <span class="u-word" tabindex="0">1930<span class="u-tip" role="tooltip"><strong class="tip-badge">Fact-Check</strong>Written as <em>"1930"</em> in the notes — originally published in <strong>1902</strong>.</span></span> in a book called "Human Nature &amp; Social Order", tried to explain that human behaviour conforms to the assessment done by the society after getting to experience human attitude through different actions. Based on this Cooley proposed 3 stages of social development in human being:
+              </p>
+              <ol class="list-[lower-roman] list-inside text-[16px] space-y-1 text-slate-800 dark:text-slate-200 pl-2">
+                <li>Imagination appearance</li>
+                <li><span class="u-word pdf-diff" tabindex="0">Imagination judgement<span class="u-tip" role="tooltip"><strong class="tip-badge">Handwriting Note</strong>Written in the notebook using a ditto mark (") under <em>"Imagination"</em> followed by <em>"Judgement"</em>.</span></span></li>
+                <li>Self feeling acting upon the judgements</li>
+              </ol>
+
+              <h4 class="font-sans font-bold text-base sm:text-lg text-slate-900 dark:text-white pt-2"># Mead's Theory of Social Development</h4>
+              <p>
+                George Herbert Mead identifies 3 entities within an individual: (i) <strong>I</strong> → Instinctive, (ii) <strong>Me</strong> → Conscious, socialized, (iii) <strong>Self</strong> → balances b/w I and Me.<br />
+                Mead proposes 3 phases to display oneself as a part of the society, which is an important aspect of social development:
+              </p>
+              <ol class="list-decimal list-inside text-[16px] space-y-1 text-slate-800 dark:text-slate-200 pl-2">
+                <li>Preparatory Stage (<span class="u-word pdf-diff" tabindex="0">[mo/no]<span class="u-tip" role="tooltip"><strong class="tip-badge">Might Be</strong>The word before <em>"child"</em> is unclear (looks like <em>"mo"</em> or <em>"no"</em>) — might be <strong>"in a child"</strong>.</span></span> child (0–2) years)</li>
+                <li>Play Stage [(2–6) years]</li>
+                <li><span class="u-word" tabindex="0">Imitation Stage [6 years and beyond]<span class="u-tip" role="tooltip"><strong class="tip-badge">Fact-Check</strong>Written as <em>"Imitation Stage"</em> in both PDFs; standard sociology textbooks call Stage 3 the <strong>Game Stage</strong>.</span></span></li>
+              </ol>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 2: STRUCTURED VISUAL SHORT NOTES (ENHANCED FROM BOTH PDFs)           -->
+    <!-- ========================================================================= -->
+    <div id="page-2" class="spa-page space-y-8">
+      <div class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-teal-900 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-indigo-100 mb-3">Page 2 of 5 • Synthesized Study Guide</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Structured Visual Short Notes</h2>
+        <p class="text-indigo-100 text-sm sm:text-base mt-2 max-w-3xl">
+          Cleanly synthesized from both PDFs with custom interactive diagrams, comparison tables, and a cross-PDF &amp; textbook reconciliation table.
+        </p>
+      </div>
+
+      <!-- 1. Self vs. Body & Harmony -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Topic 1 • Module-1.pdf p.1–2 &amp; mod1 mod3.pdf p.2</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">1. Self vs. Body &amp; Harmony</h3>
+        </div>
+
+        <!-- SVG Venn Diagram -->
+        <div class="bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+          <svg viewBox="0 0 680 220" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="Self and Body Dual-Construct Venn Diagram">
+            <circle cx="245" cy="110" r="92" fill="#4f46e5" fill-opacity="0.14" stroke="#4f46e5" stroke-width="2.5" />
+            <circle cx="435" cy="110" r="92" fill="#0d9488" fill-opacity="0.14" stroke="#0d9488" stroke-width="2.5" />
+            <text x="200" y="68" text-anchor="middle" class="fill-indigo-800 dark:fill-indigo-300 font-bold text-sm">THE SELF</text>
+            <text x="200" y="90" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-xs">• Qualitative Needs</text>
+            <text x="200" y="109" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-xs">• Soul, Spirit, Consciousness</text>
+            <text x="200" y="128" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-xs">• Happiness &amp; Prosperity</text>
+            <text x="200" y="147" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-xs">• Desire, Thought, Expectations</text>
+
+            <text x="340" y="103" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 font-extrabold text-xs">SYNC /</text>
+            <text x="340" y="119" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 font-extrabold text-xs">HARMONY</text>
+            <text x="340" y="136" text-anchor="middle" class="fill-slate-500 text-[10px]">(Overlap)</text>
+
+            <text x="480" y="68" text-anchor="middle" class="fill-teal-800 dark:fill-teal-300 font-bold text-sm">THE BODY</text>
+            <text x="480" y="90" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-xs">• Quantitative Needs</text>
+            <text x="480" y="109" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-xs">• Shell / Receptacle</text>
+            <text x="480" y="128" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-xs">• Physical Facilities</text>
+            <text x="480" y="147" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 text-xs">• Houses the Self</text>
+          </svg>
+        </div>
+
+        <!-- 2-Column Comparison Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 text-left">
+                <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Dimension</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">The Self</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-teal-700 dark:text-teal-300">The Body</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Role</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Housed inside the body; framed by <mark class="key-term">consciousness</mark></td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700"><mark class="key-term">Shell or receptacle</mark> that houses the Self, soul &amp; spirit</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Nature of Needs</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700"><mark class="key-term">Qualitative</mark> (continuous happiness &amp; prosperity)</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700"><mark class="key-term">Quantitative</mark> (<mark class="key-term">physical facilities</mark>)</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Core Contents</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Values taught from home + 3 modes: <mark class="key-term">Desire, Thought, Expectations</mark></td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Physical structure acting in sync with the Self</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          <strong>Cross-PDF Detail:</strong> <code>Module-1.pdf</code> (p.1) writes <em>"consciousness leads to the framing of the self"</em>, whereas <code>mod1 mod3.pdf</code> (p.2) writes <em>"framing of the shell"</em>. Harmony is achieved with the <strong>Self first, then with society</strong>.
+        </p>
+      </section>
+
+      <!-- 2. The 6 Values That Frame the Self -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Topic 2 • Module-1.pdf p.2–4 &amp; mod1 mod3.pdf p.2–3</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">2. The 6 Values That Frame the Self</h3>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 space-y-1.5">
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-300">1. Human Values</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Origin:</strong> Inculcated from home when conscience develops.</p>
+            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>Function:</strong> Basic life-long values to comply with <mark class="key-term">laws &amp; precepts</mark> of institutions.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50/60 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 space-y-1.5">
+            <h4 class="font-bold text-sky-900 dark:text-sky-300">2. Social Values</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Origin:</strong> Integrated as part of society.</p>
+            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>Nature:</strong> Vary by <mark class="key-term">context &amp; situations</mark>, depending on <mark class="key-term">feedback &amp; judgement of others</mark>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-purple-50/60 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800/60 space-y-1.5">
+            <h4 class="font-bold text-purple-900 dark:text-purple-300">3. Spiritual Values</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Nature:</strong> <mark class="key-term">Internalized</mark> by the individual (NOT religious).</p>
+            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>Scope:</strong> Something within or external forces beyond God, including <mark class="key-term">nature</mark>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 space-y-1.5">
+            <h4 class="font-bold text-amber-900 dark:text-amber-300">4. Religious Values</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Origin:</strong> Initiated by homes/families in majority of cases.</p>
+            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>Nature:</strong> <mark class="key-term">Dogmatic</mark> in nature; distinct from spiritual values.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 space-y-1.5">
+            <h4 class="font-bold text-rose-900 dark:text-rose-300">5. Ethical Values</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Nature:</strong> Differ from person to person.</p>
+            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>Function:</strong> Act as a <mark class="key-term">catalyst</mark> helping a person apply full potential in situations demanding utmost <mark class="key-term">ethicality</mark>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 space-y-1.5">
+            <h4 class="font-bold text-emerald-900 dark:text-emerald-300">6. Environmental Values</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400"><strong>Origin:</strong> Not initiated from home; sensitized as we <mark class="key-term">grow older</mark>.</p>
+            <p class="text-xs text-slate-700 dark:text-slate-300"><strong>Trigger:</strong> Seeing planetary hazards caused by hurling harm upon the environment.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border-l-4 border-purple-600 text-sm text-slate-700 dark:text-slate-300">
+          <strong>Key Exam Distinction — Spiritual vs. Religious Values:</strong> Spiritual values are <em>internalized</em>, personal, and can connect to forces beyond God (such as nature). Religious values are <em>initiated by family/home</em> and are <em>dogmatic</em> in nature. Never mix the two.
+        </div>
+      </section>
+
+      <!-- 3. Maslow's Hierarchy + Case Study Framework -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Topic 3 • Module-1.pdf p.5–6 &amp; mod1 mod3.pdf p.9</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">3. Maslow's Hierarchy of Needs &amp; Case Study Framework</h3>
+        </div>
+        <p class="text-sm text-slate-700 dark:text-slate-300">
+          Proposed by American psychologist <mark class="key-term">Abraham Maslow</mark> in <em>"Theory of Human Motivation"</em> (notes: 1945; historical: 1943). Click or hover any tier below to inspect it:
+        </p>
+
+        <!-- Interactive 8-Tier SVG Pyramid -->
+        <div class="bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+          <svg viewBox="0 0 740 415" class="w-full max-w-3xl mx-auto h-auto select-none" role="img" aria-label="Interactive Maslow 8-Tier Pyramid">
+            <path d="M 110 20 L 95 20 L 95 208 L 110 208" fill="none" stroke="#4f46e5" stroke-width="2.5" />
+            <text x="85" y="110" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-300 font-bold text-xs">GROWTH</text>
+            <text x="85" y="126" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-300 font-bold text-xs">NEEDS</text>
+
+            <path d="M 110 218 L 95 218 L 95 402 L 110 402" fill="none" stroke="#d97706" stroke-width="2.5" />
+            <text x="85" y="305" text-anchor="end" class="fill-amber-700 dark:fill-amber-400 font-bold text-xs">DEFICIENCY</text>
+            <text x="85" y="321" text-anchor="end" class="fill-amber-700 dark:fill-amber-400 font-bold text-xs">NEEDS</text>
+
+            <polygon class="maslow-tier" data-tier="8" points="420,15 375,65 465,65" fill="#4338ca" />
+            <text x="420" y="53" text-anchor="middle" fill="#fff" class="text-[11px] font-bold pointer-events-none">8. Transcendence</text>
+            <polygon class="maslow-tier" data-tier="7" points="372,69 468,69 505,113 335,113" fill="#4f46e5" />
+            <text x="420" y="96" text-anchor="middle" fill="#fff" class="text-xs font-bold pointer-events-none">7. Self-Actualization</text>
+            <polygon class="maslow-tier" data-tier="6" points="332,117 508,117 545,161 295,161" fill="#6366f1" />
+            <text x="420" y="144" text-anchor="middle" fill="#fff" class="text-xs font-bold pointer-events-none">6. Cognitive Needs</text>
+            <polygon class="maslow-tier" data-tier="5" points="292,165 548,165 585,209 255,209" fill="#818cf8" />
+            <text x="420" y="192" text-anchor="middle" fill="#fff" class="text-xs font-bold pointer-events-none">5. Aesthetic Needs</text>
+            <polygon class="maslow-tier" data-tier="4" points="252,215 588,215 625,259 215,259" fill="#d97706" />
+            <text x="420" y="242" text-anchor="middle" fill="#fff" class="text-xs font-bold pointer-events-none">4. Esteem Needs</text>
+            <polygon class="maslow-tier" data-tier="3" points="212,263 628,263 665,307 175,307" fill="#ea580c" />
+            <text x="420" y="290" text-anchor="middle" fill="#fff" class="text-xs font-bold pointer-events-none">3. Love &amp; Belongingness Needs</text>
+            <polygon class="maslow-tier" data-tier="2" points="172,311 668,311 705,355 135,355" fill="#e11d48" />
+            <text x="420" y="338" text-anchor="middle" fill="#fff" class="text-xs font-bold pointer-events-none">2. Safety Needs</text>
+            <polygon class="maslow-tier active-tier" data-tier="1" points="132,359 708,359 730,402 110,402" fill="#be123c" />
+            <text x="420" y="386" text-anchor="middle" fill="#fff" class="text-xs font-bold pointer-events-none">1. Physiological Needs (Lowest Rung)</text>
+          </svg>
+          <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/70 text-sm">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h4 id="maslow-title" class="font-bold text-indigo-900 dark:text-indigo-300">Tier 1: Physiological Needs</h4>
+              <span id="maslow-badge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">Deficiency Need</span>
+            </div>
+            <p id="maslow-desc" class="text-slate-600 dark:text-slate-400">The lowest rung of the ladder: basic survival needs (food, water, air, shelter, sleep).</p>
+          </div>
+        </div>
+
+        <!-- 4-Step Case Study Blueprint -->
+        <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-3">Case Study Blueprint (4 Mandatory Steps)</h4>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong class="text-indigo-600">1.</strong> Heading / Background of the problem</div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong class="text-indigo-600">2.</strong> Analysis of the problem</div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong class="text-indigo-600">3.</strong> Conclusion of the problem</div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><strong class="text-indigo-600">4.</strong> Recommendation / Solution</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Cooley's Looking-Glass Self Theory -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Topic 4 • Module-1.pdf p.6 &amp; mod1 mod3.pdf p.10</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">4. Cooley's Looking-Glass Self Theory</h3>
+        </div>
+        <p class="text-sm text-slate-700 dark:text-slate-300">
+          Proposed by <mark class="key-term">Charles Horton Cooley</mark> in <em>"Human Nature and Social Order"</em> (notes: 1930; historical: 1902). Human behaviour conforms to society's assessment after experiencing human attitude through social acts.
+        </p>
+        <div class="bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+          <svg viewBox="0 0 720 165" class="w-full max-w-3xl mx-auto h-auto" role="img" aria-label="Cooley 3-step flow diagram">
+            <rect x="10" y="20" width="205" height="95" rx="14" fill="#4f46e5" fill-opacity="0.12" stroke="#4f46e5" stroke-width="2" />
+            <text x="112" y="48" text-anchor="middle" class="fill-indigo-800 dark:fill-indigo-300 font-bold text-xs">STAGE 1</text>
+            <text x="112" y="70" text-anchor="middle" class="fill-slate-900 dark:fill-white font-bold text-xs">Imagination of</text>
+            <text x="112" y="88" text-anchor="middle" class="fill-slate-900 dark:fill-white font-bold text-xs">Appearance</text>
+
+            <path d="M 222 68 L 250 68" stroke="#6366f1" stroke-width="2.5" />
+
+            <rect x="257" y="20" width="205" height="95" rx="14" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="2" />
+            <text x="360" y="48" text-anchor="middle" class="fill-amber-800 dark:fill-amber-300 font-bold text-xs">STAGE 2</text>
+            <text x="360" y="70" text-anchor="middle" class="fill-slate-900 dark:fill-white font-bold text-xs">Imagination of</text>
+            <text x="360" y="88" text-anchor="middle" class="fill-slate-900 dark:fill-white font-bold text-xs">Judgement</text>
+
+            <path d="M 469 68 L 497 68" stroke="#d97706" stroke-width="2.5" />
+
+            <rect x="504" y="20" width="205" height="95" rx="14" fill="#0d9488" fill-opacity="0.12" stroke="#0d9488" stroke-width="2" />
+            <text x="606" y="48" text-anchor="middle" class="fill-teal-800 dark:fill-teal-300 font-bold text-xs">STAGE 3</text>
+            <text x="606" y="70" text-anchor="middle" class="fill-slate-900 dark:fill-white font-bold text-xs">Self-Feeling Acting</text>
+            <text x="606" y="88" text-anchor="middle" class="fill-slate-900 dark:fill-white font-bold text-xs">Upon Judgement</text>
+
+            <path d="M 606 122 Q 360 162 112 122" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,5" />
+            <text x="360" y="154" text-anchor="middle" class="fill-slate-500 text-[10px] italic">Continuous Social Mirror Feedback Loop</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 5. Mead's Theory of Social Development -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Topic 5 • Module-1.pdf p.7 &amp; mod1 mod3.pdf p.10</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">5. Mead's Theory of Social Development</h3>
+        </div>
+        <p class="text-sm text-slate-700 dark:text-slate-300">
+          <mark class="key-term">George Herbert Mead</mark> identifies 3 entities (<mark class="key-term">I</mark> = instinctive, <mark class="key-term">Me</mark> = conscious/socialized, <mark class="key-term">Self</mark> = balance between I &amp; Me) and 3 developmental phases.
+        </p>
+        <div class="bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+          <svg viewBox="0 0 700 180" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="Mead I vs Me balance and 3-stage timeline">
+            <line x1="200" y1="45" x2="500" y2="45" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" />
+            <polygon points="350,48 335,72 365,72" fill="#4f46e5" />
+            <circle cx="200" cy="45" r="22" fill="#e11d48" />
+            <text x="200" y="50" text-anchor="middle" fill="#fff" class="font-bold text-xs">'I'</text>
+            <circle cx="500" cy="45" r="22" fill="#4f46e5" />
+            <text x="500" y="50" text-anchor="middle" fill="#fff" class="font-bold text-xs">'Me'</text>
+            <text x="350" y="34" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300 font-bold text-xs">SELF = Balance of I &amp; Me</text>
+
+            <line x1="70" y1="125" x2="630" y2="125" stroke="#cbd5e1" stroke-width="3" />
+            <circle cx="130" cy="125" r="10" fill="#4f46e5" />
+            <text x="130" y="106" text-anchor="middle" class="fill-indigo-700 dark:fill-indigo-300 font-bold text-xs">0–2 Years</text>
+            <text x="130" y="152" text-anchor="middle" class="fill-slate-900 dark:fill-white font-bold text-xs">1. Preparatory Stage</text>
+
+            <circle cx="350" cy="125" r="10" fill="#d97706" />
+            <text x="350" y="106" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 font-bold text-xs">2–6 Years</text>
+            <text x="350" y="152" text-anchor="middle" class="fill-slate-900 dark:fill-white font-bold text-xs">2. Play Stage</text>
+
+            <circle cx="570" cy="125" r="10" fill="#0d9488" />
+            <text x="570" y="106" text-anchor="middle" class="fill-teal-700 dark:fill-teal-300 font-bold text-xs">6 Years &amp; Beyond</text>
+            <text x="570" y="152" text-anchor="middle" class="fill-slate-900 dark:fill-white font-bold text-xs">3. Imitation Stage*</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 6. Talcott Parsons' Social Action Theory -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Topic 6 • Exclusive to Module-1.pdf (Pages 8–9)</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">6. Talcott Parsons' Social Action Theory (1937)</h3>
+        </div>
+        <p class="text-sm text-slate-700 dark:text-slate-300">
+          Introduced by American sociologist <mark class="key-term">Talcott Parsons</mark> in <em>"The Structure of Social Action"</em> (<mark class="key-term">1937</mark>) to <mark class="key-term">bridge the gap between individual human intent and the universal social order</mark>.
+        </p>
+
+        <!-- Visual Bridge SVG -->
+        <div class="bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+          <svg viewBox="0 0 680 110" class="w-full max-w-2xl mx-auto h-auto" role="img" aria-label="Parsons bridge between individual human intent and universal social order">
+            <rect x="10" y="25" width="190" height="60" rx="12" fill="#4f46e5" fill-opacity="0.14" stroke="#4f46e5" stroke-width="2" />
+            <text x="105" y="51" text-anchor="middle" class="fill-indigo-900 dark:fill-indigo-200 font-bold text-xs">Individual</text>
+            <text x="105" y="68" text-anchor="middle" class="fill-indigo-900 dark:fill-indigo-200 font-bold text-xs">Human Intent</text>
+
+            <path d="M 205 55 Q 340 10 475 55" fill="none" stroke="#0d9488" stroke-width="3" />
+            <line x1="205" y1="55" x2="475" y2="55" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,4" />
+            <text x="340" y="28" text-anchor="middle" class="fill-teal-700 dark:fill-teal-300 font-extrabold text-xs">SOCIAL ACTION THEORY</text>
+            <text x="340" y="75" text-anchor="middle" class="fill-slate-500 text-[10px]">Bridges the Gap (1937)</text>
+
+            <rect x="480" y="25" width="190" height="60" rx="12" fill="#0d9488" fill-opacity="0.14" stroke="#0d9488" stroke-width="2" />
+            <text x="575" y="51" text-anchor="middle" class="fill-teal-900 dark:fill-teal-200 font-bold text-xs">Universal</text>
+            <text x="575" y="68" text-anchor="middle" class="fill-teal-900 dark:fill-teal-200 font-bold text-xs">Social Order</text>
+          </svg>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">4 Key Elements</h4>
+            <div class="grid grid-cols-2 gap-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 font-bold text-center">1. The Actor</div>
+              <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 font-bold text-center">2. Goal</div>
+              <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 font-bold text-center">3. Situation</div>
+              <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 font-bold text-center">4. Social System</div>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">4 Characteristics of Social Actions</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li><strong>1. Purposeful / Goal-oriented:</strong> Spearheaded toward a goal; otherwise futile.</li>
+              <li><strong>2. Contextually Embedded:</strong> Dependent on context; actions vary contextually.</li>
+              <li><strong>3. Normatively Regulated:</strong> Guided by shared cultural values &amp; societal norms.</li>
+              <li><strong>4. Energetic:</strong> Performed with energy and vigour to be purposeful.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Cross-PDF Reconciliation & Textbook Fact-Check Table -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Quality Check • Both PDFs vs. Standard Textbooks</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">7. Cross-PDF Reconciliation &amp; Textbook Fact-Check Table</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 text-left">
+                <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Topic / Item</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">In Handwritten Notes</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Cross-PDF / Textbook Note</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Consciousness framing</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700"><code>Module-1.pdf</code>: "framing of the self"</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700"><code>mod1 mod3.pdf</code>: "framing of the shell"</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">3 Modes of the Self</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700"><code>Module-1.pdf</code> p.4 clipped after "thought and"</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Confirmed in <code>mod1 mod3.pdf</code> p.3: <strong>expectations</strong> (word "todes" → <strong>modes</strong>)</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Maslow's Paper Year</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Written as <strong>1945</strong> in both PDFs</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Historically published in <strong>1943</strong></td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Maslow Deficiency Bracket</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Bracket drawn beside bottom <strong>2 tiers</strong></td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Standard textbooks group bottom <strong>4 tiers</strong> as Deficiency Needs</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Cooley's Book Year</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Written as <strong>1930</strong> in both PDFs</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Originally published in <strong>1902</strong></td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Mead's Stage 3 (6+ yrs)</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Written as <strong>Imitation stage</strong> in both PDFs</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Standard textbooks call Stage 3 the <strong>Game stage</strong> (Imitation = Stage 1)</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-semibold">Talcott Parsons (1937)</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Present in <code>Module-1.pdf</code> (p.8–9) only</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Not included in <code>mod1 mod3.pdf</code>; year <strong>1937</strong> matches history</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 3: ONE-SHOT REVISION SUMMARY (EXAM CHEAT SHEET)                      -->
+    <!-- ========================================================================= -->
+    <div id="page-3" class="spa-page space-y-6">
+      <div class="bg-gradient-to-br from-amber-600 via-orange-600 to-rose-700 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white mb-3">Page 3 of 5 • Ultra-Scannable Exam Cheat Sheet</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">One-Shot Revision Summary</h2>
+        <p class="text-amber-100 text-sm sm:text-base mt-2 max-w-3xl">
+          Everything in Module 1 across both PDFs condensed into rapid-fire bullets, master tables, mnemonics, and top exam traps.
+        </p>
+      </div>
+
+      <!-- Rapid-Fire Concept Bullets (6 Core Topics) -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+          <h3 class="font-extrabold text-indigo-700 dark:text-indigo-400 text-sm uppercase tracking-wider">1. Self &amp; Body</h3>
+          <ul class="list-disc list-inside text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li>Human existence = <mark class="key-term">Self</mark> + <mark class="key-term">Body</mark> (distinct yet overlapping).</li>
+            <li>Body = <mark class="key-term">shell/receptacle</mark> carrying soul &amp; spirit → <mark class="key-term">consciousness</mark>.</li>
+            <li>Self needs = <mark class="key-term">Qualitative</mark> (continuous happiness &amp; prosperity).</li>
+            <li>Body needs = <mark class="key-term">Quantitative</mark> (physical facilities).</li>
+            <li>Together they create <mark class="key-term">sync</mark>; values create harmony with <strong>Self first, then Society</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+          <h3 class="font-extrabold text-indigo-700 dark:text-indigo-400 text-sm uppercase tracking-wider">2. Six Values &amp; 3 Modes</h3>
+          <ul class="list-disc list-inside text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li><strong>Human:</strong> From home/conscience; comply with institutional laws/precepts.</li>
+            <li><strong>Social:</strong> Vary by context &amp; feedback/judgement of others.</li>
+            <li><strong>Spiritual:</strong> Internalized; beyond God; includes nature.</li>
+            <li><strong>Religious:</strong> From home/family; <mark class="key-term">dogmatic</mark>.</li>
+            <li><strong>Ethical:</strong> Person-to-person; acts as a <mark class="key-term">catalyst</mark>.</li>
+            <li><strong>Environmental:</strong> Sensitized as we grow older via planetary hazards.</li>
+            <li><strong>3 Modes of Self:</strong> <mark class="key-term">Desire, Thought, Expectations</mark>.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+          <h3 class="font-extrabold text-indigo-700 dark:text-indigo-400 text-sm uppercase tracking-wider">3. Maslow &amp; Case Study</h3>
+          <ul class="list-disc list-inside text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li><strong>Bottom → Top (8 Tiers):</strong> Physiological → Safety → Love &amp; Belongingness → Esteem → Aesthetic → Cognitive → Self-Actualization → Transcendence.</li>
+            <li><strong>Case Study (4 Steps):</strong> Background → Analysis → Conclusion → Recommendation/Solution.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+          <h3 class="font-extrabold text-indigo-700 dark:text-indigo-400 text-sm uppercase tracking-wider">4. Cooley &amp; 5. Mead</h3>
+          <ul class="list-disc list-inside text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li><strong>Cooley (Looking-Glass Self):</strong> Behaviour conforms to societal assessment. 3 stages: (1) Imagination of appearance → (2) Imagination of judgement → (3) Self-feeling acting on judgement.</li>
+            <li><strong>Mead (Entities):</strong> <mark class="key-term">I</mark> (instinctive), <mark class="key-term">Me</mark> (conscious, socialized), <mark class="key-term">Self</mark> (balance of I &amp; Me).</li>
+            <li><strong>Mead (Stages):</strong> Preparatory (0–2) → Play (2–6) → Imitation (6+ in notes; Game in textbooks).</li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+          <h3 class="font-extrabold text-purple-700 dark:text-purple-400 text-sm uppercase tracking-wider">6. Talcott Parsons' Social Action Theory (Module-1.pdf p.8–9)</h3>
+          <ul class="list-disc list-inside text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+            <li><strong>Purpose:</strong> Bridge the gap between <mark class="key-term">individual human intent</mark> and <mark class="key-term">universal social order</mark>.</li>
+            <li><strong>4 Key Elements:</strong> The Actor, Goal, Situation, Social System.</li>
+            <li><strong>4 Characteristics:</strong> Purposeful/Goal-oriented (else futile), Contextually Embedded, Normatively Regulated (shared cultural values/norms), Energetic (vigour &amp; energy).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Master Thinkers, Books & Years Table -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <h3 class="font-extrabold text-base text-slate-900 dark:text-white">Master Thinkers, Books &amp; Years Quick-Reference</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 text-left">
+                <th class="p-3 border border-slate-200 dark:border-slate-700">Thinker</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">Book / Paper</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">Notes Year</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">Historical Year</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">Core Idea</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Abraham Maslow</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700"><em>Theory of Human Motivation</em></td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">1945</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">1943</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">8-tier pyramid of human evolution through needs</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Charles Horton Cooley</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700"><em>Human Nature and Social Order</em></td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">1930</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">1902</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Looking-Glass Self (3 stages of social mirror)</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">George Herbert Mead</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700"><em>(Not named in notes)</em></td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">—</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">1934 (Mind, Self &amp; Society)</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">'I', 'Me', 'Self' + 3 developmental stages</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold">Talcott Parsons</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700"><em>Structure of Social Action</em></td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">1937</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">1937</td>
+                <td class="p-3 border border-slate-200 dark:border-slate-700">Bridges individual intent &amp; universal social order</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mnemonics & Exam Traps -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-teal-50/70 dark:bg-teal-950/30 rounded-2xl p-5 border border-teal-200 dark:border-teal-800/60 space-y-2.5">
+          <h3 class="font-extrabold text-teal-900 dark:text-teal-300 text-sm uppercase tracking-wider">Memory Mnemonics</h3>
+          <ul class="text-sm space-y-2 text-slate-700 dark:text-slate-300">
+            <li><strong>6 Values — "H-S-S-R-E-E":</strong> Human, Social, Spiritual, Religious, Ethical, Environmental.</li>
+            <li><strong>Maslow 8 Tiers — "P-S-L-E-A-C-S-T":</strong> <em>Please Stop Loving Every Apple, Collect Sweet Treats</em> (Physiological, Safety, Love, Esteem, Aesthetic, Cognitive, Self-Actualization, Transcendence).</li>
+            <li><strong>Case Study — "B-A-C-R":</strong> Background, Analysis, Conclusion, Recommendation.</li>
+            <li><strong>Parsons 4 Elements — "A-G-S-S":</strong> Actor, Goal, Situation, Social System.</li>
+            <li><strong>Parsons 4 Characteristics — "P-C-N-E":</strong> Purposeful, Contextually embedded, Normatively regulated, Energetic.</li>
+          </ul>
+        </div>
+
+        <div class="bg-rose-50/70 dark:bg-rose-950/30 rounded-2xl p-5 border border-rose-200 dark:border-rose-800/60 space-y-2.5">
+          <h3 class="font-extrabold text-rose-900 dark:text-rose-300 text-sm uppercase tracking-wider">Top Exam Traps ("Don't Mix Up")</h3>
+          <ul class="text-sm space-y-2 text-slate-700 dark:text-slate-300">
+            <li><strong>Qualitative vs. Quantitative:</strong> Self = Qualitative (happiness); Body = Quantitative (physical facilities).</li>
+            <li><strong>Spiritual vs. Religious:</strong> Spiritual = Internalized &amp; includes nature; Religious = Dogmatic &amp; family-initiated.</li>
+            <li><strong>'I' vs. 'Me' vs. 'Self':</strong> 'I' is instinctive, 'Me' is conscious/socialized, 'Self' is the balance.</li>
+            <li><strong>Parsons Elements vs. Characteristics:</strong> Elements = <em>what makes up</em> the action (Actor, Goal, Situation, Social System); Characteristics = <em>how it behaves</em> (Purposeful, Contextual, Normative, Energetic).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 4: INTERACTIVE MCQ QUIZ BANK (100 QUESTIONS)                         -->
+    <!-- ========================================================================= -->
+    <div id="page-4" class="spa-page space-y-6">
+      <div class="bg-gradient-to-br from-emerald-800 via-teal-800 to-indigo-900 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white mb-3">Page 4 of 5 • Interactive Assessment</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">100-Question Master MCQ Quiz Bank</h2>
+        <p class="text-teal-100 text-sm sm:text-base mt-2 max-w-3xl">
+          100 distinct multiple-choice questions covering every concept, thinker, year, diagram tier, and cross-PDF nuance in Module 1. Instant feedback with exact PDF source citations.
+        </p>
+      </div>
+
+      <!-- Sticky Quiz Dashboard -->
+      <div class="no-print sticky top-[112px] z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-bold">
+            <span class="text-indigo-700 dark:text-indigo-400">Score: <span id="q-score">0</span> / <span id="q-total">100</span></span>
+            <span class="text-slate-600 dark:text-slate-400">Answered: <span id="q-answered">0</span></span>
+            <span class="text-emerald-700 dark:text-emerald-400">Accuracy: <span id="q-accuracy">0%</span></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-shuffle-quiz" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition">Shuffle</button>
+            <button id="btn-reset-quiz" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300 transition">Reset Quiz</button>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div id="q-progress" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-1.5 pt-1" id="quiz-filters">
+          <button data-qfilter="all" class="q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-700 text-white">All (100)</button>
+          <button data-qfilter="Self & Body" class="q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Self &amp; Body (15)</button>
+          <button data-qfilter="6 Values" class="q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">6 Values (18)</button>
+          <button data-qfilter="Maslow & Case Study" class="q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Maslow &amp; Case Study (18)</button>
+          <button data-qfilter="Cooley" class="q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Cooley (14)</button>
+          <button data-qfilter="Mead" class="q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Mead (15)</button>
+          <button data-qfilter="Parsons" class="q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Parsons (15)</button>
+          <button data-qfilter="Fact-Check" class="q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Fact-Check (5)</button>
+          <button data-qfilter="unanswered" class="q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300">Unanswered Only</button>
+          <button data-qfilter="wrong" class="q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-900 dark:bg-rose-950/60 dark:text-rose-300">Wrong Only</button>
+        </div>
+      </div>
+
+      <!-- Quiz Questions Container -->
+      <div id="quiz-container" class="space-y-4"></div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PAGE 5: BROAD QUESTIONS & MODEL ANSWERS (25 EXAM-READY Q&As)              -->
+    <!-- ========================================================================= -->
+    <div id="page-5" class="spa-page space-y-6">
+      <div class="bg-gradient-to-br from-purple-900 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white mb-3">Page 5 of 5 • University Exam Preparation</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">25 Broad Questions &amp; Model Answers</h2>
+        <p class="text-indigo-100 text-sm sm:text-base mt-2 max-w-3xl">
+          Complete, structured exam-ready answers (5-Mark Short Notes, 10-Mark Analytical Questions, and 15-Mark Long Essays) grounded directly in <code>Module-1.pdf</code> and <code>mod1 mod3.pdf</code>.
+        </p>
+      </div>
+
+      <!-- Broad Q&A Controls -->
+      <div class="no-print bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <input id="broad-search" type="search" placeholder="Search questions or keywords (e.g., Parsons, Maslow, dogmatic)..."
+            class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div class="flex items-center gap-2">
+            <button id="btn-expand-all" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-800 hover:bg-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 transition">Expand All</button>
+            <button id="btn-collapse-all" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition">Collapse All</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="broad-filters">
+          <button data-bfilter="all" class="b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-700 text-white">All (25)</button>
+          <button data-bfilter="5 Marks" class="b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">5 Marks</button>
+          <button data-bfilter="10 Marks" class="b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">10 Marks</button>
+          <button data-bfilter="15 Marks" class="b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">15 Marks</button>
+          <button data-bfilter="Self & Body" class="b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Self &amp; Body</button>
+          <button data-bfilter="6 Values" class="b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">6 Values</button>
+          <button data-bfilter="Maslow" class="b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Maslow</button>
+          <button data-bfilter="Cooley & Mead" class="b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Cooley &amp; Mead</button>
+          <button data-bfilter="Parsons" class="b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Parsons</button>
+        </div>
+      </div>
+
+      <!-- Broad Q&A Container -->
+      <div id="broad-container" class="space-y-4"></div>
+    </div>
+
+  </main>
+
+  <footer style="margin-top:auto;border-top:1px solid rgba(148,163,184,0.28);padding:0.85rem 1.25rem;font-family:Inter,system-ui,sans-serif;font-size:0.75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;opacity:0.88;">
+    <span><strong>Compendium of Heritage</strong> &middot; An Unofficial Library for HITK</span>
+    <span style="margin-left:auto;text-align:right;">Made by <strong>Subhrajyoti Sarkar</strong> (aka Nil/azureblu) &middot; 1st Yr IT Student at HITK</span>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- COMPLETE APPLICATION SCRIPT (SPA, DIAGRAMS, 100 MCQs, 25 BROAD Q&As)      -->
+  <!-- ========================================================================= -->
+  <script>
+    (function () {
+      /* ---------------------------------------------------------
+         1. GLOBAL NAVIGATION & UI CONTROLS
+      --------------------------------------------------------- */
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const pages = document.querySelectorAll('.spa-page');
+
+      function switchPage(pageId) {
+        pages.forEach(p => p.classList.toggle('active-page', p.id === pageId));
+        navTabs.forEach(btn => {
+          const isActive = btn.dataset.page === pageId;
+          btn.className = isActive
+            ? 'nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-indigo-700 text-white shadow-sm'
+            : 'nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navTabs.forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.page)));
+
+      // Theme Toggle
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // Highlights Toggle
+      const lblHighlights = document.getElementById('lbl-highlights');
+      document.getElementById('btn-highlights').addEventListener('click', () => {
+        const on = document.body.classList.toggle('highlights-on');
+        lblHighlights.textContent = on ? 'Highlights: ON' : 'Highlights: OFF';
+      });
+
+      // Uncertainty Notes Toggle
+      const lblUncertainty = document.getElementById('lbl-uncertainty');
+      document.getElementById('btn-uncertainty').addEventListener('click', () => {
+        const hidden = document.body.classList.toggle('hide-uncertainties');
+        lblUncertainty.textContent = hidden ? 'Underlines: OFF' : 'Underlines: ON';
+      });
+
+      // Page-Break Blocks Toggle (Default: OFF = Continuous Unbroken Flow)
+      const pageBreakToggles = document.querySelectorAll('.page-breaks-toggle');
+      const pageBreakLabels = document.querySelectorAll('.page-breaks-lbl');
+      pageBreakToggles.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isOn = document.body.classList.toggle('page-breaks-on');
+          pageBreakLabels.forEach(lbl => {
+            lbl.textContent = isOn ? 'Page-Break Blocks: ON' : 'Page-Break Blocks: OFF';
+          });
+          pageBreakToggles.forEach(b => {
+            if (isOn) {
+              b.classList.add('bg-indigo-100', 'text-indigo-800', 'dark:bg-indigo-900/50', 'dark:text-indigo-300');
+              b.classList.remove('bg-slate-100', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-slate-300');
+            } else {
+              b.classList.remove('bg-indigo-100', 'text-indigo-800', 'dark:bg-indigo-900/50', 'dark:text-indigo-300');
+              b.classList.add('bg-slate-100', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-slate-300');
+            }
+          });
+        });
+      });
+
+      // Print / PDF
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      /* ---------------------------------------------------------
+         1B. VIEWPORT-EDGE COLLISION GUARD FOR BOUNCY TOOLTIPS
+      --------------------------------------------------------- */
+      function positionTooltip(wordEl) {
+        const tip = wordEl.querySelector('.u-tip');
+        if (!tip) return;
+        // Reset center transform first to measure natural bounding box
+        tip.style.setProperty('--tx', '-50%');
+        const rect = tip.getBoundingClientRect();
+        const pad = 12;
+        if (rect.left < pad) {
+          const shift = pad - rect.left;
+          tip.style.setProperty('--tx', `calc(-50% + ${shift}px)`);
+        } else if (rect.right > window.innerWidth - pad) {
+          const shift = rect.right - (window.innerWidth - pad);
+          tip.style.setProperty('--tx', `calc(-50% - ${shift}px)`);
+        }
+      }
+
+      document.addEventListener('mouseenter', (e) => {
+        const wordEl = e.target.closest && e.target.closest('.u-word');
+        if (wordEl) positionTooltip(wordEl);
+      }, true);
+
+      document.addEventListener('focusin', (e) => {
+        const wordEl = e.target.closest && e.target.closest('.u-word');
+        if (wordEl) positionTooltip(wordEl);
+      });
+
+      /* ---------------------------------------------------------
+         2. PAGE 1: SOURCE FILTER & DIFF HIGHLIGHTS
+      --------------------------------------------------------- */
+      const srcFilterBtns = document.querySelectorAll('.src-filter-btn');
+      const sourceBlocks = document.querySelectorAll('.source-block');
+
+      srcFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.srcFilter;
+          srcFilterBtns.forEach(b => {
+            b.className = b === btn
+              ? 'src-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-700 text-white transition'
+              : 'src-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition';
+          });
+          sourceBlocks.forEach(block => {
+            block.style.display = (target === 'all' || block.dataset.source === target) ? 'block' : 'none';
+          });
+        });
+      });
+
+      const diffBtn = document.getElementById('btn-diff-toggle');
+      diffBtn.addEventListener('click', () => {
+        const on = document.body.classList.toggle('diff-on');
+        diffBtn.textContent = on ? 'Side-by-Side Diff Highlights: ON' : 'Side-by-Side Diff Highlights: OFF';
+      });
+
+      /* ---------------------------------------------------------
+         3. PAGE 2: INTERACTIVE MASLOW PYRAMID
+      --------------------------------------------------------- */
+      const maslowTiersInfo = {
+        8: { t: 'Tier 8: Transcendence', g: 'Growth Need', d: 'Top of the pyramid: helping others achieve self-actualization and connecting to higher values beyond the individual self.' },
+        7: { t: 'Tier 7: Self-Actualization', g: 'Growth Need', d: 'Realizing personal potential, self-fulfillment, and pursuing personal growth and peak experiences.' },
+        6: { t: 'Tier 6: Cognitive Needs', g: 'Growth Need', d: 'Knowledge, curiosity, understanding, and exploration (placed above Aesthetic in the lecture notes).' },
+        5: { t: 'Tier 5: Aesthetic Needs', g: 'Growth Need', d: 'Appreciation and search for beauty, balance, form, and harmony.' },
+        4: { t: 'Tier 4: Esteem Needs', g: 'Deficiency Need', d: 'Self-respect, achievement, mastery, independence, status, and recognition.' },
+        3: { t: 'Tier 3: Love & Belongingness Needs', g: 'Deficiency Need', d: 'Friendship, intimacy, trust, acceptance, and social belonging.' },
+        2: { t: 'Tier 2: Safety Needs', g: 'Deficiency Need', d: 'Security, order, law, stability, and protection from danger.' },
+        1: { t: 'Tier 1: Physiological Needs', g: 'Deficiency Need', d: 'The lowest rung of the ladder: basic survival needs (food, water, air, shelter, sleep).' }
+      };
+
+      const maslowPolys = document.querySelectorAll('.maslow-tier');
+      const mTitle = document.getElementById('maslow-title');
+      const mBadge = document.getElementById('maslow-badge');
+      const mDesc = document.getElementById('maslow-desc');
+
+      function activateTier(num) {
+        const info = maslowTiersInfo[num];
+        if (!info) return;
+        maslowPolys.forEach(p => p.classList.toggle('active-tier', p.dataset.tier === String(num)));
+        mTitle.textContent = info.t;
+        mBadge.textContent = info.g;
+        mDesc.textContent = info.d;
+        mBadge.className = info.g === 'Growth Need'
+          ? 'px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300'
+          : 'px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300';
+      }
+      maslowPolys.forEach(p => {
+        p.addEventListener('click', () => activateTier(p.dataset.tier));
+        p.addEventListener('mouseenter', () => activateTier(p.dataset.tier));
+      });
+
+      /* ---------------------------------------------------------
+         4. PAGE 4: 100-QUESTION INTERACTIVE MCQ BANK
+         Format: [id, topic, question, [A,B,C,D], correctIdx, explanation]
+      --------------------------------------------------------- */
+      const MCQS = [
+        // --- SELF & BODY (15 Qs) ---
+        [1,"Self & Body","According to Module 1, human existence comprises which two separate constructs?",["Mind and Brain","The Self and the Body","Soul and Society","Desire and Action"],1,"Both Module-1.pdf (p.1) and mod1 mod3.pdf (p.2) state human existence comprises the Self and the Body."],
+        [2,"Self & Body","In the notes, the Body is described as the ___ that houses the Self.",["Consciousness or spirit","Shell or receptacle","Catalyst or norm","Social system"],1,"Module-1.pdf (p.1): 'The body is the shell or the receptacle that houses the self.'"],
+        [3,"Self & Body","What does the body carry within it according to Page 1 of Module-1.pdf?",["Only physical facilities","The soul and the spirit within that soul","Only social values","Institutional precepts"],1,"Module-1.pdf (p.1): 'The body carries the soul and the spirit within that soul.'"],
+        [4,"Self & Body","What carries consciousness in human existence?",["Physical facilities","The soul and the spirit","The social system","Dogmatic rules"],1,"Module-1.pdf (p.1): 'It is this soul and spirit that carries consciousness.'"],
+        [5,"Self & Body","In Module-1.pdf (p.1), consciousness leads to the framing of the ___.",["Self","Society","Physical facility","Case study"],0,"Module-1.pdf (p.1): 'It is this consciousness that leads to the framing of the self.'"],
+        [6,"Self & Body","How are the Self and the Body related to each other?",["They are completely identical","They are two distinct constructs, yet they overlap","They never interact","The body is qualitative and the self is quantitative"],1,"Module-1.pdf (p.1): 'On one hand the self and the body are two distinct constructs and on the other hand, they overlap.'"],
+        [7,"Self & Body","The needs of the Self are ___ in nature.",["Quantitative","Qualitative","Purely material","Dogmatic"],1,"Module-1.pdf (p.1): 'The needs of the self are qualitative in nature.'"],
+        [8,"Self & Body","The Self embodies the paraphernalia of basic human aspirations, which desires to be in:",["Continuous happiness and prosperity","Temporary physical comfort","Social isolation","Institutional compliance"],0,"Module-1.pdf (p.1) & mod1 mod3.pdf (p.2): desires to be in continuous happiness and prosperity/prosperities."],
+        [9,"Self & Body","The needs of the Body are ___ and are ___ in nature.",["Values; qualitative","Physical facilities; quantitative","Consciousness; spiritual","Aspirations; qualitative"],1,"Module-1.pdf (p.1): 'The needs of the body on the other hand are physical facilities and are quantitative in nature.'"],
+        [10,"Self & Body","Taking qualitative and quantitative needs together helps in creating a ___ between the body and the self.",["Conflict","Sync","Gap","Dogma"],1,"Module-1.pdf (p.1): 'All these qualitative and quantitative needs taken together help in creating a sync between the body and the self.'"],
+        [11,"Self & Body","Which construct gets instilled with the right values taught from our homes?",["The Body","The Self","The Environment","The Situation"],1,"Module-1.pdf (p.1–2): 'It is the self that gets instilled with the right values that are taught from our homes.'"],
+        [12,"Self & Body","The values that frame the Self along with the Body help humans to be in harmony:",["With society first, then with the self","With the self first, and then with the society","Only with institutions","Only with nature"],1,"Module-1.pdf (p.2): 'help the humans to be in harmony with the self first and then with the society.'"],
+        [13,"Self & Body","Besides possessing the six values, the Self also houses three very important modes of:",["Desire, thought, and expectations","I, Me, and Self","Actor, goal, and situation","Food, shelter, and clothing"],0,"Module-1.pdf (p.4) & mod1 mod3.pdf (p.3): three very important modes of desire, thought, and expectations."],
+        [14,"Self & Body","Which of the following is a quantitative need of the Body?",["Continuous happiness","Conscience","Physical facilities","Spiritual peace"],2,"Physical facilities are quantitative needs of the Body (Module-1.pdf p.1)."],
+        [15,"Self & Body","If a person focuses only on physical facilities and ignores qualitative needs of the Self, what is missing?",["Quantitative supply","Sync between the body and the self","Institutional laws","Biological survival"],1,"Sync requires taking both qualitative (Self) and quantitative (Body) needs together (Module-1.pdf p.1)."],
+
+        // --- 6 VALUES (18 Qs) ---
+        [16,"6 Values","How many types of values that form the Self are listed in Module 1?",["4","5","6","8"],2,"Module-1.pdf (p.2) lists 6 values: Human, Spiritual, Religious, Ethical, Environmental, Social."],
+        [17,"6 Values","Values inculcated from home right from the time we start developing our conscience are:",["Social values","Human values","Environmental values","Spiritual values"],1,"Module-1.pdf (p.3): Human values are inculcated from home as we develop our conscience."],
+        [18,"6 Values","Why do we carry basic human values forward all through our life?",["To comply with the laws and precepts set by institutions","To avoid nature","To become dogmatic","To maximize physical facilities"],0,"Module-1.pdf (p.3): 'in order to comply with the laws and precepts set by institutions.'"],
+        [19,"6 Values","Values that we integrate as a part of society are called:",["Religious values","Social values","Spiritual values","Human values"],1,"Module-1.pdf (p.3) & mod1 mod3.pdf (p.3): Social values are integrated as a part of society."],
+        [20,"6 Values","Social values vary according to context and situations depending on:",["Dogmatic scriptures","Feedback and judgement of others","Biological needs","Solitary meditation"],1,"Module-1.pdf (p.3): Social values depend on 'the feedback and judgement of others.'"],
+        [21,"6 Values","Which values cannot be mixed with religious values according to the notes?",["Human values","Social values","Spiritual values","Environmental values"],2,"Module-1.pdf (p.3): 'Spiritual values are the ones that cannot be mixed with religious values.'"],
+        [22,"6 Values","Why can spiritual values not be mixed with religious values?",["Because spirit is supposed to be internalized by an individual","Because spiritual values are set by institutions","Because spiritual values are dogmatic","Because spiritual values only apply at work"],0,"Module-1.pdf (p.3): 'because spirit is something that is supposed to be internalized by an individual.'"],
+        [23,"6 Values","According to the notes, spiritual values can connect to external forces beyond God, including something like:",["Institutional laws","The nature","Salary and promotion","Dogma"],1,"Module-1.pdf (p.3): 'which can include even something like the nature.'"],
+        [24,"6 Values","Which values are initiated by homes or families in the majority of cases and are dogmatic in nature?",["Spiritual values","Religious values","Environmental values","Social values"],1,"Module-1.pdf (p.4): Religious values are initiated by homes/families and are dogmatic in nature."],
+        [25,"6 Values","The word 'dogmatic' in Module 1 is specifically used to describe:",["Ethical values","Religious values","Environmental values","Human values"],1,"Module-1.pdf (p.4) & mod1 mod3.pdf (p.3): 'These values are dogmatic in nature and thus different from spiritual values.'"],
+        [26,"6 Values","Which values differ from person to person and work as a catalyst?",["Ethical values","Religious values","Environmental values","Social values"],0,"Module-1.pdf (p.4): 'Ethical values differ from person to person, working as a catalyst...'"],
+        [27,"6 Values","As a catalyst, ethical values support a person in:",["Avoiding society","Putting his or her full potential in a situation demanding utmost ethicality","Following dogmatic rituals","Gathering physical facilities"],1,"Module-1.pdf (p.4): supporting a person putting full potential in a situation demanding utmost display of ethicality."],
+        [28,"6 Values","Which values are NOT as such initiated from home, but sensitize us as we grow older?",["Human values","Religious values","Environmental values","Spiritual values"],2,"Module-1.pdf (p.4): Environmental values are not as such initiated from home; we get sensitized as we grow older."],
+        [29,"6 Values","How do we get sensitized about environmental values as we grow older?",["By seeing the hazards the planet is facing because of hurling harm upon the environment","Through institutional laws alone","Through childhood play","Through dogmatic family rules"],0,"Module-1.pdf (p.4): by seeing the hazards the planet is facing because of hurling harm upon the environment."],
+        [30,"6 Values","Which two types of values are explicitly described as initiated from home/family?",["Human values and Religious values","Environmental and Social values","Spiritual and Environmental values","Ethical and Environmental values"],0,"Human values (p.3) and Religious values (p.4) are both initiated from home/family."],
+        [31,"6 Values","A student adapts their politeness depending on whether they are with professors or friends. This best illustrates:",["Religious values","Social values","Environmental values","Spiritual values"],1,"Social values vary according to context, situations, and the feedback/judgement of others (p.3)."],
+        [32,"6 Values","Feeling deep inner peace while walking in a forest, independent of any organized religion, reflects:",["Religious values","Spiritual values","Institutional precepts","Quantitative needs"],1,"Spiritual values are internalized and can connect to external forces beyond God, such as nature (p.3)."],
+        [33,"6 Values","Which value directly helps an individual uphold integrity when facing a difficult moral dilemma?",["Ethical values","Quantitative values","Dogmatic values","Physiological values"],0,"Ethical values act as a catalyst in situations demanding the utmost display of ethicality (p.4)."],
+
+        // --- MASLOW & CASE STUDY (18 Qs) ---
+        [34,"Maslow & Case Study","Who proposed the Hierarchy of Needs theory?",["Charles Horton Cooley","Abraham Maslow","George Herbert Mead","Talcott Parsons"],1,"Module-1.pdf (p.5): Abraham Maslow, an American psychologist."],
+        [35,"Maslow & Case Study","What was Abraham Maslow's nationality and profession as noted in Module 1?",["British sociologist","American psychologist","German philosopher","French economist"],1,"Module-1.pdf (p.5): 'Abraham Maslow is an American psychologist.'"],
+        [36,"Maslow & Case Study","In which paper did Maslow propose the Hierarchy of Needs theory?",["Human Nature and Social Order","Theory of Human Motivation","Structure of Social Action","Mind, Self and Society"],1,"Module-1.pdf (p.5): 'in a paper called Theory of Human Motivation.'"],
+        [37,"Maslow & Case Study","What visual aid did Maslow use to explain his theory?",["A Venn diagram","A pyramid","A balance scale","A circular loop"],1,"Module-1.pdf (p.5): 'He explained the theory with the aid of a pyramid.'"],
+        [38,"Maslow & Case Study","How many tiers are drawn in Maslow's pyramid in both handwritten PDFs?",["5","6","7","8"],3,"Both Module-1.pdf (p.5) and mod1 mod3.pdf (p.9) draw an 8-tier pyramid."],
+        [39,"Maslow & Case Study","Which needs occupy the lowest rung of the ladder in Maslow's pyramid?",["Safety needs","Physiological needs","Esteem needs","Love & Belongingness needs"],1,"Module-1.pdf (p.5): 'with the physiological needs occupying the lowest rung of the ladder.'"],
+        [40,"Maslow & Case Study","Which need occupies the very top of Maslow's pyramid in the notes?",["Self-Actualization","Cognitive needs","Transcendence","Aesthetic needs"],2,"Module-1.pdf (p.5): 'and transcendence at the top.'"],
+        [41,"Maslow & Case Study","Which tier sits directly above Physiological needs?",["Safety needs","Esteem needs","Love & Belongingness needs","Aesthetic needs"],0,"Tier 1 = Physiological, Tier 2 = Safety needs (Module-1.pdf p.5)."],
+        [42,"Maslow & Case Study","Which tier sits directly above Safety needs?",["Esteem needs","Love & Belongingness needs","Cognitive needs","Transcendence"],1,"Tier 2 = Safety, Tier 3 = Love & Belongingness needs (Module-1.pdf p.5)."],
+        [43,"Maslow & Case Study","Which tier sits directly above Love & Belongingness needs?",["Aesthetic needs","Esteem needs","Cognitive needs","Self-Actualization"],1,"Tier 3 = Love & Belongingness, Tier 4 = Esteem needs (Module-1.pdf p.5)."],
+        [44,"Maslow & Case Study","In the handwritten pyramid, which tier is placed directly above Esteem needs?",["Cognitive needs","Aesthetic needs","Self-Actualization","Transcendence"],1,"Tier 4 = Esteem, Tier 5 = Aesthetic needs, Tier 6 = Cognitive needs (Module-1.pdf p.5)."],
+        [45,"Maslow & Case Study","In the handwritten pyramid, which tier sits directly below Self-Actualization?",["Cognitive needs","Aesthetic needs","Esteem needs","Transcendence"],0,"Tier 6 = Cognitive needs, Tier 7 = Self-Actualization (Module-1.pdf p.5)."],
+        [46,"Maslow & Case Study","What are the two broad categories labeled on the left side of Maslow's pyramid?",["Qualitative & Quantitative","Deficiency Needs & Growth Needs","I & Me","Internal & External"],1,"Module-1.pdf (p.5) & mod1 mod3.pdf (p.9) label Deficiency Needs and Growth Needs."],
+        [47,"Maslow & Case Study","Through the pyramid, Maslow tries to explain how human beings ___ in real life.",["Comply with laws","Evolve passing through different levels of needs","Avoid society","Form dogmatic beliefs"],1,"Module-1.pdf (p.5): 'explain how human beings evolve in real life passing through the different levels of needs.'"],
+        [48,"Maslow & Case Study","How many steps/heads are listed 'For any case study' in the notes?",["3","4","5","6"],1,"Module-1.pdf (p.6) & mod1 mod3.pdf (p.9) list 4 steps."],
+        [49,"Maslow & Case Study","What is the FIRST step for any case study according to the notes?",["Analysis of the problem","Background of the problem","Conclusion of the problem","Recommendation of solution"],1,"Step 1 is (Heading:) Background of the problem (Module-1.pdf p.6; mod1 mod3.pdf p.9)."],
+        [50,"Maslow & Case Study","What is the FINAL step for any case study according to the notes?",["Background of the problem","Analysis of the problem","Conclusion of the problem","Recommendation / solution to the problem"],3,"Step 4 is Recommendation / solution to the problem (Module-1.pdf p.6)."],
+        [51,"Maslow & Case Study","Which of the following is NOT one of the 4 case study steps in Module 1?",["Background of the problem","Analysis of the problem","Literature review","Conclusion of the problem"],2,"Literature review is not listed; the 4 steps are Background, Analysis, Conclusion, Recommendation."],
+
+        // --- COOLEY (14 Qs) ---
+        [52,"Cooley","Who proposed the Looking-Glass Self theory?",["Abraham Maslow","Charles Horton Cooley","George Herbert Mead","Talcott Parsons"],1,"Module-1.pdf (p.6): Charles Horton Cooley."],
+        [53,"Cooley","How is Charles Horton Cooley's profession described in the notes?",["American psychologist","American sociologist-psychologist","British philosopher","German sociologist"],1,"Module-1.pdf (p.6) & mod1 mod3.pdf (p.10): 'American sociologist-psychologist.'"],
+        [54,"Cooley","In which book did Cooley propose the Looking-Glass Self theory?",["Theory of Human Motivation","Human Nature and Social Order","Structure of Social Action","Social Development"],1,"Module-1.pdf (p.6): 'Human Nature and Social Order.'"],
+        [55,"Cooley","According to Cooley, human behaviour conforms to:",["Pure instinct","The assessment done by society","Quantitative physical needs","Dogmatic rules"],1,"Module-1.pdf (p.6): 'human behaviour conforms to the assessment done by the society.'"],
+        [56,"Cooley","How does society form its assessment of an individual in Cooley's theory?",["After getting to experience human attitude through different social actions or acts","Before the person is born","Through written exams only","Through nature alone"],0,"Module-1.pdf (p.6): 'after getting to experience human attitude through different actions or social acts.'"],
+        [57,"Cooley","How many stages of social development did Cooley propose?",["2","3","4","5"],1,"Module-1.pdf (p.6) & mod1 mod3.pdf (p.10): 3 stages."],
+        [58,"Cooley","What is Stage 1 of Cooley's Looking-Glass Self theory?",["Imagination of judgement","Imagination of appearance","Self-feeling acting upon judgement","Preparatory stage"],1,"Stage 1: Imagination of appearance (Module-1.pdf p.6)."],
+        [59,"Cooley","What is Stage 2 of Cooley's Looking-Glass Self theory?",["Imagination of appearance","Imagination of judgement","Self-feeling acting upon judgement","Play stage"],1,"Stage 2: Imagination of judgement (Module-1.pdf p.6)."],
+        [60,"Cooley","What is Stage 3 of Cooley's Looking-Glass Self theory?",["Imagination of appearance","Imagination of judgement","Developing of self-feeling, acting upon the judgement","Imitation stage"],2,"Stage 3: Developing of self-feeling, acting upon the judgement (Module-1.pdf p.6)."],
+        [61,"Cooley","The metaphor of a 'looking glass' in Cooley's theory refers to:",["A telescope","A mirror (society reflecting how we appear to others)","A pyramid","A balance scale"],1,"Society acts like a mirror ('looking glass') through which we imagine our appearance and others' judgement."],
+        [62,"Cooley","A speaker imagines the audience thinks they look nervous. Which stage of Cooley's theory is this?",["Stage 1: Imagination of appearance","Stage 2: Imagination of judgement","Stage 3: Self-feeling","Mead's Play stage"],0,"Imagining how we appear to others is Stage 1 (Imagination of appearance)."],
+        [63,"Cooley","A student imagines their teacher judges their presentation as impressive. Which stage of Cooley's theory is this?",["Stage 1: Imagination of appearance","Stage 2: Imagination of judgement","Stage 3: Self-feeling","Preparatory stage"],1,"Imagining how others evaluate/judge that appearance is Stage 2 (Imagination of judgement)."],
+        [64,"Cooley","Feeling proud and speaking more confidently after imagining positive feedback from peers is:",["Stage 1: Imagination of appearance","Stage 2: Imagination of judgement","Stage 3: Self-feeling acting upon the judgement","Physiological need"],2,"Emotional reaction (self-feeling) and acting upon the perceived judgement is Stage 3."],
+        [65,"Cooley","In mod1 mod3.pdf (p.10), how was Stage 2 ('Imagination judgement') written in the original handwriting?",["Written out twice in full","Using a ditto mark under 'Imagination'","Omitted completely","Combined with Mead's Play stage"],1,"mod1 mod3.pdf (p.10) uses a ditto mark under 'Imagination' followed by 'judgement'."],
+
+        // --- MEAD (15 Qs) ---
+        [66,"Mead","Who proposed the Theory of Social Development involving 'I', 'Me', and 'Self'?",["Abraham Maslow","Charles Horton Cooley","George Herbert Mead","Talcott Parsons"],2,"Module-1.pdf (p.7) & mod1 mod3.pdf (p.10): George Herbert Mead."],
+        [67,"Mead","How many entities within an individual does Mead identify?",["2","3","4","6"],1,"Mead identifies 3 entities: 'I', 'Me', and 'Self' (Module-1.pdf p.7)."],
+        [68,"Mead","In Mead's theory, the 'I' represents:",["Socialized, conscious display","Instinctive display towards different situations","Balance between I and Me","Institutional laws"],1,"Module-1.pdf (p.7): 'I -> Instinctive display towards different situations.'"],
+        [69,"Mead","In Mead's theory, the 'Me' represents:",["Instinctive display","Socialized, conscious display of attitude towards different situations","Quantitative physical needs","Dogmatic values"],1,"Module-1.pdf (p.7): 'Me -> Socialized, conscious display of attitude towards different situations.'"],
+        [70,"Mead","In Mead's theory, what is the 'Self'?",["Pure instinct","Pure social conformity","Balance between 'I' and 'Me'","The physical shell"],2,"Module-1.pdf (p.7) & mod1 mod3.pdf (p.10): 'Self -> Balance between I and Me.'"],
+        [71,"Mead","How many developmental phases/stages does Mead propose in the notes?",["2","3","4","8"],1,"Mead proposes 3 phases: Preparatory, Play, and Imitation (Module-1.pdf p.7)."],
+        [72,"Mead","What is the age range for Mead's Preparatory stage in the notes?",["0–2 years","2–6 years","6 years and beyond","10–15 years"],0,"Module-1.pdf (p.7): Preparatory stage -> (0–2) years."],
+        [73,"Mead","What is the age range for Mead's Play stage in the notes?",["0–2 years","2–6 years","6 years and beyond","1–3 years"],1,"Module-1.pdf (p.7): Play stage -> (2–6) years."],
+        [74,"Mead","What is the age range for Mead's third stage in the notes?",["0–2 years","2–6 years","6 years and beyond","12–18 years"],2,"Module-1.pdf (p.7) & mod1 mod3.pdf (p.10): 6 years and beyond."],
+        [75,"Mead","What is Mead's third stage called in the handwritten notes (both PDFs)?",["Game stage","Imitation stage","Transcendence stage","Social action stage"],1,"Both PDFs write 'Imitation stage' for 6 years and beyond."],
+        [76,"Mead","A person instinctively snaps back in anger before thinking. Which of Mead's entities is acting?",["'I'","'Me'","'Self'","Social system"],0,"'I' is the instinctive display towards situations (Module-1.pdf p.7)."],
+        [77,"Mead","A person pauses and speaks politely because they are conscious of workplace etiquette. Which entity is acting?",["'I'","'Me'","Physiological need","Dogma"],1,"'Me' is the socialized, conscious display of attitude (Module-1.pdf p.7)."],
+        [78,"Mead","Why does Mead propose three developmental phases?",["To explain physical growth","To display oneself as a part of society (an important aspect of social development)","To classify religious dogma","To measure economic output"],1,"Module-1.pdf (p.7): 'to display oneself as a part of the society, which is an important aspect of social development.'"],
+        [79,"Mead","A 4-year-old child pretending to be a doctor or teacher is in which of Mead's stages?",["Preparatory stage (0–2)","Play stage (2–6)","Imitation stage (6+)","Self-Actualization"],1,"Age 2–6 years corresponds to Mead's Play stage (Module-1.pdf p.7)."],
+        [80,"Mead","Which pair correctly matches Mead's entities with their traits?",["I = socialized; Me = instinctive","I = instinctive; Me = conscious, socialized","Self = instinctive; I = balanced","Me = balanced; Self = instinctive"],1,"I = instinctive; Me = conscious, socialized; Self = balance between I and Me (p.7)."],
+
+        // --- PARSONS (15 Qs) ---
+        [81,"Parsons","Who proposed the Social Action Theory covered in Module 1?",["Abraham Maslow","Charles Horton Cooley","George Herbert Mead","Talcott Parsons"],3,"Module-1.pdf (p.8): Talcott Parsons, an American sociologist."],
+        [82,"Parsons","In which book did Talcott Parsons introduce his Social Action Theory?",["Human Nature and Social Order","The Structure of Social Action","Theory of Human Motivation","Canons of Ethics"],1,"Module-1.pdf (p.8): 'Structure of Social Action.'"],
+        [83,"Parsons","In which year was Talcott Parsons' 'Structure of Social Action' published?",["1902","1930","1937","1945"],2,"Module-1.pdf (p.8): published in the year 1937."],
+        [84,"Parsons","What was the main purpose behind Parsons proposing Social Action Theory?",["To explain childhood play","To bridge the gap between individual human intent and the universal social order","To rank biological needs","To separate body and soul"],1,"Module-1.pdf (p.8): 'to bridge the gap between individual human intent and the universal social order.'"],
+        [85,"Parsons","How many key elements of social action did Parsons propose in the notes?",["2","3","4","6"],2,"Module-1.pdf (p.8): 4 key elements — The actor, Goal, Situation, Social system."],
+        [86,"Parsons","Which of the following is NOT one of Parsons' 4 key elements?",["The actor","Goal","Situation","Transcendence"],3,"The 4 elements are Actor, Goal, Situation, and Social system (Module-1.pdf p.8)."],
+        [87,"Parsons","How many characteristics of social actions are listed in Parsons' theory?",["3","4","5","6"],1,"Module-1.pdf (p.8–9): 4 characteristics — Purposeful/goal-oriented, Contextually embedded, Normatively regulated, Energetic."],
+        [88,"Parsons","According to Parsons, why must every social action be purposeful or goal-oriented?",["Without a goal, communication or actions become futile","Without a goal, it becomes dogmatic","Without a goal, it becomes quantitative","Without a goal, it becomes instinctive"],0,"Module-1.pdf (p.9): 'without which the communication / the actions become futile.'"],
+        [89,"Parsons","What does 'Contextually embedded' mean in Parsons' Social Action Theory?",["Actions never change","Every social action depends on a context and thus our actions vary contextually","Actions depend only on biological survival","Actions are always dogmatic"],1,"Module-1.pdf (p.9): 'Every social action is dependent on a context and thus our actions vary contextually.'"],
+        [90,"Parsons","What regulates social actions under the characteristic 'Normatively regulated'?",["Pure instinct","Shared cultural values and the norms of society","Physical facilities","Random chance"],1,"Module-1.pdf (p.9): 'depends on our shared cultural values and are regulated largely by the norms of the society.'"],
+        [91,"Parsons","Why are social actions described as 'Energetic' by Parsons?",["Because humans interact with society with energy and vigour so the action becomes purposeful","Because they require electricity","Because they are only for athletes","Because they are quantitative"],0,"Module-1.pdf (p.9): 'we do it with a lot of energy and vigour, so that the action becomes purposeful.'"],
+        [92,"Parsons","Which of the following is a CHARACTERISTIC (not an element) of social action in Parsons' theory?",["The actor","Situation","Normatively regulated","Social system"],2,"Normatively regulated is a characteristic (p.9); Actor, Situation, and Social system are elements (p.8)."],
+        [93,"Parsons","Which of the following is an ELEMENT (not a characteristic) of social action in Parsons' theory?",["Energetic","Contextually embedded","Goal","Purposeful"],2,"Goal is one of the 4 key elements (Module-1.pdf p.8)."],
+        [94,"Parsons","In which PDF is Talcott Parsons' Social Action Theory found?",["Module-1.pdf (Pages 8–9) only","mod1 mod3.pdf only","Both PDFs equally","Neither PDF"],0,"Talcott Parsons' Social Action Theory is exclusive to Module-1.pdf (Pages 8–9)."],
+        [95,"Parsons","A community volunteers enthusiastically (with vigour) to clean a park following local civic norms. Which two Parsons characteristics are highlighted?",["Energetic and Normatively regulated","Dogmatic and Quantitative","Instinctive and Futile","Physiological and Aesthetic"],0,"Enthusiasm/vigour = Energetic; following civic norms = Normatively regulated (Module-1.pdf p.9)."],
+
+        // --- FACT-CHECK & CROSS-PDF (5 Qs) ---
+        [96,"Fact-Check","The handwritten notes give 1945 for Maslow's 'Theory of Human Motivation'. What is the actual historical publication year?",["1930","1937","1943","1954"],2,"Maslow's paper was historically published in 1943 (notes smudged as 1945)."],
+        [97,"Fact-Check","The handwritten notes give 1930 for Cooley's 'Human Nature and Social Order'. What is the actual historical publication year?",["1902","1920","1937","1943"],0,"Cooley's book was originally published in 1902 (notes read 1930)."],
+        [98,"Fact-Check","The handwritten notes call Mead's 3rd stage (6+ years) the 'Imitation stage'. What do standard sociology textbooks call Mead's 3rd stage?",["Preparatory stage","Game stage","Play stage","Transcendence stage"],1,"Standard textbooks call Mead's 3rd stage the Game stage (and associate imitation with Stage 1)."],
+        [99,"Fact-Check","Which word was clipped off the bottom of Page 4 in Module-1.pdf and confirmed from Page 3 of mod1 mod3.pdf?",["Consciousness","Expectations","Transcendence","Vigour"],1,"'expectations' in 'modes of desire, thought and expectations' was confirmed from mod1 mod3.pdf (p.3)."],
+        [100,"Fact-Check","Where do Module-1.pdf (p.1) and mod1 mod3.pdf (p.2) differ in wording regarding consciousness?",["'framing of the self' vs. 'framing of the shell'","'qualitative' vs. 'quantitative'","'Maslow' vs. 'Cooley'","'1937' vs. '1945'"],0,"Module-1.pdf (p.1) writes 'framing of the self', while mod1 mod3.pdf (p.2) writes 'framing of the shell'."]
+      ];
+
+      let quizOrder = MCQS.map((_, i) => i);
+      let userAnswers = {}; // { mcqId: chosenOptionIdx }
+      let activeQFilter = 'all';
+
+      const quizContainer = document.getElementById('quiz-container');
+      const elScore = document.getElementById('q-score');
+      const elAnswered = document.getElementById('q-answered');
+      const elAccuracy = document.getElementById('q-accuracy');
+      const elProgress = document.getElementById('q-progress');
+
+      function updateQuizStats() {
+        const answeredIds = Object.keys(userAnswers);
+        const answeredCount = answeredIds.length;
+        let correctCount = 0;
+        answeredIds.forEach(id => {
+          const q = MCQS.find(item => item[0] === Number(id));
+          if (q && userAnswers[id] === q[4]) correctCount++;
+        });
+        elScore.textContent = correctCount;
+        elAnswered.textContent = answeredCount;
+        elAccuracy.textContent = answeredCount ? Math.round((correctCount / answeredCount) * 100) + '%' : '0%';
+        elProgress.style.width = ((answeredCount / MCQS.length) * 100) + '%';
+      }
+
+      function renderQuiz() {
+        const filtered = quizOrder.map(idx => MCQS[idx]).filter(q => {
+          const id = q[0];
+          if (activeQFilter === 'all') return true;
+          if (activeQFilter === 'unanswered') return userAnswers[id] === undefined;
+          if (activeQFilter === 'wrong') return userAnswers[id] !== undefined && userAnswers[id] !== q[4];
+          return q[1] === activeQFilter;
+        });
+
+        if (!filtered.length) {
+          quizContainer.innerHTML = '<div class="p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500">No questions match this filter.</div>';
+          return;
+        }
+
+        quizContainer.innerHTML = filtered.map((q, displayIdx) => {
+          const [id, topic, text, opts, correctIdx, exp] = q;
+          const chosen = userAnswers[id];
+          const isDone = chosen !== undefined;
+          const letters = ['A', 'B', 'C', 'D'];
+
+          const optsHtml = opts.map((opt, j) => {
+            let cls = 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-slate-800 dark:text-slate-200';
+            if (isDone) {
+              if (j === correctIdx) {
+                cls = 'bg-emerald-100 dark:bg-emerald-900/50 border-emerald-500 text-emerald-950 dark:text-emerald-100 font-semibold';
+              } else if (j === chosen) {
+                cls = 'bg-rose-100 dark:bg-rose-900/50 border-rose-500 text-rose-950 dark:text-rose-100 line-through opacity-85';
+              } else {
+                cls = 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500';
+              }
+            }
+            return `<button type="button" data-qid="${id}" data-opt="${j}" ${isDone ? 'disabled' : ''} class="mcq-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition ${cls}"><span class="font-bold mr-2">${letters[j]}.</span>${opt}</button>`;
+          }).join('');
+
+          return `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">${topic}</span>
+                <span class="text-xs font-semibold text-slate-400">Q#${id}</span>
+              </div>
+              <p class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">${displayIdx + 1}. ${text}</p>
+              <div class="grid sm:grid-cols-2 gap-2">${optsHtml}</div>
+              ${isDone ? `<div class="p-3 rounded-xl text-xs sm:text-sm ${chosen === correctIdx ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/60' : 'bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200 border border-rose-200 dark:border-rose-800/60'}"><strong>${chosen === correctIdx ? 'Correct!' : 'Incorrect — Answer: ' + letters[correctIdx] + '.'}</strong> ${exp}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      quizContainer.addEventListener('click', e => {
+        const btn = e.target.closest('.mcq-opt');
+        if (!btn || btn.disabled) return;
+        const qid = Number(btn.dataset.qid);
+        const opt = Number(btn.dataset.opt);
+        userAnswers[qid] = opt;
+        updateQuizStats();
+        renderQuiz();
+      });
+
+      document.querySelectorAll('.q-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeQFilter = btn.dataset.qfilter;
+          document.querySelectorAll('.q-filter-btn').forEach(b => {
+            b.className = b === btn
+              ? 'q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-700 text-white'
+              : 'q-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+          });
+          renderQuiz();
+        });
+      });
+
+      document.getElementById('btn-shuffle-quiz').addEventListener('click', () => {
+        for (let i = quizOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [quizOrder[i], quizOrder[j]] = [quizOrder[j], quizOrder[i]];
+        }
+        renderQuiz();
+      });
+
+      document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+        userAnswers = {};
+        quizOrder = MCQS.map((_, i) => i);
+        updateQuizStats();
+        renderQuiz();
+      });
+
+      renderQuiz();
+
+      /* ---------------------------------------------------------
+         5. PAGE 5: 25 BROAD QUESTIONS & MODEL ANSWERS
+      --------------------------------------------------------- */
+      const BROAD_QAS = [
+        {
+          id: 1, marks: "10 Marks", topic: "Self & Body",
+          q: "Explain the concept of harmony between the Self and the Body. How do qualitative and quantitative needs differ?",
+          a: `<p><strong>Introduction:</strong> According to Module 1 (<code>Module-1.pdf</code> p.1–2; <code>mod1 mod3.pdf</code> p.2), human existence comprises two separate constructs: <strong>the Self</strong> and <strong>the Body</strong>. While they are distinct constructs on one hand, they overlap on the other.</p>
+          <p><strong>Body as Receptacle &amp; Framing of the Self:</strong> The Body is the shell or receptacle that houses the Self. It carries the soul and the spirit within, and it is this soul and spirit that carries <strong>consciousness</strong>, leading to the framing of the Self.</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li><strong>Needs of the Self (Qualitative):</strong> The Self embodies basic human aspirations—specifically the desire for <strong>continuous happiness and prosperity</strong>. These are qualitative in nature.</li>
+            <li><strong>Needs of the Body (Quantitative):</strong> The Body requires <strong>physical facilities</strong> (food, shelter, etc.), which are quantitative in nature.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> Taking both qualitative and quantitative needs together creates a <strong>sync (harmony)</strong> between the Body and the Self. Instilling right values from home into the Self enables harmony with the Self first, and then with society.</p>`
+        },
+        {
+          id: 2, marks: "5 Marks", topic: "Self & Body",
+          q: "Write a short note on the three modes housed within the Self besides values.",
+          a: `<p><strong>Introduction:</strong> At the end of the discussion on the six values (<code>Module-1.pdf</code> p.4; confirmed in <code>mod1 mod3.pdf</code> p.3), the notes highlight that besides possessing values, the Self also houses three very important modes.</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li><strong>Desire:</strong> The inner aspiration or wish (e.g., desiring continuous happiness and prosperity).</li>
+            <li><strong>Thought:</strong> The cognitive processing and analysis of how to fulfill desires in alignment with values.</li>
+            <li><strong>Expectations:</strong> The anticipation of outcomes and selection of actions in interaction with others and the environment.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> Aligning Desire, Thought, and Expectations with right values ensures inner harmony in the Self.</p>`
+        },
+        {
+          id: 3, marks: "5 Marks", topic: "Self & Body",
+          q: "Why does Module 1 state that harmony must be established 'with the Self first and then with the society'?",
+          a: `<p><strong>Explanation:</strong> As noted in <code>Module-1.pdf</code> (p.2), it is the <strong>Self</strong> that gets instilled with the right values taught from our homes. These values frame the Self alongside the Body.</p>
+          <p>Only when an individual achieves internal sync between their qualitative aspirations (Self) and quantitative needs (Body) can they interact constructively, ethically, and peacefully with the broader society. Internal harmony is therefore the foundation of social harmony.</p>`
+        },
+        {
+          id: 4, marks: "15 Marks", topic: "6 Values",
+          q: "Discuss in detail the six types of values that get instilled in us in forming the Self.",
+          a: `<p><strong>Introduction:</strong> Module 1 (<code>Module-1.pdf</code> p.2–4; <code>mod1 mod3.pdf</code> p.2–3) identifies six core values that frame the Self and enable harmony with oneself and society:</p>
+          <ol class="list-decimal list-inside space-y-1.5">
+            <li><strong>Human Values:</strong> Inculcated from home as we begin developing our conscience; carried throughout life to comply with institutional laws and precepts.</li>
+            <li><strong>Social Values:</strong> Integrated as a part of society; they vary according to context and situations depending on the feedback and judgement of others.</li>
+            <li><strong>Spiritual Values:</strong> Cannot be mixed with religious values; spirit is internalized by an individual and can connect to external forces beyond God, including nature.</li>
+            <li><strong>Religious Values:</strong> Initiated by homes/families in the majority of cases; they are <strong>dogmatic</strong> in nature and distinct from spiritual values.</li>
+            <li><strong>Ethical Values:</strong> Differ from person to person; act as a <strong>catalyst</strong> supporting a person to put their full potential into situations demanding utmost ethicality.</li>
+            <li><strong>Environmental Values:</strong> Not directly initiated from home; we get sensitized as we grow older by witnessing the hazards the planet faces due to hurling harm upon the environment.</li>
+          </ol>
+          <p><strong>Conclusion:</strong> Together with the three modes (Desire, Thought, Expectations), these six values form a complete framework for holistic human development.</p>`
+        },
+        {
+          id: 5, marks: "10 Marks", topic: "6 Values",
+          q: "Distinguish between Spiritual Values and Religious Values based on Module 1.",
+          a: `<p><strong>Introduction:</strong> Module 1 (<code>Module-1.pdf</code> p.3–4) explicitly warns that spiritual values <em>cannot be mixed</em> with religious values.</p>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li><strong>Origin:</strong> Religious values are initiated from home or family in the majority of cases, whereas spiritual values are <strong>internalized</strong> by the individual.</li>
+            <li><strong>Nature:</strong> Religious values are <strong>dogmatic</strong> (bound by fixed doctrines), whereas spiritual values are personal, internal, and open-ended.</li>
+            <li><strong>Scope:</strong> Spiritual values can connect to something within or to external forces beyond God, including <strong>nature</strong>.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> Recognizing this distinction prevents rigid dogma from overshadowing personal spiritual growth.</p>`
+        },
+        {
+          id: 6, marks: "5 Marks", topic: "6 Values",
+          q: "Explain how Ethical Values act as a 'catalyst' in human life.",
+          a: `<p><strong>Explanation:</strong> According to <code>Module-1.pdf</code> (p.4), ethical values differ from person to person. They work as a <strong>catalyst</strong>—meaning they accelerate and empower a person's ability to put their full potential into any situation that demands the utmost display of ethicality.</p>
+          <p>Just as a chemical catalyst enables a reaction to proceed effectively, strong ethical values enable a person to act rightly and decisively under moral pressure.</p>`
+        },
+        {
+          id: 7, marks: "5 Marks", topic: "6 Values",
+          q: "How are Environmental Values developed if they are not directly initiated from home?",
+          a: `<p><strong>Explanation:</strong> As stated in <code>Module-1.pdf</code> (p.4) and <code>mod1 mod3.pdf</code> (p.3), environmental values are not as such initiated from home. Instead, individuals become <strong>sensitized</strong> to them as they grow older.</p>
+          <p>This sensitization happens through real-world observation—by seeing the hazards the planet is facing because of humans hurling harm upon the environment (pollution, climate hazards, ecological damage).</p>`
+        },
+        {
+          id: 8, marks: "5 Marks", topic: "6 Values",
+          q: "Write a short note on Human Values and Social Values, highlighting how they differ.",
+          a: `<p><strong>Human Values:</strong> Inculcated from home right from the time we start developing our conscience. They are basic, foundational values carried throughout life to comply with laws and precepts set by institutions (<code>Module-1.pdf</code> p.3).</p>
+          <p><strong>Social Values:</strong> Values integrated as a part of society. Unlike foundational human values, social values are fluid—they <strong>vary according to context and situations</strong> depending on the feedback and judgement of others.</p>`
+        },
+        {
+          id: 9, marks: "15 Marks", topic: "Maslow",
+          q: "Explain Maslow's Hierarchy of Needs theory using the 8-tier pyramid from your Module 1 notes.",
+          a: `<p><strong>Introduction:</strong> American psychologist <strong>Abraham Maslow</strong> proposed the Hierarchy of Needs in his paper <em>"Theory of Human Motivation"</em> (written as 1945 in notes; historically 1943). He used a pyramid to show how human beings evolve through different levels of needs (<code>Module-1.pdf</code> p.5–6).</p>
+          <p><strong>The 8 Tiers (Bottom to Top):</strong></p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li><strong>Physiological Needs</strong> (lowest rung: basic survival).</li>
+            <li><strong>Safety Needs</strong> (security, protection, stability).</li>
+            <li><strong>Love &amp; Belongingness Needs</strong> (relationships, social acceptance).</li>
+            <li><strong>Esteem Needs</strong> (self-respect, recognition, achievement).</li>
+            <li><strong>Aesthetic Needs</strong> (beauty, balance, harmony).</li>
+            <li><strong>Cognitive Needs</strong> (knowledge, curiosity, understanding).</li>
+            <li><strong>Self-Actualization</strong> (realizing full personal potential).</li>
+            <li><strong>Transcendence</strong> (top tier: purpose beyond the individual self).</li>
+          </ol>
+          <p><strong>Broad Grouping:</strong> Lower tiers represent <strong>Deficiency Needs</strong> (bracketed on the bottom 2 tiers in the handwritten sketch; bottom 4 in standard textbooks), while upper tiers represent <strong>Growth Needs</strong>.</p>
+          <p><strong>Conclusion:</strong> Maslow's pyramid provides a structured roadmap of human motivation from basic survival to transcendent fulfillment.</p>`
+        },
+        {
+          id: 10, marks: "5 Marks", topic: "Maslow",
+          q: "Outline the 4-step framework for solving any Case Study as taught in Module 1.",
+          a: `<p><strong>Framework (<code>Module-1.pdf</code> p.6; <code>mod1 mod3.pdf</code> p.9):</strong></p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li><strong>Heading / Background of the problem:</strong> Introduce the context, stakeholders, and core issue.</li>
+            <li><strong>Analysis of the problem:</strong> Examine root causes using relevant concepts/theories (e.g., values, Maslow, Parsons).</li>
+            <li><strong>Conclusion of the problem:</strong> Summarize the key findings from the analysis.</li>
+            <li><strong>Recommendation / Solution to the problem:</strong> Propose actionable, ethical, and practical solutions.</li>
+          </ol>`
+        },
+        {
+          id: 11, marks: "10 Marks", topic: "Maslow",
+          q: "Distinguish between Deficiency Needs and Growth Needs in Maslow's Hierarchy.",
+          a: `<p><strong>Deficiency Needs:</strong> Arise from deprivation (such as Physiological and Safety needs, and in standard textbooks Love/Belongingness and Esteem). They motivate people when unmet, and motivation decreases once satisfied.</p>
+          <p><strong>Growth Needs:</strong> Do not stem from a lack of something, but from a desire to grow as a person (Aesthetic, Cognitive, Self-Actualization, and Transcendence). Unlike deficiency needs, growth needs continue to feel stronger as they are pursued.</p>
+          <p><strong>Note on Diagrams:</strong> In both handwritten PDFs, the Deficiency Needs bracket is drawn beside the bottom two tiers while Growth Needs is shown as an upward arrow along the left side.</p>`
+        },
+        {
+          id: 12, marks: "5 Marks", topic: "Maslow",
+          q: "What is the significance of 'Transcendence' at the top of Maslow's 8-tier pyramid?",
+          a: `<p><strong>Explanation:</strong> In Module 1 (<code>Module-1.pdf</code> p.5), <strong>Transcendence</strong> occupies the very top of the pyramid, above Self-Actualization.</p>
+          <p>While Self-Actualization focuses on realizing one's own full potential, Transcendence represents moving beyond ego-centered goals to connect with higher values, spirituality, nature, and helping others achieve their potential—aligning closely with Module 1's theme of harmony with Self and Society.</p>`
+        },
+        {
+          id: 13, marks: "10 Marks", topic: "Cooley & Mead",
+          q: "Explain Charles Horton Cooley's Looking-Glass Self Theory and its three stages of social development.",
+          a: `<p><strong>Introduction:</strong> American sociologist-psychologist <strong>Charles Horton Cooley</strong> proposed the Looking-Glass Self theory in his book <em>"Human Nature and Social Order"</em> (notes: 1930; historical: 1902). It explains that human behaviour conforms to the assessment done by society after society experiences human attitude through social acts (<code>Module-1.pdf</code> p.6).</p>
+          <p><strong>Three Stages:</strong></p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li><strong>Imagination of Appearance:</strong> We imagine how we appear to others in a social setting.</li>
+            <li><strong>Imagination of Judgement:</strong> We imagine how others judge or evaluate that appearance.</li>
+            <li><strong>Self-Feeling Acting Upon the Judgement:</strong> We develop a self-feeling (such as pride or shame) and adjust our behaviour/actions based on that imagined judgement.</li>
+          </ol>
+          <p><strong>Conclusion:</strong> Society functions as a mirror ("looking glass") that continuously shapes our self-concept and social behaviour.</p>`
+        },
+        {
+          id: 14, marks: "10 Marks", topic: "Cooley & Mead",
+          q: "Explain George Herbert Mead's Theory of Social Development, focusing on 'I', 'Me', and 'Self'.",
+          a: `<p><strong>Introduction:</strong> <strong>George Herbert Mead</strong> (<code>Module-1.pdf</code> p.7; <code>mod1 mod3.pdf</code> p.10) identifies three entities within an individual that govern social behaviour:</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li><strong>'I':</strong> The <strong>instinctive</strong> display of attitude towards different situations (spontaneous, unconditioned).</li>
+            <li><strong>'Me':</strong> The <strong>socialized, conscious</strong> display of attitude towards different situations (shaped by societal expectations).</li>
+            <li><strong>'Self':</strong> The <strong>balance between 'I' and 'Me'</strong>.</li>
+          </ul>
+          <p><strong>Developmental Phases:</strong> Mead proposes three phases to display oneself as part of society: (1) <strong>Preparatory Stage</strong> (0–2 years), (2) <strong>Play Stage</strong> (2–6 years), and (3) <strong>Imitation Stage</strong> (6 years and beyond in notes; called Game Stage in standard textbooks).</p>`
+        },
+        {
+          id: 15, marks: "15 Marks", topic: "Cooley & Mead",
+          q: "Compare and contrast Cooley's Looking-Glass Self Theory with Mead's Theory of Social Development.",
+          a: `<p><strong>Introduction:</strong> Both Charles Horton Cooley and George Herbert Mead explain how the human Self develops through social interaction (<code>Module-1.pdf</code> p.6–7).</p>
+          <p><strong>Similarities:</strong> Both view the Self not as purely biological, but as a social product shaped by interaction with society and others' attitudes.</p>
+          <p><strong>Key Differences:</strong></p>
+          <ul class="list-disc list-inside space-y-1">
+            <li><strong>Core Mechanism:</strong> Cooley focuses on the <em>social mirror</em> (imagining appearance → imagining judgement → self-feeling). Mead focuses on the internal balance between two forces: instinctive <strong>'I'</strong> and socialized <strong>'Me'</strong>.</li>
+            <li><strong>Developmental Timeline:</strong> Cooley's 3 stages are a continuous psychological loop at any age. Mead outlines 3 age-bound developmental phases: Preparatory (0–2), Play (2–6), and Imitation/Game (6+).</li>
+          </ul>
+          <p><strong>Conclusion:</strong> Together, Cooley and Mead provide a complementary view of how external social feedback and internal self-regulation build a socially harmonious individual.</p>`
+        },
+        {
+          id: 16, marks: "5 Marks", topic: "Cooley & Mead",
+          q: "Describe Mead's three developmental stages with their age brackets as recorded in Module 1.",
+          a: `<p>According to <code>Module-1.pdf</code> (p.7) and <code>mod1 mod3.pdf</code> (p.10), Mead proposes three phases to display oneself as a part of society:</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li><strong>Preparatory Stage (0–2 years):</strong> Early infancy where the child begins observing and responding to immediate surroundings.</li>
+            <li><strong>Play Stage (2–6 years):</strong> The child takes on roles of specific others through imaginative play.</li>
+            <li><strong>Imitation Stage (6 years and beyond):</strong> As written in the lecture notes, the child displays socialized roles in broader society. <em>(Exam note: Standard textbooks refer to this 3rd stage as the Game Stage.)</em></li>
+          </ol>`
+        },
+        {
+          id: 17, marks: "15 Marks", topic: "Parsons",
+          q: "Explain Talcott Parsons' Social Action Theory (1937), including its purpose, 4 key elements, and 4 characteristics.",
+          a: `<p><strong>Introduction:</strong> American sociologist <strong>Talcott Parsons</strong> introduced Social Action Theory in his landmark book <em>"Structure of Social Action"</em> in <strong>1937</strong> (<code>Module-1.pdf</code> p.8–9).</p>
+          <p><strong>Purpose:</strong> To <strong>bridge the gap between individual human intent and the universal social order</strong>.</p>
+          <p><strong>4 Key Elements:</strong> (1) <strong>The Actor</strong>, (2) <strong>Goal</strong>, (3) <strong>Situation</strong>, and (4) <strong>Social System</strong>.</p>
+          <p><strong>4 Characteristics of Social Actions:</strong></p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li><strong>Purposeful or Goal-oriented:</strong> Every social action is spearheaded towards a goal, without which communication or action becomes futile.</li>
+            <li><strong>Contextually Embedded:</strong> Every social action depends on a context, so actions vary contextually.</li>
+            <li><strong>Normatively Regulated:</strong> Depends on shared cultural values and is largely regulated by societal norms.</li>
+            <li><strong>Energetic:</strong> Humans interact with society with energy and vigour so that the action becomes purposeful.</li>
+          </ol>
+          <p><strong>Conclusion:</strong> Parsons demonstrates that individual actions are never isolated; they are structured, energetic, value-guided, and essential to maintaining universal social order.</p>`
+        },
+        {
+          id: 18, marks: "5 Marks", topic: "Parsons",
+          q: "What are the four key elements of Social Action according to Talcott Parsons?",
+          a: `<p>In <em>"Structure of Social Action"</em> (1937), Talcott Parsons proposes four key elements to bridge individual intent and universal social order (<code>Module-1.pdf</code> p.8):</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li><strong>The Actor:</strong> The individual performing the social action.</li>
+            <li><strong>Goal:</strong> The end or objective towards which the action is directed.</li>
+            <li><strong>Situation:</strong> The specific environment or conditions in which the actor operates.</li>
+            <li><strong>Social System:</strong> The broader network of norms, values, and institutions shaping the action.</li>
+          </ol>`
+        },
+        {
+          id: 19, marks: "10 Marks", topic: "Parsons",
+          q: "Explain the four characteristics of Social Actions in Talcott Parsons' theory with brief examples.",
+          a: `<p>According to <code>Module-1.pdf</code> (p.9), every social action exhibits four characteristics:</p>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li><strong>Purposeful / Goal-oriented:</strong> Directed toward a goal; without a goal, action/communication becomes futile (e.g., studying to gain knowledge and pass exams).</li>
+            <li><strong>Contextually Embedded:</strong> Dependent on context, causing actions to vary (e.g., speaking formally in a lecture hall vs. casually with friends).</li>
+            <li><strong>Normatively Regulated:</strong> Guided by shared cultural values and societal norms (e.g., waiting in a queue).</li>
+            <li><strong>Energetic:</strong> Undertaken with energy and vigour so the action becomes purposeful (e.g., actively participating in a team project).</li>
+          </ul>`
+        },
+        {
+          id: 20, marks: "5 Marks", topic: "Parsons",
+          q: "Why does Parsons say that without a goal, social action or communication becomes 'futile'?",
+          a: `<p><strong>Explanation:</strong> Under the characteristic <strong>Purposeful or goal-oriented</strong> (<code>Module-1.pdf</code> p.9), Parsons emphasizes that every social action undertaken by a member of society is spearheaded towards a goal.</p>
+          <p>A goal gives direction, meaning, and coherence to human interaction. Without a goal, neither the actor's effort nor the communication achieves any constructive outcome within the social order, rendering the action futile.</p>`
+        },
+        {
+          id: 21, marks: "10 Marks", topic: "Self & Body",
+          q: "How do the six values and the three modes of the Self work together to create harmony in society?",
+          a: `<p><strong>Explanation:</strong> The Self houses both the six values (Human, Social, Spiritual, Religious, Ethical, Environmental) and the three modes (Desire, Thought, Expectations).</p>
+          <p>When right values guide our <strong>Desires</strong> (aspiring for continuous happiness rather than greed), shape our <strong>Thoughts</strong> (ethical reasoning), and regulate our <strong>Expectations</strong> (fairness and respect in society), we achieve internal harmony in the Self first, which naturally extends to harmonious, normatively regulated behaviour in society.</p>`
+        },
+        {
+          id: 22, marks: "10 Marks", topic: "Maslow",
+          q: "Apply the 4-step Case Study framework to a scenario where a student is struggling with exam stress and peer pressure.",
+          a: `<p><strong>1. Background of the Problem:</strong> A university student faces severe exam anxiety and peer pressure, leading to sleep deprivation and low confidence.</p>
+          <p><strong>2. Analysis of the Problem:</strong> Using Maslow's Hierarchy, sleep deprivation disrupts <em>Physiological Needs</em>, while peer pressure threatens <em>Love &amp; Belongingness</em> and <em>Esteem Needs</em>. Via Cooley's Looking-Glass Self, the student imagines harsh judgement from peers, triggering negative self-feeling.</p>
+          <p><strong>3. Conclusion:</strong> The student's qualitative Self needs (happiness, balance) and quantitative Body needs (rest) are out of sync.</p>
+          <p><strong>4. Recommendation / Solution:</strong> Restore physiological rest, build a realistic study schedule, practice self-awareness (balancing Mead's 'I' and 'Me'), and seek constructive mentorship.</p>`
+        },
+        {
+          id: 23, marks: "10 Marks", topic: "Cooley & Mead",
+          q: "Explain how Cooley's Looking-Glass Self relates to Social Values in Module 1.",
+          a: `<p><strong>Connection:</strong> In Module 1 (<code>Module-1.pdf</code> p.3), <strong>Social Values</strong> are defined as values that vary according to context and situations depending on the <strong>feedback and judgement of others</strong>.</p>
+          <p>Cooley's Looking-Glass Self (p.6) explains the exact psychological mechanism behind this: we imagine our appearance (Stage 1), imagine others' judgement (Stage 2), and act upon the resulting self-feeling (Stage 3). Thus, social values are continuously reinforced through the looking-glass feedback loop.</p>`
+        },
+        {
+          id: 24, marks: "10 Marks", topic: "Parsons",
+          q: "How does Talcott Parsons' concept of 'Normatively Regulated' action connect to Human Values?",
+          a: `<p><strong>Connection:</strong> Parsons states that social actions are <strong>normatively regulated</strong>—they depend on shared cultural values and are regulated by societal norms (<code>Module-1.pdf</code> p.9).</p>
+          <p>This connects directly to <strong>Human Values</strong> (p.3), which are inculcated from home as conscience develops and carried through life to comply with institutional laws and precepts. Together, internalized values and societal norms bridge individual intent with universal social order.</p>`
+        },
+        {
+          id: 25, marks: "15 Marks", topic: "Self & Body",
+          q: "Synthesize Module 1: How do Self-Body Harmony, the Six Values, Maslow, Cooley, Mead, and Parsons collectively explain 'Introduction to Human Values'?",
+          a: `<p><strong>Introduction:</strong> Module 1 builds a progressive understanding of human beings—from inner constitution to full participation in universal social order.</p>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li><strong>Inner Foundation (Self &amp; Body + 6 Values):</strong> Establishes that humans are a sync of qualitative Self and quantitative Body, guided by 6 values and 3 modes (Desire, Thought, Expectations).</li>
+            <li><strong>Human Motivation (Maslow):</strong> Explains how humans evolve upward from basic physiological survival to Self-Actualization and Transcendence.</li>
+            <li><strong>Socialization of the Self (Cooley &amp; Mead):</strong> Explains how society mirrors back our behaviour (Cooley) and how we balance instinctive 'I' with socialized 'Me' across developmental stages (Mead).</li>
+            <li><strong>Universal Social Order (Talcott Parsons):</strong> Bridges individual intent and universal social order through purposeful, contextual, normatively regulated, and energetic social actions.</li>
+          </ul>
+          <p><strong>Conclusion:</strong> Module 1 demonstrates that human values are not abstract ideals; they are the living architecture connecting inner harmony to a functional, ethical society.</p>`
+        }
+      ];
+
+      const broadContainer = document.getElementById('broad-container');
+      const broadSearch = document.getElementById('broad-search');
+      let activeBFilter = 'all';
+      let expandedSet = new Set([1]); // First question expanded by default
+
+      function renderBroadQAs() {
+        const query = broadSearch.value.trim().toLowerCase();
+        const filtered = BROAD_QAS.filter(item => {
+          const matchesFilter = activeBFilter === 'all' || item.marks === activeBFilter || item.topic === activeBFilter;
+          const matchesQuery = !query || item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query) || item.topic.toLowerCase().includes(query);
+          return matchesFilter && matchesQuery;
+        });
+
+        if (!filtered.length) {
+          broadContainer.innerHTML = '<div class="p-8 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500">No broad questions match your filter.</div>';
+          return;
+        }
+
+        broadContainer.innerHTML = filtered.map(item => {
+          const isOpen = expandedSet.has(item.id);
+          const markColor = item.marks === '15 Marks'
+            ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300'
+            : item.marks === '10 Marks'
+              ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300'
+              : 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300';
+
+          return `
+            <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <button type="button" data-bid="${item.id}" class="broad-toggle w-full text-left p-5 flex items-start justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${markColor}">${item.marks}</span>
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">${item.topic}</span>
+                  </div>
+                  <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Q${item.id}. ${item.q}</h3>
+                </div>
+                <svg class="w-5 h-5 text-slate-400 shrink-0 mt-1 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="broad-answer-body ${isOpen ? 'block' : 'hidden'} px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 font-serif text-[15.5px] leading-relaxed text-slate-700 dark:text-slate-300 space-y-2.5">
+                ${item.a}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      broadContainer.addEventListener('click', e => {
+        const btn = e.target.closest('.broad-toggle');
+        if (!btn) return;
+        const id = Number(btn.dataset.bid);
+        if (expandedSet.has(id)) expandedSet.delete(id);
+        else expandedSet.add(id);
+        renderBroadQAs();
+      });
+
+      document.querySelectorAll('.b-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeBFilter = btn.dataset.bfilter;
+          document.querySelectorAll('.b-filter-btn').forEach(b => {
+            b.className = b === btn
+              ? 'b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-700 text-white'
+              : 'b-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+          });
+          renderBroadQAs();
+        });
+      });
+
+      broadSearch.addEventListener('input', renderBroadQAs);
+
+      document.getElementById('btn-expand-all').addEventListener('click', () => {
+        BROAD_QAS.forEach(item => expandedSet.add(item.id));
+        renderBroadQAs();
+      });
+
+      document.getElementById('btn-collapse-all').addEventListener('click', () => {
+        expandedSet.clear();
+        renderBroadQAs();
+      });
+
+      renderBroadQAs();
+    })();
+  </script>
+</body>
+</html>

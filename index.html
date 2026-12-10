@@ -1,22 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workshop Handbook HITK — azureblu</title>
+    <title>Compendium of Heritage — An Unofficial Library for HITK</title>
+    <meta name="description" content="Compendium of Heritage — An unofficial year-wise and subject-wise academic library for HITK. Made by Subhrajyoti Sarkar (aka Nil/azureblu), 1st Yr IT Student at HITK.">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter & Merriweather -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Cinzel (Roman Monumental), Source Serif 4, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,500&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'serif'],
+                        display: ['Cinzel', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Source Serif 4', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace']
                     },
                     colors: {
                         azure: {
@@ -30,467 +38,533 @@
                             700: '#0369a1',
                             800: '#075985',
                             900: '#0c4a6e',
-                            950: '#082f49',
+                            950: '#082f49'
                         }
                     }
                 }
             }
-        }
+        };
+
+        // Light mode by default; dark mode only when explicitly toggled
+        (function () {
+            if (localStorage.getItem('coh-theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        })();
     </script>
+
     <style>
         body {
-            background-color: #f8fafc; /* slate-50 */
-            color: #0f172a; /* slate-900 */
             -webkit-tap-highlight-color: transparent;
         }
-        .custom-scroll::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
+        .marble-canvas {
+            background-image:
+                linear-gradient(to right, rgba(160, 125, 68, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(160, 125, 68, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
         }
-        .custom-scroll::-webkit-scrollbar-track {
-            background: #f1f5f9;
+        .atrium-bookshelf {
+            background-image:
+                radial-gradient(circle at 22% 20%, rgba(245, 196, 98, 0.16), transparent 45%),
+                radial-gradient(circle at 78% 55%, rgba(56, 189, 248, 0.15), transparent 45%),
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.025) 0px,
+                    rgba(255, 255, 255, 0.025) 18px,
+                    transparent 18px,
+                    transparent 24px
+                );
         }
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: #38bdf8;
-            border-radius: 4px;
+        .tome-card {
+            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
         }
-        .blueprint-pattern {
-            background-color: #0c4a6e;
-            background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 0);
-            background-size: 20px 20px;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade {
-            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .delay-100 { animation-delay: 100ms; }
-        .delay-200 { animation-delay: 200ms; }
-        .delay-300 { animation-delay: 300ms; }
-        .delay-400 { animation-delay: 400ms; }
-        
-        /* Catalogue Hover Effects - Desktop Only */
         @media (hover: hover) and (pointer: fine) {
-            .catalogue-card:hover {
-                transform: translateY(-6px);
-                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            .tome-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 7px 9px 0px rgba(180, 131, 62, 0.22), 0 18px 30px -10px rgba(15, 23, 42, 0.14);
             }
-            .catalogue-card:hover .catalogue-cover-icon {
-                transform: scale(1.15) rotate(-8deg);
-                opacity: 0.25;
-            }
-            .catalogue-card:hover .cta-button {
-                padding-right: 1.25rem;
-            }
-            .catalogue-card:hover .cta-arrow {
-                transform: translateX(4px);
-                opacity: 1;
+            .tome-card:hover .card-arrow {
+                transform: translateX(3px);
             }
         }
-
-        /* Smooth Icon Transition */
-        .catalogue-cover-icon {
-            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        .card-arrow {
+            transition: transform 0.2s ease;
         }
-        .cta-button, .cta-arrow {
-            transition: all 0.3s ease;
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans selection:bg-azure-300 selection:text-azure-950 overflow-x-hidden">
+<body class="min-h-screen flex flex-col bg-[#F3EDE2] marble-canvas text-stone-900 dark:bg-slate-950 dark:text-stone-100 font-sans selection:bg-amber-200 selection:text-stone-900 transition-colors duration-200">
 
-    <!-- TOP NAVIGATION HEADER -->
-    <header class="blueprint-pattern text-white shadow-xl sticky top-0 z-50 border-b-4 border-azure-500">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-            <!-- Brand Title -->
-            <div class="flex items-center gap-3 md:gap-4 overflow-hidden">
-                <div class="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-xl bg-azure-500 text-white flex items-center justify-center shadow-md font-black text-lg md:text-xl">
-                    <i class="fa-solid fa-gears"></i>
+    <!-- TOP NAVIGATION (Blends seamlessly into the Atrium) -->
+    <header style="background-color: rgba(12, 24, 43, 0.95);" class="sticky top-0 z-50 backdrop-blur-md bg-[#0C182B]/95 border-b border-amber-400/25 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-3 min-w-0 group">
+                <div class="shrink-0 w-9 h-9 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center ring-1 ring-amber-400/40 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-landmark text-sm"></i>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-base sm:text-lg md:text-2xl font-extrabold tracking-tight text-azure-50 truncate leading-tight">Workshop Handbook</h1>
-                    <p class="text-[10px] sm:text-xs text-azure-200 truncate">A Portal by <strong class="text-white">azureblu</strong></p>
+                    <div class="font-display font-bold text-sm sm:text-base tracking-wide text-amber-50 truncate">
+                        Compendium of Heritage
+                    </div>
+                    <div class="text-[11px] text-slate-300 truncate">
+                        An Unofficial Library for HITK
+                    </div>
                 </div>
-            </div>
+            </a>
 
-            <!-- Header Navigation -->
-            <div class="shrink-0">
-                <a href="#modules" class="px-4 py-2 md:px-6 md:py-2.5 rounded-lg text-xs md:text-sm font-bold transition-all flex items-center gap-2 bg-azure-500 text-white shadow-md active:scale-95">
-                    <i class="fa-solid fa-layer-group"></i>
-                    <span class="hidden sm:inline">Catalogue</span>
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <a href="#subjects" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-book text-amber-300"></i>
+                    <span>Library Shelves</span>
                 </a>
+                <button id="curatorBtn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-amber-300/30 bg-amber-400/15 hover:bg-amber-400/25 text-xs font-semibold text-amber-100 transition-colors">
+                    <i class="fa-solid fa-feather-pointed text-amber-300 text-[11px]"></i>
+                    <span>Curator</span>
+                </button>
+                <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+                    class="w-9 h-9 rounded-xl border border-amber-300/25 bg-white/10 text-amber-200 hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                </button>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 md:py-12">
-        
-        <!-- Hero Banner -->
-        <div class="bg-gradient-to-r from-slate-900 via-azure-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 md:p-14 mb-10 md:mb-14 shadow-2xl border border-slate-800 relative overflow-hidden animate-fade">
-            <div class="relative z-10 w-full lg:max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-azure-500/20 border border-azure-400/30 text-azure-300 text-[10px] md:text-xs font-bold tracking-widest uppercase mb-4 md:mb-5">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span>Course Catalogue 2026</span>
+    <!-- FULL-BLEED IMMERSIVE ATRIUM HERO (Fades from Top to Middle seamlessly into the Marble Canvas) -->
+    <section id="top" class="relative w-full overflow-hidden bg-gradient-to-b from-[#0C182B] via-[#162946] to-[#1E3557] text-white">
+        <div class="atrium-bookshelf absolute inset-0 pointer-events-none"></div>
+
+        <!-- Subtle Gold Architrave Hairline -->
+        <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-amber-400/70 to-transparent relative z-10"></div>
+
+        <!-- 3D-Shaded Classical Roman Pillars Framing the Viewport -->
+        <div id="heroPillarLeft" class="hidden lg:block absolute left-4 xl:left-10 top-4 bottom-16 z-10 pointer-events-none"></div>
+        <div id="heroPillarRight" class="hidden lg:block absolute right-4 xl:right-10 top-4 bottom-16 z-10 pointer-events-none"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-28 pt-10 sm:pt-14 pb-28 sm:pb-36 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div class="max-w-3xl space-y-5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[11px] font-mono font-semibold uppercase tracking-widest">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>Bibliotheca · Heritage Institute of Technology</span>
                 </div>
-                <h2 class="text-3xl sm:text-4xl md:text-6xl font-black font-sans tracking-tight mb-4 md:mb-5 leading-tight">
-                    Master Your <br class="hidden sm:block">
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-azure-300 to-blue-400">Workshop Practices.</span>
-                </h2>
-                <p class="text-azure-100/90 text-sm md:text-lg leading-relaxed mb-6 md:mb-8 font-medium">
-                    Welcome to the central hub for your manufacturing and workshop curriculum. Browse the catalogue below to access verbatim tutorial notes, technical schematics, and interactive high-yield MCQ banks.
+
+                <div class="space-y-2">
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-wide leading-[1.06] text-amber-50 drop-shadow">
+                        Compendium of Heritage
+                    </h1>
+                    <p class="font-serif italic text-lg sm:text-2xl font-semibold text-amber-300">
+                        An Unofficial Library for HITK
+                    </p>
+                </div>
+
+                <p class="font-serif text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-2xl">
+                    Step into a year-wise, subject-wise hall of study volumes. Open any tome below to explore its curated modules, integrated question banks, and archival notes.
                 </p>
-                <a href="#modules" class="w-full sm:w-auto inline-flex justify-center items-center gap-3 bg-white hover:bg-azure-50 text-slate-950 font-bold px-6 py-3.5 md:px-7 md:py-4 rounded-full transition-all shadow-[0_0_20px_rgba(14,165,233,0.3)] active:scale-95">
-                    Browse Catalogue <i class="fa-solid fa-arrow-down"></i>
-                </a>
+
+                <div class="pt-1 flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur border border-amber-300/25 text-xs sm:text-sm text-slate-100">
+                        <i class="fa-solid fa-feather-pointed text-amber-300"></i>
+                        <span>Made by <strong>Subhrajyoti Sarkar</strong> <span class="text-amber-300">(aka Nil/azureblu)</span> · 1st Yr IT Student at HITK</span>
+                    </span>
+                </div>
             </div>
-            <!-- Decorative Background Element -->
-            <i class="fa-solid fa-compass-drafting absolute -right-16 -bottom-16 md:-right-10 md:-bottom-10 text-[160px] md:text-[240px] opacity-10 text-azure-200 rotate-12"></i>
+
+            <!-- Dynamic Atrium Stats -->
+            <div id="heroStats" class="grid grid-cols-3 lg:grid-cols-1 gap-3 shrink-0 lg:w-56"></div>
         </div>
 
-        <!-- ================================================= -->
-        <!-- CATALOGUE LISTINGS                                -->
-        <!-- ================================================= -->
-        <section id="modules" class="mb-16 md:mb-20 scroll-mt-24">
-            <div class="flex items-center gap-3 md:gap-4 mb-6 md:mb-10">
-                <h3 class="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">Catalogue</h3>
-                <div class="h-1 bg-slate-200 flex-1 rounded-full"></div>
-            </div>
+        <!-- Smooth Atmospheric Top-to-Middle Fade into Page Canvas -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-40 z-10 bg-gradient-to-b from-transparent via-[#F3EDE2]/70 to-[#F3EDE2] dark:via-slate-950/70 dark:to-slate-950"></div>
+    </section>
 
-            <div class="flex flex-col gap-6 md:gap-8">
-                
-                <!-- Vol 1. Fitting Shop -->
-                <a href="fitting/index.html" class="catalogue-card group flex flex-col md:flex-row bg-white rounded-3xl overflow-hidden border border-slate-200 opacity-0 animate-fade delay-100 transition-transform">
-                    <!-- Catalogue Cover (Header on mobile, Sidebar on desktop) -->
-                    <div class="w-full md:w-2/5 lg:w-1/3 relative p-6 md:p-8 min-h-[140px] md:min-h-full flex flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-800 to-slate-950 md:border-r border-b md:border-b-0 border-slate-200">
-                        <div class="relative z-10 flex justify-between items-start mb-4 md:mb-0">
-                            <span class="px-2.5 py-0.5 md:px-3 md:py-1 bg-white/10 backdrop-blur text-white text-[10px] md:text-xs font-black tracking-widest uppercase rounded border border-white/20">Vol. 01</span>
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"></span>
-                        </div>
-                        <div class="relative z-10 mt-auto md:mt-24">
-                            <h4 class="text-2xl md:text-3xl font-black text-white mb-1">Fitting Shop</h4>
-                            <p class="text-azure-300 font-semibold text-xs md:text-sm">Manual Assembly &amp; Precision</p>
-                        </div>
-                        <!-- Big Watermark Icon -->
-                        <i class="fa-solid fa-wrench absolute -right-6 -bottom-6 md:-right-8 md:-bottom-8 text-[100px] md:text-[160px] text-white opacity-10 catalogue-cover-icon"></i>
-                    </div>
-                    <!-- Catalogue Details -->
-                    <div class="w-full md:w-3/5 lg:w-2/3 p-6 sm:p-8 md:p-10 flex flex-col justify-center">
-                        <p class="text-slate-600 leading-relaxed mb-5 md:mb-6 text-sm md:text-base">
-                            Dive into the core of mechanical assembly. This module covers the essential hand tools and operations required to manually shape, measure, and join metal components with exact tolerances.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6 md:mb-8">
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-azure-500 mr-1"></i> Measuring & Marking</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-azure-500 mr-1"></i> Tapping & Dieing</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-azure-500 mr-1"></i> Drilling Operations</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-azure-500 mr-1"></i> Screw Threads</span>
-                        </div>
-                        <div class="mt-auto">
-                            <span class="cta-button w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-slate-900 text-white font-bold text-sm px-6 py-3.5 rounded-full active:scale-95">
-                                Open Module <i class="fa-solid fa-arrow-right opacity-50 cta-arrow"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 -mt-14 sm:-mt-20 pb-12 relative z-20 space-y-10">
 
-                <!-- Vol 2. Carpentry -->
-                <a href="carpentry/index.html" class="catalogue-card group flex flex-col md:flex-row bg-white rounded-3xl overflow-hidden border border-slate-200 opacity-0 animate-fade delay-200 transition-transform">
-                    <!-- Catalogue Cover -->
-                    <div class="w-full md:w-2/5 lg:w-1/3 relative p-6 md:p-8 min-h-[140px] md:min-h-full flex flex-col justify-between overflow-hidden bg-gradient-to-br from-amber-900 to-slate-950 md:border-r border-b md:border-b-0 border-slate-200">
-                        <div class="relative z-10 flex justify-between items-start mb-4 md:mb-0">
-                            <span class="px-2.5 py-0.5 md:px-3 md:py-1 bg-white/10 backdrop-blur text-white text-[10px] md:text-xs font-black tracking-widest uppercase rounded border border-white/20">Vol. 02</span>
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"></span>
-                        </div>
-                        <div class="relative z-10 mt-auto md:mt-24">
-                            <h4 class="text-2xl md:text-3xl font-black text-white mb-1">Carpentry</h4>
-                            <p class="text-amber-300 font-semibold text-xs md:text-sm">Timber &amp; Structural Framing</p>
-                        </div>
-                        <!-- Big Watermark Icon -->
-                        <i class="fa-solid fa-hammer absolute -right-6 -bottom-6 md:-right-8 md:-bottom-8 text-[100px] md:text-[160px] text-white opacity-10 catalogue-cover-icon"></i>
-                    </div>
-                    <!-- Catalogue Details -->
-                    <div class="w-full md:w-3/5 lg:w-2/3 p-6 sm:p-8 md:p-10 flex flex-col justify-center">
-                        <p class="text-slate-600 leading-relaxed mb-5 md:mb-6 text-sm md:text-base">
-                            Explore the structural backbone of construction. This comprehensive guide details timber properties, wood seasoning methods, and includes visual schematics for every traditional woodworking joint.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6 md:mb-8">
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-amber-500 mr-1"></i> Market Forms of Timber</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-amber-500 mr-1"></i> Hardwood vs Softwood</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-amber-500 mr-1"></i> Kiln & Air Seasoning</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-amber-500 mr-1"></i> 9 Classic Joints</span>
-                        </div>
-                        <div class="mt-auto">
-                            <span class="cta-button w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-slate-900 text-white font-bold text-sm px-6 py-3.5 rounded-full active:scale-95">
-                                Open Module <i class="fa-solid fa-arrow-right opacity-50 cta-arrow"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
+        <!-- LIBRARY CATALOG CONTROLS & SUBJECT VOLUMES -->
+        <section id="subjects" class="scroll-mt-24 space-y-6">
 
-                <!-- Vol 3. Foundry -->
-                <a href="foundry/index.html" class="catalogue-card group flex flex-col md:flex-row bg-white rounded-3xl overflow-hidden border border-slate-200 opacity-0 animate-fade delay-300 transition-transform">
-                    <!-- Catalogue Cover -->
-                    <div class="w-full md:w-2/5 lg:w-1/3 relative p-6 md:p-8 min-h-[140px] md:min-h-full flex flex-col justify-between overflow-hidden bg-gradient-to-br from-orange-800 to-slate-950 md:border-r border-b md:border-b-0 border-slate-200">
-                        <div class="relative z-10 flex justify-between items-start mb-4 md:mb-0">
-                            <span class="px-2.5 py-0.5 md:px-3 md:py-1 bg-white/10 backdrop-blur text-white text-[10px] md:text-xs font-black tracking-widest uppercase rounded border border-white/20">Vol. 03</span>
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"></span>
-                        </div>
-                        <div class="relative z-10 mt-auto md:mt-24">
-                            <h4 class="text-2xl md:text-3xl font-black text-white mb-1">Foundry Shop</h4>
-                            <p class="text-orange-300 font-semibold text-xs md:text-sm">Casting &amp; Process Control</p>
-                        </div>
-                        <!-- Big Watermark Icon -->
-                        <i class="fa-solid fa-fire-flame-curved absolute -right-6 -bottom-6 md:-right-8 md:-bottom-8 text-[100px] md:text-[160px] text-white opacity-10 catalogue-cover-icon"></i>
+            <!-- Catalog Controls -->
+            <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-3xl border border-stone-300 dark:border-slate-800 p-4 sm:p-6 shadow-lg space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="block text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-slate-400 font-semibold">Academic Year</span>
+                        <div id="yearTabs" class="flex flex-wrap gap-2"></div>
                     </div>
-                    <!-- Catalogue Details -->
-                    <div class="w-full md:w-3/5 lg:w-2/3 p-6 sm:p-8 md:p-10 flex flex-col justify-center">
-                        <p class="text-slate-600 leading-relaxed mb-5 md:mb-6 text-sm md:text-base">
-                            Master the art of liquid metal. Learn how to design accurate patterns, prepare refractory sand moulds, operate muffle furnaces, and identify/remedy critical casting defects.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6 md:mb-8">
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-orange-500 mr-1"></i> Pattern Allowances</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-orange-500 mr-1"></i> Moulding Sand Types</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-orange-500 mr-1"></i> Furnace Operations</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-orange-500 mr-1"></i> Defect Analysis</span>
-                        </div>
-                        <div class="mt-auto">
-                            <span class="cta-button w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-slate-900 text-white font-bold text-sm px-6 py-3.5 rounded-full active:scale-95">
-                                Open Module <i class="fa-solid fa-arrow-right opacity-50 cta-arrow"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
 
-                <!-- Vol 4. Welding -->
-                <a href="welding/index.html" class="catalogue-card group flex flex-col md:flex-row bg-white rounded-3xl overflow-hidden border border-slate-200 opacity-0 animate-fade delay-400 transition-transform">
-                    <!-- Catalogue Cover -->
-                    <div class="w-full md:w-2/5 lg:w-1/3 relative p-6 md:p-8 min-h-[140px] md:min-h-full flex flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-900 to-slate-950 md:border-r border-b md:border-b-0 border-slate-200">
-                        <div class="relative z-10 flex justify-between items-start mb-4 md:mb-0">
-                            <span class="px-2.5 py-0.5 md:px-3 md:py-1 bg-white/10 backdrop-blur text-white text-[10px] md:text-xs font-black tracking-widest uppercase rounded border border-white/20">Vol. 04</span>
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"></span>
-                        </div>
-                        <div class="relative z-10 mt-auto md:mt-24">
-                            <h4 class="text-2xl md:text-3xl font-black text-white mb-1">Welding</h4>
-                            <p class="text-indigo-300 font-semibold text-xs md:text-sm">Fusion &amp; Solid-State Bonding</p>
-                        </div>
-                        <!-- Big Watermark Icon -->
-                        <i class="fa-solid fa-mask-face absolute -right-6 -bottom-6 md:-right-8 md:-bottom-8 text-[100px] md:text-[160px] text-white opacity-10 catalogue-cover-icon"></i>
-                    </div>
-                    <!-- Catalogue Details -->
-                    <div class="w-full md:w-3/5 lg:w-2/3 p-6 sm:p-8 md:p-10 flex flex-col justify-center">
-                        <p class="text-slate-600 leading-relaxed mb-5 md:mb-6 text-sm md:text-base">
-                            The definitive guide to permanent materials-joining. Uncover the chemistry of electrode fluxes, AC/DC polarity mechanics, and the step-by-step masterclass on preparing Double V Butt joints.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6 md:mb-8">
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> MMAW / SMAW</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> AWS Electrode Codes</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> Double V Joint Prep</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> NDT Inspections</span>
-                        </div>
-                        <div class="mt-auto">
-                            <span class="cta-button w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-slate-900 text-white font-bold text-sm px-6 py-3.5 rounded-full active:scale-95">
-                                Open Module <i class="fa-solid fa-arrow-right opacity-50 cta-arrow"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-<!-- Vol 5. Lathe -->
-                <a href="leathe/index.html" class="catalogue-card group flex flex-col md:flex-row bg-white rounded-3xl overflow-hidden border border-slate-200 opacity-0 animate-fade delay-400 transition-transform">
-                    <!-- Catalogue Cover -->
-                    <div class="w-full md:w-2/5 lg:w-1/3 relative p-6 md:p-8 min-h-[140px] md:min-h-full flex flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-900 to-slate-950 md:border-r border-b md:border-b-0 border-slate-200">
-                        <div class="relative z-10 flex justify-between items-start mb-4 md:mb-0">
-                            <span class="px-2.5 py-0.5 md:px-3 md:py-1 bg-white/10 backdrop-blur text-white text-[10px] md:text-xs font-black tracking-widest uppercase rounded border border-white/20">Vol. 05</span>
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"></span>
-                        </div>
-                        <div class="relative z-10 mt-auto md:mt-24">
-                            <h4 class="text-2xl md:text-3xl font-black text-white mb-1">Lathe</h4>
-                            <p class="text-indigo-300 font-semibold text-xs md:text-sm">Fusion &amp; Solid-State Bonding</p>
-                        </div>
-                        <!-- Big Watermark Icon -->
-                        <i class="fa-solid fa-mask-face absolute -right-6 -bottom-6 md:-right-8 md:-bottom-8 text-[100px] md:text-[160px] text-white opacity-10 catalogue-cover-icon"></i>
-                    </div>
-                    <!-- Catalogue Details -->
-                    <div class="w-full md:w-3/5 lg:w-2/3 p-6 sm:p-8 md:p-10 flex flex-col justify-center">
-                        <p class="text-slate-600 leading-relaxed mb-5 md:mb-6 text-sm md:text-base">
-                            Khud bhi samajh nahi aya but oke
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6 md:mb-8">
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> MMAW / SMAW</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> AWS Electrode Codes</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> Double V Joint Prep</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> NDT Inspections</span>
-                        </div>
-                        <div class="mt-auto">
-                            <span class="cta-button w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-slate-900 text-white font-bold text-sm px-6 py-3.5 rounded-full active:scale-95">
-                                Open Module <i class="fa-solid fa-arrow-right opacity-50 cta-arrow"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-<!-- Vol 6. Sheet Metal and Thread Cutting -->
-                <a href="sheet-metal/index.html" class="catalogue-card group flex flex-col md:flex-row bg-white rounded-3xl overflow-hidden border border-slate-200 opacity-0 animate-fade delay-400 transition-transform">
-                    <!-- Catalogue Cover -->
-                    <div class="w-full md:w-2/5 lg:w-1/3 relative p-6 md:p-8 min-h-[140px] md:min-h-full flex flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-900 to-slate-950 md:border-r border-b md:border-b-0 border-slate-200">
-                        <div class="relative z-10 flex justify-between items-start mb-4 md:mb-0">
-                            <span class="px-2.5 py-0.5 md:px-3 md:py-1 bg-white/10 backdrop-blur text-white text-[10px] md:text-xs font-black tracking-widest uppercase rounded border border-white/20">Vol. 04</span>
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"></span>
-                        </div>
-                        <div class="relative z-10 mt-auto md:mt-24">
-                            <h4 class="text-2xl md:text-3xl font-black text-white mb-1">Sheet Metal</h4>
-                            <p class="text-indigo-300 font-semibold text-xs md:text-sm">Fusion &amp; Solid-State Bonding</p>
-                        </div>
-                        <!-- Big Watermark Icon -->
-                        <i class="fa-solid fa-mask-face absolute -right-6 -bottom-6 md:-right-8 md:-bottom-8 text-[100px] md:text-[160px] text-white opacity-10 catalogue-cover-icon"></i>
-                    </div>
-                    <!-- Catalogue Details -->
-                    <div class="w-full md:w-3/5 lg:w-2/3 p-6 sm:p-8 md:p-10 flex flex-col justify-center">
-                        <p class="text-slate-600 leading-relaxed mb-5 md:mb-6 text-sm md:text-base">
-                            😭😭 ye toh padha bhi nahi
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6 md:mb-8">
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> MMAW / SMAW</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> AWS Electrode Codes</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> Double V Joint Prep</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> NDT Inspections</span>
-                        </div>
-                        <div class="mt-auto">
-                            <span class="cta-button w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-slate-900 text-white font-bold text-sm px-6 py-3.5 rounded-full active:scale-95">
-                                Open Module <i class="fa-solid fa-arrow-right opacity-50 cta-arrow"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-                <!-- Vol 6. Sheet Metal and Thread Cutting -->
-                <a href="ed/index.html" class="catalogue-card group flex flex-col md:flex-row bg-white rounded-3xl overflow-hidden border border-slate-200 opacity-0 animate-fade delay-400 transition-transform">
-                    <!-- Catalogue Cover -->
-                    <div class="w-full md:w-2/5 lg:w-1/3 relative p-6 md:p-8 min-h-[140px] md:min-h-full flex flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-900 to-slate-950 md:border-r border-b md:border-b-0 border-slate-200">
-                        <div class="relative z-10 flex justify-between items-start mb-4 md:mb-0">
-                            <span class="px-2.5 py-0.5 md:px-3 md:py-1 bg-white/10 backdrop-blur text-white text-[10px] md:text-xs font-black tracking-widest uppercase rounded border border-white/20">Vol. 04</span>
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]"></span>
-                        </div>
-                        <div class="relative z-10 mt-auto md:mt-24">
-                            <h4 class="text-2xl md:text-3xl font-black text-white mb-1">ED</h4>
-                            <p class="text-indigo-300 font-semibold text-xs md:text-sm">Fusion &amp; Solid-State Bonding</p>
-                        </div>
-                        <!-- Big Watermark Icon -->
-                        <i class="fa-solid fa-mask-face absolute -right-6 -bottom-6 md:-right-8 md:-bottom-8 text-[100px] md:text-[160px] text-white opacity-10 catalogue-cover-icon"></i>
-                    </div>
-                    <!-- Catalogue Details -->
-                    <div class="w-full md:w-3/5 lg:w-2/3 p-6 sm:p-8 md:p-10 flex flex-col justify-center">
-                        <p class="text-slate-600 leading-relaxed mb-5 md:mb-6 text-sm md:text-base">
-                            aur domain nahi banana bhai merko
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6 md:mb-8">
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> MMAW / SMAW</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> AWS Electrode Codes</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> Double V Joint Prep</span>
-                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-[10px] sm:text-xs font-bold rounded-full border border-slate-200"><i class="fa-solid fa-check text-indigo-500 mr-1"></i> NDT Inspections</span>
-                        </div>
-                        <div class="mt-auto">
-                            <span class="cta-button w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-slate-900 text-white font-bold text-sm px-6 py-3.5 rounded-full active:scale-95">
-                                Open Module <i class="fa-solid fa-arrow-right opacity-50 cta-arrow"></i>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-                <!-- Vol 7. Coming Soon -->
-                <div class="flex flex-col md:flex-row bg-slate-50 rounded-3xl overflow-hidden border-2 border-dashed border-slate-300 opacity-80 cursor-not-allowed">
-                    <!-- Catalogue Cover -->
-                    <div class="w-full md:w-2/5 lg:w-1/3 relative p-6 md:p-8 min-h-[140px] md:min-h-full flex flex-col justify-between overflow-hidden bg-slate-200 border-b md:border-b-0 md:border-r border-slate-300 grayscale">
-                        <div class="relative z-10 flex justify-between items-start mb-4 md:mb-0">
-                            <span class="px-2.5 py-0.5 md:px-3 md:py-1 bg-slate-300 text-slate-600 text-[10px] md:text-xs font-black tracking-widest uppercase rounded border border-slate-400">Vol. 05</span>
-                            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-                        </div>
-                        <div class="relative z-10 mt-auto md:mt-24">
-                            <h4 class="text-2xl md:text-3xl font-black text-slate-500 mb-1">Thank You</h4>
-                            <p class="text-slate-400 font-semibold text-xs md:text-sm">Yayyy</p>
-                        </div>
-                        <!-- Big Watermark Icon -->
-                        <i class="fa-solid fa-hourglass-half absolute -right-6 -bottom-6 md:-right-8 md:-bottom-8 text-[100px] md:text-[160px] text-slate-300 opacity-40"></i>
-                    </div>
-                    <!-- Catalogue Details -->
-                    <div class="w-full md:w-3/5 lg:w-2/3 p-6 sm:p-8 md:p-10 flex flex-col justify-center">
-                        <p class="text-slate-500 leading-relaxed mb-6 text-sm md:text-base">
-                            baki 2 ayega ig kuch din bad 🥀 baki exams toh complete kro pehle
-                        </p>
-                        <div class="mt-auto">
-                            <span class="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-slate-200 text-slate-500 font-bold text-sm px-6 py-3.5 rounded-full">
-                                <i class="fa-solid fa-lock"></i> Currently Unavailable
-                            </span>
-                        </div>
+                    <div class="space-y-2">
+                        <span class="block text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-slate-400 font-semibold">Semester</span>
+                        <div id="semTabs" class="flex flex-wrap gap-2"></div>
                     </div>
                 </div>
 
-            </div>
-        </section>
-
-        <!-- ================================================= -->
-        <!-- ABOUT ME SECTION                                  -->
-        <!-- ================================================= -->
-        <section id="about" class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 md:p-14 scroll-mt-24 relative overflow-hidden">
-            <!-- Background accent -->
-            <div class="absolute top-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-azure-50 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
-
-            <div class="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10">
-                
-                <!-- Avatar / Logo -->
-                <div class="shrink-0 flex flex-col items-center">
-                    <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-azure-400 to-azure-900 p-1 shadow-2xl relative">
-                        <div class="absolute inset-0 bg-azure-400 rounded-full blur-md opacity-30 animate-pulse"></div>
-                        <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-white text-4xl sm:text-5xl md:text-6xl font-black border-4 border-white relative z-10">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
+                <div class="pt-4 border-t border-stone-200 dark:border-slate-800 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+                    <div class="relative flex-1 max-w-md">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                        <input id="subjectSearch" type="search" placeholder="Find a subject volume (press /)"
+                            class="w-full pl-9 pr-14 py-2.5 rounded-xl bg-[#F8F5EE] dark:bg-slate-950 border border-stone-300/90 dark:border-slate-800 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600/60 transition-all">
+                        <button id="clearSearch" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-stone-400 hover:text-stone-700 dark:hover:text-slate-200">
+                            Clear
+                        </button>
                     </div>
-                    <div class="mt-4 md:mt-5 px-4 py-1.5 bg-slate-900 border border-slate-800 rounded-full text-[10px] md:text-xs font-black text-white uppercase tracking-widest shadow-md">
-                        Creator
-                    </div>
+
+                    <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
                 </div>
-
-                <!-- Bio & Links -->
-                <div class="flex-1 text-center md:text-left z-10 w-full">
-                    <h3 class="text-3xl sm:text-4xl font-black text-slate-900 mb-2">azureblu</h3>
-                    <p class="text-[10px] sm:text-xs md:text-sm font-bold text-azure-600 mb-4 md:mb-5 tracking-widest uppercase bg-azure-50 inline-block px-3 py-1 rounded-md">An initiative by a 1st yr IT HITK student</p>
-                    
-                    <p class="text-slate-600 leading-relaxed mb-6 md:mb-8 max-w-2xl mx-auto md:mx-0 text-sm sm:text-base md:text-lg">
-                        Hey there! I built this interactive portal to streamline learning for complex manufacturing and workshop practices. By translating traditional lecture notes into highly visual, responsive, and test-driven web modules, I hope to make studying less of a chore and more of an interactive experience.
-                    </p>
-
-                    <!-- Social Links (with Joke) -->
-                    <div class="flex flex-col gap-3">
-                        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center md:justify-start gap-3 md:gap-4 opacity-50">
-                            <button disabled class="line-through w-full sm:w-auto px-6 py-3.5 rounded-full bg-slate-900 text-white text-sm font-bold flex justify-center items-center gap-2 cursor-not-allowed">
-                                <i class="fa-brands fa-github text-lg"></i>
-                                <span>GitHub</span>
-                            </button>
-                            <button disabled class="line-through w-full sm:w-auto px-6 py-3.5 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-white text-sm font-bold flex justify-center items-center gap-2 cursor-not-allowed">
-                                <i class="fa-brands fa-instagram text-lg"></i>
-                                <span>Instagram</span>
-                            </button>
-                            <button disabled class="line-through w-full sm:w-auto px-6 py-3.5 rounded-full border-2 border-slate-300 bg-slate-50 text-slate-500 text-sm font-bold flex justify-center items-center gap-2 cursor-not-allowed">
-                                <i class="fa-solid fa-envelope text-lg"></i>
-                                <span>Contact Me</span>
-                            </button>
-                        </div>
-                        <div class="text-center md:text-left mt-2">
-                            <span class="text-[11px] sm:text-xs md:text-sm font-bold text-rose-500 bg-rose-50 px-3 py-1.5 rounded-md inline-flex justify-center items-center gap-1.5 w-full sm:w-auto">
-                                ...will make soon (i hope, after endsem)
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
             </div>
+
+            <!-- Shelf Heading -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+                <div>
+                    <div class="text-[11px] font-mono uppercase tracking-widest text-amber-800 dark:text-amber-400 font-semibold">Library Catalog</div>
+                    <h2 id="semesterHeading" class="font-display text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white tracking-wide"></h2>
+                </div>
+                <p id="semesterSubheading" class="font-serif text-xs sm:text-sm text-stone-600 dark:text-slate-400"></p>
+            </div>
+
+            <!-- Clean Leather-Bound Subject Tomes Grid (No module clutter on home page!) -->
+            <div id="subjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
         </section>
 
     </main>
 
-    <footer class="bg-slate-950 text-slate-400 py-6 md:py-8 border-t-4 border-azure-500 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 text-center text-xs sm:text-sm font-medium flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4">
-            <p>&copy; 2026 Mechanical Workshop Mastery. Built by <span class="text-white">azureblu</span>.</p>
-            <p>Designed for <span class="text-azure-400">HITK Class of 2030</span> (1st Year '26).</p>
+    <!-- FOOTER -->
+    <footer class="border-t border-stone-300/90 dark:border-slate-800 bg-white dark:bg-slate-950 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-stone-600 dark:text-slate-400">
+            <p><strong class="font-display text-stone-900 dark:text-slate-200">Compendium of Heritage</strong> · An Unofficial Library for HITK</p>
+            <p class="font-mono text-xs text-stone-500 dark:text-slate-400">Heritage Institute of Technology, Kolkata · Student Archive</p>
         </div>
     </footer>
 
+    <script src="assets/library-data.js"></script>
+    <script>
+        (function () {
+            const DATA = window.COH_LIBRARY || [];
+            const ACCENTS = window.COH_ACCENTS || {};
+            const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+
+            if (window.COH_PILLAR_SVG) {
+                document.getElementById('heroPillarLeft').innerHTML = window.COH_PILLAR_SVG('left');
+                document.getElementById('heroPillarRight').innerHTML = window.COH_PILLAR_SVG('right');
+            }
+
+            const state = {
+                yearId: '1st-year',
+                semId: 'sem-1',
+                filter: 'all',
+                search: ''
+            };
+
+            function esc(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function getCurrentYear() {
+                return DATA.find(y => y.id === state.yearId) || DATA[0];
+            }
+
+            function getCurrentSem() {
+                const yr = getCurrentYear();
+                return yr.semesters.find(s => s.id === state.semId) || yr.semesters[0];
+            }
+
+            function renderHeroStats() {
+                let totalSubjects = 0;
+                let activeSubjects = 0;
+                let totalModules = 0;
+
+                DATA.forEach(y => y.semesters.forEach(s => {
+                    totalSubjects += s.subjects.length;
+                    s.subjects.forEach(sub => {
+                        const itemCount = sub.modules.length + sub.notes.handwritten.length + sub.notes.faculty.length;
+                        if (itemCount > 0) activeSubjects++;
+                        totalModules += sub.modules.length;
+                    });
+                }));
+
+                const stats = [
+                    { value: `${totalModules}`, label: 'Volumes Shelved', icon: 'fa-book-open' },
+                    { value: `${activeSubjects} / ${totalSubjects}`, label: 'Subjects Active', icon: 'fa-layer-group' },
+                    { value: `${DATA.length} Years`, label: 'Archive Scope', icon: 'fa-landmark' }
+                ];
+
+                document.getElementById('heroStats').innerHTML = stats.map(st => `
+                    <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-amber-300/25 px-4 py-3 flex items-center gap-3">
+                        <div class="hidden sm:flex w-9 h-9 rounded-xl bg-amber-400/20 text-amber-200 items-center justify-center shrink-0">
+                            <i class="fa-solid ${st.icon} text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-base sm:text-lg font-bold font-display text-amber-100 leading-tight truncate">${esc(st.value)}</div>
+                            <div class="text-[11px] font-mono text-slate-300 truncate">${esc(st.label)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function renderControls() {
+                const yearTabs = document.getElementById('yearTabs');
+                yearTabs.innerHTML = DATA.map(y => {
+                    const active = y.id === state.yearId;
+                    const hasContent = y.semesters.some(s => s.subjects.some(sub => sub.modules.length > 0));
+                    return `
+                        <button type="button" data-year="${y.id}"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-2 ${
+                                active
+                                    ? 'bg-[#142744] text-amber-100 border-[#142744] shadow-sm ring-1 ring-amber-400/40'
+                                    : 'bg-[#F8F5EE] dark:bg-slate-950 text-stone-700 dark:text-slate-300 border-stone-300 dark:border-slate-800 hover:border-amber-600 dark:hover:border-amber-500'
+                            }">
+                            <span class="font-display text-[11px] text-amber-500">${esc(y.roman || '')}</span>
+                            <span>${esc(y.label)}</span>
+                            ${hasContent ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ''}
+                        </button>
+                    `;
+                }).join('');
+
+                const yr = getCurrentYear();
+                const semTabs = document.getElementById('semTabs');
+                semTabs.innerHTML = yr.semesters.map(s => {
+                    const active = s.id === state.semId;
+                    const liveCount = s.subjects.reduce((sum, sub) => sum + sub.modules.length, 0);
+                    return `
+                        <button type="button" data-sem="${s.id}"
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-2 ${
+                                active
+                                    ? 'bg-amber-700 text-white border-amber-700 shadow-sm'
+                                    : 'bg-[#F8F5EE] dark:bg-slate-950 text-stone-700 dark:text-slate-300 border-stone-300 dark:border-slate-800 hover:border-amber-600 dark:hover:border-amber-500'
+                            }">
+                            <span>${esc(s.label)}</span>
+                            ${liveCount > 0 ? `<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/20 text-amber-100">${liveCount}</span>` : ''}
+                        </button>
+                    `;
+                }).join('');
+
+                yearTabs.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.yearId = btn.dataset.year;
+                        state.semId = getCurrentYear().semesters[0].id;
+                        state.filter = 'all';
+                        renderAll();
+                    });
+                });
+
+                semTabs.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.semId = btn.dataset.sem;
+                        state.filter = 'all';
+                        renderAll();
+                    });
+                });
+
+                const sem = getCurrentSem();
+                const subs = sem.subjects;
+                const readyCount = subs.filter(s => s.modules.length + s.notes.handwritten.length + s.notes.faculty.length > 0).length;
+                const theoryCount = subs.filter(s => s.category === 'theory').length;
+                const practicalCount = subs.filter(s => s.category === 'practical').length;
+
+                const filters = [
+                    { id: 'all', label: `All (${subs.length})` },
+                    { id: 'ready', label: `Shelved (${readyCount})` },
+                    { id: 'theory', label: `Theory (${theoryCount})` },
+                    { id: 'practical', label: `Practical (${practicalCount})` }
+                ];
+
+                const filterEl = document.getElementById('categoryFilters');
+                filterEl.innerHTML = subs.length ? filters.map(f => {
+                    const active = state.filter === f.id;
+                    return `
+                        <button type="button" data-filter="${f.id}"
+                            class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                                active
+                                    ? 'bg-amber-700/15 text-amber-900 dark:text-amber-300 border-amber-700/60 dark:border-amber-500'
+                                    : 'bg-[#F8F5EE] dark:bg-slate-950 text-stone-600 dark:text-slate-400 border-stone-300 dark:border-slate-800 hover:text-stone-900 dark:hover:text-slate-200'
+                            }">
+                            ${esc(f.label)}
+                        </button>
+                    `;
+                }).join('') : '';
+
+                filterEl.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.filter = btn.dataset.filter;
+                        renderControls();
+                        renderSubjectsGrid();
+                    });
+                });
+            }
+
+            function renderSubjectsGrid() {
+                const yr = getCurrentYear();
+                const sem = getCurrentSem();
+                const grid = document.getElementById('subjectsGrid');
+                const heading = document.getElementById('semesterHeading');
+                const subheading = document.getElementById('semesterSubheading');
+
+                heading.textContent = `${yr.label} · ${sem.label}`;
+
+                if (sem.status === 'upcoming' || !sem.subjects.length) {
+                    subheading.textContent = yr.subtitle || 'Upcoming curriculum archive';
+                    grid.className = 'block';
+                    grid.innerHTML = `
+                        <div class="rounded-3xl border-2 border-dashed border-stone-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-12 text-center space-y-3">
+                            <div class="w-14 h-14 rounded-2xl bg-[#142744] text-amber-300 flex items-center justify-center mx-auto text-xl shadow-md">
+                                <i class="fa-solid fa-landmark"></i>
+                            </div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">
+                                ${esc(yr.label)} · ${esc(sem.label)} — Coming Soon
+                            </h3>
+                            <p class="font-serif text-sm text-stone-600 dark:text-slate-400 max-w-md mx-auto">
+                                Subject volumes, study modules, question banks, and handwritten/faculty notes for this semester will be shelved here as coursework progresses.
+                            </p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                subheading.textContent = `${sem.subjects.length} subject volumes · Open any tome to access its modules & materials`;
+
+                const q = state.search.trim().toLowerCase();
+                const visible = sem.subjects.filter(sub => {
+                    const hasItems = sub.modules.length + sub.notes.handwritten.length + sub.notes.faculty.length > 0;
+                    if (state.filter === 'ready' && !hasItems) return false;
+                    if (state.filter === 'theory' && sub.category !== 'theory') return false;
+                    if (state.filter === 'practical' && sub.category !== 'practical') return false;
+                    if (!q) return true;
+                    return sub.name.toLowerCase().includes(q) ||
+                           sub.subtitle.toLowerCase().includes(q) ||
+                           sub.tag.toLowerCase().includes(q);
+                });
+
+                if (!visible.length) {
+                    grid.className = 'block';
+                    grid.innerHTML = `
+                        <div class="rounded-3xl border border-stone-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center space-y-2">
+                            <i class="fa-solid fa-magnifying-glass text-2xl text-stone-400"></i>
+                            <div class="font-serif font-bold text-stone-800 dark:text-slate-100">No matching subject volumes</div>
+                            <p class="text-xs text-stone-500 dark:text-slate-400">Try clearing your search or choosing another filter.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5';
+                grid.innerHTML = visible.map((sub, idx) => {
+                    const accent = ACCENTS[sub.accent] || ACCENTS.blue;
+                    const modCount = sub.modules.length;
+                    const modStatus = sub.totalPlannedModules
+                        ? `${modCount}/${sub.totalPlannedModules} Modules`
+                        : modCount === 1
+                            ? (sub.id === 'ed' ? '1 Concept Studio' : '1 Module')
+                            : modCount > 1
+                                ? `${modCount} Modules`
+                                : 'Coming Soon';
+                    const isLive = modCount > 0;
+                    const roman = ROMAN_NUMERALS[idx] || String(idx + 1);
+
+                    return `
+                        <a href="${esc(sub.path)}"
+                            class="tome-card group flex overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-800 ${accent.hoverBorder} shadow-[0_4px_14px_rgba(28,25,23,0.06)]">
+                            <!-- Leather-Bound Book Spine -->
+                            <div class="w-9 shrink-0 ${accent.spine} flex flex-col items-center justify-between py-4 text-amber-200/90 border-r border-amber-400/35">
+                                <span class="w-4 h-[2px] bg-amber-300/60 rounded-full"></span>
+                                <span class="font-display text-xs font-bold tracking-widest">${roman}</span>
+                                <span class="w-4 h-[2px] bg-amber-300/60 rounded-full"></span>
+                            </div>
+
+                            <!-- Book Cover Face -->
+                            <div class="relative overflow-hidden flex-1 p-5 flex flex-col justify-between bg-gradient-to-br ${accent.tintBg} min-w-0">
+                                <!-- Faint Embossed Watermark Logo -->
+                                <i class="fa-solid ${sub.icon} pointer-events-none select-none absolute -right-2 -bottom-2 text-[74px] text-stone-900 dark:text-white opacity-[0.025] dark:opacity-[0.03] -rotate-6 group-hover:opacity-[0.045] group-hover:scale-105 transition-all duration-300 z-0" aria-hidden="true"></i>
+
+                                <div class="space-y-4 relative z-10">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div class="w-12 h-12 rounded-xl ${accent.iconBg} text-white flex items-center justify-center text-lg shadow-md">
+                                            <i class="fa-solid ${sub.icon}"></i>
+                                        </div>
+                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider border ${accent.pill}">
+                                            ${sub.category === 'theory' ? 'Theory' : 'Practical'}
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <h3 class="font-display text-lg font-bold tracking-wide text-stone-900 dark:text-white ${accent.titleHover} transition-colors leading-snug">
+                                            ${esc(sub.shortName || sub.name)}
+                                        </h3>
+                                        <p class="mt-1.5 font-serif text-xs text-stone-600 dark:text-slate-400 leading-relaxed line-clamp-2">
+                                            ${esc(sub.subtitle)}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="relative z-10 mt-5 pt-3.5 border-t border-stone-200/90 dark:border-slate-800 flex items-center justify-between gap-2">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold ${isLive ? 'text-emerald-700 dark:text-emerald-400' : 'text-stone-400 dark:text-slate-500'}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${isLive ? 'bg-emerald-500' : 'bg-stone-400/60'}"></span>
+                                        <span>${esc(modStatus)}</span>
+                                    </span>
+
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-800 dark:text-slate-200 ${accent.titleHover}">
+                                        <span>Open</span>
+                                        <i class="fa-solid fa-arrow-right text-[10px] card-arrow"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+            }
+
+            function renderAll() {
+                renderHeroStats();
+                renderControls();
+                renderSubjectsGrid();
+            }
+
+            // Theme toggle (Light Mode Default)
+            function syncThemeIcon() {
+                const isDark = document.documentElement.classList.contains('dark');
+                document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun text-sm text-amber-300' : 'fa-solid fa-moon text-sm text-amber-200';
+            }
+
+            document.getElementById('themeToggle').addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem('coh-theme', isDark ? 'dark' : 'light');
+                syncThemeIcon();
+            });
+
+            // Search
+            const searchInput = document.getElementById('subjectSearch');
+            const clearBtn = document.getElementById('clearSearch');
+
+            searchInput.addEventListener('input', e => {
+                state.search = e.target.value;
+                clearBtn.classList.toggle('hidden', !state.search);
+                renderSubjectsGrid();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                state.search = '';
+                searchInput.value = '';
+                clearBtn.classList.add('hidden');
+                renderSubjectsGrid();
+                searchInput.focus();
+            });
+
+            document.addEventListener('keydown', e => {
+                if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+                    e.preventDefault();
+                    searchInput.focus();
+                }
+            });
+
+            syncThemeIcon();
+            renderAll();
+            if (window.COH_INIT_CURATOR_MODAL) {
+                window.COH_INIT_CURATOR_MODAL('curatorBtn');
+            }
+        })();
+    </script>
 </body>
 </html>

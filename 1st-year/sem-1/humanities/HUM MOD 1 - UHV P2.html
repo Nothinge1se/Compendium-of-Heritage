@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UHV Module I: Basic Human Aspirations & Fulfillment Strategies</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            sand: '#F2EDE4',
+            charcoal: '#24292E',
+            slateInk: '#4A5568',
+            sage: {
+              50: '#F2F6F3',
+              100: '#E1ECE4',
+              600: '#3D6B52',
+              700: '#2E533F',
+              800: '#233F30',
+            },
+            terracotta: {
+              50: '#FDF5F2',
+              100: '#FAE6DF',
+              600: '#C45D3E',
+              700: '#A3482D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Print-friendly styles for clean 2-3 page PDF export */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+      }
+      /* Ensure both main sections are visible when printing regardless of active tab */
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 1.5rem;
+      }
+      .quiz-section {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-sage-100 selection:text-sage-800">
+
+  <!-- Top Navigation & Action Bar -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-stone-200/80 no-print">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="../../../index.html"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white/90 hover:bg-stone-100 text-xs font-semibold text-charcoal transition shrink-0"
+          title="Back to Library">
+          <span>&larr;</span>
+          <span class="hidden sm:inline">Back to Library</span>
+        </a>
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sage-600 text-white font-serif font-bold text-sm shadow-sm">
+          UHV
+        </span>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sage-700 block">Module I • Final 2 Topics</span>
+          <h1 class="text-sm sm:text-base font-bold text-charcoal leading-tight">Human Aspirations & Strategies</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-charcoal hover:bg-stone-800 text-white text-xs sm:text-sm font-medium transition shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+          </svg>
+          <span>Save / Print PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Navigation Tabs -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 border-t border-stone-200/60 overflow-x-auto">
+      <nav class="flex space-x-1 py-1.5" aria-label="Study Guide Sections">
+        <button onclick="switchTab('all')" id="tab-all" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-sage-600 text-white transition whitespace-nowrap cursor-pointer">
+          All Notes (Full View)
+        </button>
+        <button onclick="switchTab('topic1')" id="tab-topic1" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slateInk hover:bg-sand transition whitespace-nowrap cursor-pointer">
+          1. Happiness & Prosperity
+        </button>
+        <button onclick="switchTab('topic2')" id="tab-topic2" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slateInk hover:bg-sand transition whitespace-nowrap cursor-pointer">
+          2. Strategies & Methods
+        </button>
+        <button onclick="switchTab('revision')" id="tab-revision" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slateInk hover:bg-sand transition whitespace-nowrap cursor-pointer">
+          Exam Cheat Sheet & Quiz
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Study Container -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Concise Intro Banner -->
+    <section class="bg-white rounded-2xl p-6 sm:p-7 border border-stone-200/80 shadow-sm print-shadow-none print-break-avoid">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-4 mb-4">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-sage-50 text-sage-700 text-xs font-semibold tracking-wide mb-1.5">
+            AICTE UHV-II Curriculum • Quick Mastery Guide
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">
+            What Does Every Human Being Truly Want?
+          </h2>
+        </div>
+        <div class="text-xs text-slateInk bg-sand/70 px-3 py-2 rounded-xl border border-stone-200/60 shrink-0">
+          <span class="font-semibold text-charcoal block">Study Tip:</span>
+          Read the bold definitions first—they directly answer 2-mark & 5-mark exam questions.
+        </div>
+      </div>
+      <p class="text-sm sm:text-base text-slateInk leading-relaxed">
+        All human desires—whether becoming an engineer, earning well, or having good friends—boil down to <strong class="text-charcoal font-semibold">two continuous, basic aspirations</strong>: <span class="text-sage-700 font-semibold">Continuous Happiness (Sukh)</span> and <span class="text-terracotta-700 font-semibold">Prosperity (Samriddhi)</span>. Everything else is merely a program or means to achieve these two.
+      </p>
+    </section>
+
+    <!-- =========================================================
+         TOPIC 1: CONTINUOUS HAPPINESS AND PROSPERITY
+    ========================================================== -->
+    <section id="panel-topic1" class="tab-panel space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-xl bg-sage-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">01</span>
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Continuous Happiness & Prosperity</h2>
+          <p class="text-xs sm:text-sm text-slateInk">Understanding the two core human aspirations clearly</p>
+        </div>
+      </div>
+
+      <!-- Two Core Definitions Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Happiness Card -->
+        <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm print-shadow-none print-break-avoid flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-sage-50 text-sage-700 text-xs font-bold uppercase tracking-wider">Aspiration 1 • Self (I)</span>
+              <span class="text-xs font-medium text-slateInk">Sanskrit: <em>Sukh</em></span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal mb-2">Happiness (Sukh)</h3>
+            <blockquote class="bg-sage-50/70 border-l-4 border-sage-600 p-3.5 rounded-r-xl text-sm text-charcoal font-medium leading-relaxed mb-4">
+              “To be in a state of <strong>harmony / synergy</strong>. The state or situation in which I live, if there is harmony in it, then I like to be in that state/situation.”
+            </blockquote>
+            <ul class="space-y-2 text-sm text-slateInk">
+              <li class="flex items-start gap-2">
+                <span class="text-sage-600 font-bold mt-0.5">•</span>
+                <span><strong class="text-charcoal">Unhappiness (Dukh):</strong> Being forced to live in a state of <em>disharmony</em> or contradiction (inner conflict or conflict with others).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-sage-600 font-bold mt-0.5">•</span>
+                <span><strong class="text-charcoal">Continuity:</strong> We don't want happiness occasionally; we want it <em>continuously</em>—at every moment.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-slateInk">
+            <strong>Key Distinction:</strong> Excitement (from sensory pleasure like tasty food or gadgets) is <em>temporary</em>. Happiness (harmony) is <em>continuous</em>.
+          </div>
+        </div>
+
+        <!-- Prosperity Card -->
+        <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm print-shadow-none print-break-avoid flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-terracotta-50 text-terracotta-700 text-xs font-bold uppercase tracking-wider">Aspiration 2 • Body</span>
+              <span class="text-xs font-medium text-slateInk">Sanskrit: <em>Samriddhi</em></span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal mb-2">Prosperity (Samriddhi)</h3>
+            <blockquote class="bg-terracotta-50/70 border-l-4 border-terracotta-600 p-3.5 rounded-r-xl text-sm text-charcoal font-medium leading-relaxed mb-4">
+              “The <strong>feeling</strong> of having or producing <strong>more than required</strong> physical facilities.”
+            </blockquote>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slateInk mb-2">Two Essential Conditions for Prosperity:</p>
+            <ol class="space-y-2 text-sm text-slateInk list-decimal list-inside">
+              <li><strong class="text-charcoal">Correct Assessment of Need:</strong> Knowing clearly how much physical facility is actually required (needs are <em>limited</em>).</li>
+              <li><strong class="text-charcoal">Availability / Production:</strong> Ensuring availability/production of more than what is assessed as required.</li>
+            </ol>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-slateInk">
+            <strong>Crucial Insight:</strong> Without knowing <em>how much is enough</em>, a person feels deprived regardless of how much money they earn.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison: Prosperity vs Wealth -->
+      <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm print-shadow-none print-break-avoid">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-charcoal">Prosperity vs. Accumulation of Wealth</h3>
+            <p class="text-xs sm:text-sm text-slateInk">A classic exam question—compare the mindset and outcomes below.</p>
+          </div>
+          <!-- Interactive Toggle Filter (Web only) -->
+          <div class="inline-flex rounded-xl bg-sand p-1 no-print self-start">
+            <button onclick="highlightCompare('both')" id="btn-comp-both" class="comp-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white text-charcoal shadow-xs cursor-pointer">Side-by-Side</button>
+            <button onclick="highlightCompare('prosperity')" id="btn-comp-prosperity" class="comp-btn px-3 py-1 rounded-lg text-xs font-medium text-slateInk hover:text-charcoal cursor-pointer">Prosperity Focus</button>
+            <button onclick="highlightCompare('wealth')" id="btn-comp-wealth" class="comp-btn px-3 py-1 rounded-lg text-xs font-medium text-slateInk hover:text-charcoal cursor-pointer">Wealth Trap</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b-2 border-stone-200 text-xs uppercase tracking-wider text-slateInk">
+                <th class="py-2.5 pr-4 font-semibold w-1/4">Dimension</th>
+                <th id="col-prosperity" class="py-2.5 px-4 font-semibold text-sage-700 bg-sage-50/60 rounded-tl-xl w-3/8">Prosperity (Samriddhi)</th>
+                <th id="col-wealth" class="py-2.5 pl-4 font-semibold text-terracotta-700 bg-terracotta-50/60 rounded-tr-xl w-3/8">Mere Wealth Accumulation</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100">
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-charcoal">Nature</td>
+                <td class="py-3 px-4 bg-sage-50/30 text-slateInk">A <strong class="text-charcoal">feeling</strong> of having more than required.</td>
+                <td class="py-3 pl-4 bg-terracotta-50/30 text-slateInk">A <strong class="text-charcoal">physical thing</strong> (money, property, goods).</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-charcoal">Boundary / Limit</td>
+                <td class="py-3 px-4 bg-sage-50/30 text-slateInk">Physical needs are <strong class="text-charcoal">clearly defined & limited</strong>.</td>
+                <td class="py-3 pl-4 bg-terracotta-50/30 text-slateInk">Assumes needs are <strong class="text-charcoal">unlimited</strong> ("more is always better").</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-charcoal">Social Attitude</td>
+                <td class="py-3 px-4 bg-sage-50/30 text-slateInk">Leads to <strong class="text-charcoal">sharing & nurturing</strong> others.</td>
+                <td class="py-3 pl-4 bg-terracotta-50/30 text-slateInk">Leads to <strong class="text-charcoal">hoarding, fear, & exploitation</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-semibold text-charcoal">End State</td>
+                <td class="py-3 px-4 bg-sage-50/30 text-slateInk">Contentment and mutual enrichment.</td>
+                <td class="py-3 pl-4 bg-terracotta-50/30 text-slateInk">Deprivation (<em>Daridrata</em>)—feeling poor despite having billions.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Prevailing Notion Callout -->
+        <div class="mt-4 p-3.5 rounded-xl bg-sand/70 border border-stone-200/70 text-xs sm:text-sm text-slateInk flex items-start gap-3">
+          <span class="px-2 py-0.5 rounded bg-charcoal text-white font-bold text-xs shrink-0 mt-0.5">Exam Note</span>
+          <p>
+            <strong class="text-charcoal">Prevailing Notion vs. Reality:</strong> Today, people wrongly assume <em>"Physical Facility = Happiness + Prosperity."</em> In reality, physical facilities only fulfill bodily needs (limited); they cannot fulfill the continuous needs of the Self (respect, trust, harmony).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TOPIC 2: STRATEGIES & METHODS TO FULFILL ASPIRATIONS
+    ========================================================== -->
+    <section id="panel-topic2" class="tab-panel space-y-6">
+      <div class="flex items-center gap-3 pt-2">
+        <span class="w-8 h-8 rounded-xl bg-terracotta-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">02</span>
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Strategies & Methods to Fulfill Basic Aspirations</h2>
+          <p class="text-xs sm:text-sm text-slateInk">The 3-step priority framework, Consciousness shift, and Self-Exploration method</p>
+        </div>
+      </div>
+
+      <!-- Part A: The 3 Basic Requirements in Priority Order -->
+      <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm print-shadow-none print-break-avoid">
+        <h3 class="text-base sm:text-lg font-bold text-charcoal mb-1">A. The 3 Basic Requirements (Strict Priority Order)</h3>
+        <p class="text-xs sm:text-sm text-slateInk mb-5">
+          To fulfill Continuous Happiness and Prosperity, a human being needs three things—and <strong class="text-charcoal">the sequence matters</strong>. Click each step to inspect its role:
+        </p>
+
+        <!-- Interactive Priority Stepper -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+          <!-- Step 1 -->
+          <button onclick="selectPriority(1)" id="prio-card-1" class="prio-card text-left p-4 rounded-xl border-2 border-sage-600 bg-sage-50/60 transition cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-sage-600 text-white text-xs font-bold">Priority #1</span>
+              <span class="text-xs font-medium text-sage-700">In the Self (I)</span>
+            </div>
+            <h4 class="font-bold text-charcoal text-base mb-1">Right Understanding</h4>
+            <p class="text-xs text-slateInk"><em>(Sahi Samajh)</em> — Clarity of harmony at all 4 levels of living.</p>
+          </button>
+
+          <!-- Step 2 -->
+          <button onclick="selectPriority(2)" id="prio-card-2" class="prio-card text-left p-4 rounded-xl border border-stone-200 bg-white hover:border-sage-400 transition cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-stone-200 text-charcoal text-xs font-bold">Priority #2</span>
+              <span class="text-xs font-medium text-slateInk">With Humans</span>
+            </div>
+            <h4 class="font-bold text-charcoal text-base mb-1">Relationship</h4>
+            <p class="text-xs text-slateInk"><em>(Sambandh)</em> — Living with trust, respect, and mutual fulfillment.</p>
+          </button>
+
+          <!-- Step 3 -->
+          <button onclick="selectPriority(3)" id="prio-card-3" class="prio-card text-left p-4 rounded-xl border border-stone-200 bg-white hover:border-sage-400 transition cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-stone-200 text-charcoal text-xs font-bold">Priority #3</span>
+              <span class="text-xs font-medium text-slateInk">With Nature</span>
+            </div>
+            <h4 class="font-bold text-charcoal text-base mb-1">Physical Facility</h4>
+            <p class="text-xs text-slateInk"><em>(Suvidha)</em> — Right assessment & eco-friendly production.</p>
+          </button>
+        </div>
+
+        <!-- Dynamic Detail Box for Priority Steps -->
+        <div id="prio-detail-box" class="p-4 rounded-xl bg-sand/70 border border-stone-200/80 text-sm text-charcoal">
+          <div class="font-bold text-sage-800 mb-1" id="prio-detail-title">1. Why Right Understanding Comes First:</div>
+          <p class="text-slateInk leading-relaxed" id="prio-detail-text">
+            Without Right Understanding, we neither know how to behave in Relationships nor how much Physical Facility we actually need. Right Understanding resolves inner contradictions, ensuring harmony in the Self first.
+          </p>
+        </div>
+
+        <!-- The 2 Core Equations (Always visible for study & print) -->
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="p-3.5 rounded-xl bg-sage-50 border border-sage-200/80">
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-700 block mb-1">Formula for Happiness</span>
+            <p class="text-xs sm:text-sm font-semibold text-charcoal">
+              Right Understanding + Relationship <span class="text-sage-700">➔ Mutual Happiness</span>
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-terracotta-50 border border-terracotta-200/80">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700 block mb-1">Formula for Prosperity</span>
+            <p class="text-xs sm:text-sm font-semibold text-charcoal">
+              Right Understanding + Physical Facility <span class="text-terracotta-700">➔ Mutual Prosperity</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Animal Consciousness vs Human Consciousness -->
+      <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm print-shadow-none print-break-avoid">
+        <h3 class="text-base sm:text-lg font-bold text-charcoal mb-1">B. Transformation: Animal Consciousness to Human Consciousness</h3>
+        <p class="text-xs sm:text-sm text-slateInk mb-4">
+          How we prioritize the three requirements defines our level of consciousness:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Animal Consciousness -->
+          <div class="p-4 rounded-xl border border-terracotta-200 bg-terracotta-50/40">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-terracotta-600"></span>
+              <h4 class="font-bold text-charcoal text-sm sm:text-base">Animal Consciousness</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-slateInk mb-2.5">
+              Living <strong class="text-charcoal">solely for Physical Facilities</strong> (food, shelter, sensory comfort). For animals, physical facility is necessary and largely complete. For humans, stopping here causes:
+            </p>
+            <ul class="text-xs text-slateInk space-y-1 pl-4 list-disc">
+              <li>Unhappiness & inner emptiness</li>
+              <li>Conflict in families & society</li>
+              <li>Exploitation of Nature (global warming, resource depletion)</li>
+            </ul>
+          </div>
+
+          <!-- Human Consciousness -->
+          <div class="p-4 rounded-xl border border-sage-300 bg-sage-50/50">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sage-600"></span>
+              <h4 class="font-bold text-charcoal text-sm sm:text-base">Human Consciousness (Holistic Development)</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-slateInk mb-2.5">
+              Living with <strong class="text-charcoal">all three in right priority</strong>: Right Understanding (1) ➔ Relationship (2) ➔ Physical Facility (3).
+            </p>
+            <ul class="text-xs text-slateInk space-y-1 pl-4 list-disc">
+              <li>Role of <strong class="text-charcoal">Value Education</strong>: Facilitating this transformation from Animal to Human Consciousness.</li>
+              <li>Leads to <strong class="text-charcoal">Holistic Development</strong> (individual, societal, and ecological harmony).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part C: Practical Methods / Strategy to Achieve Harmony -->
+      <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm print-shadow-none print-break-avoid">
+        <h3 class="text-base sm:text-lg font-bold text-charcoal mb-1">C. Concrete Methods & Strategy to Fulfill Aspirations</h3>
+        <p class="text-xs sm:text-sm text-slateInk mb-4">
+          How do we practically develop Right Understanding and live in harmony? UHV outlines two core methodological pillars:
+        </p>
+
+        <div class="space-y-4">
+          <!-- Method 1: Self-Exploration -->
+          <div class="p-4 rounded-xl bg-sand/60 border border-stone-200/80">
+            <h4 class="font-bold text-charcoal text-sm sm:text-base mb-1.5">
+              1. Method of Self-Exploration (<em>Swadhyaya / Atma-Nirikshan</em>)
+            </h4>
+            <p class="text-xs sm:text-sm text-slateInk mb-3">
+              Do not accept values blindly out of fear, greed, or social conditioning. Treat every human value as a <strong class="text-charcoal">proposal</strong> and verify it on your own right through two steps:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-white p-3 rounded-lg border border-stone-200/70">
+                <strong class="text-sage-700 block mb-0.5">Step A: Natural Acceptance (<em>Sahaj Swikriti</em>)</strong>
+                <span class="text-slateInk">Ask yourself: <em>"Is this naturally acceptable to me unconditionally?"</em> (e.g., respect is naturally acceptable; disrespect is never acceptable).</span>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-stone-200/70">
+                <strong class="text-sage-700 block mb-0.5">Step B: Experiential Validation</strong>
+                <span class="text-slateInk">Live according to it: With humans ➔ leads to <strong>Mutual Happiness</strong>; with rest of Nature ➔ leads to <strong>Mutual Prosperity</strong>.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Method 2: Understanding Harmony at All 4 Levels -->
+          <div class="p-4 rounded-xl bg-sand/60 border border-stone-200/80">
+            <h4 class="font-bold text-charcoal text-sm sm:text-base mb-2">
+              2. Strategy of Living in Harmony at All 4 Levels
+            </h4>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="bg-white p-3 rounded-lg border border-stone-200/70">
+                <span class="font-bold text-sage-700 block mb-1">Level 1: Individual</span>
+                <span class="text-slateInk">Harmony between Self (I) and Body (<em>Sanyam</em> & <em>Swasthya</em>).</span>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-stone-200/70">
+                <span class="font-bold text-sage-700 block mb-1">Level 2: Family</span>
+                <span class="text-slateInk">Recognizing feelings like Trust & Respect in relationships.</span>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-stone-200/70">
+                <span class="font-bold text-sage-700 block mb-1">Level 3: Society</span>
+                <span class="text-slateInk">Fearlessness, justice, and co-operation (<em>Abhaya</em>).</span>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-stone-200/70">
+                <span class="font-bold text-sage-700 block mb-1">Level 4: Nature</span>
+                <span class="text-slateInk">Mutual enrichment & cyclical co-existence with all units.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: EXAM REVISION CHEAT SHEET & SELF-CHECK QUIZ
+    ========================================================== -->
+    <section id="panel-revision" class="tab-panel space-y-6">
+      <div class="flex items-center gap-3 pt-2">
+        <span class="w-8 h-8 rounded-xl bg-charcoal text-white font-bold flex items-center justify-center text-sm shadow-sm">03</span>
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">1-Minute Exam Cheat Sheet & Self-Check</h2>
+          <p class="text-xs sm:text-sm text-slateInk">High-yield keywords and quick practice questions</p>
+        </div>
+      </div>
+
+      <!-- High-Yield Keyword Cheat Sheet -->
+      <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm print-shadow-none print-break-avoid">
+        <h3 class="text-base font-bold text-charcoal mb-3">Quick Keyword Recall Table</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-cream border border-stone-200/80">
+            <span class="font-bold text-sage-700">Happiness (Sukh):</span> State of harmony/synergy in which I like to live.
+          </div>
+          <div class="p-3 rounded-xl bg-cream border border-stone-200/80">
+            <span class="font-bold text-terracotta-700">Prosperity (Samriddhi):</span> Feeling of having/producing more than required physical facilities.
+          </div>
+          <div class="p-3 rounded-xl bg-cream border border-stone-200/80">
+            <span class="font-bold text-charcoal">3 Priorities:</span> 1. Right Understanding ➔ 2. Relationship ➔ 3. Physical Facility.
+          </div>
+          <div class="p-3 rounded-xl bg-cream border border-stone-200/80">
+            <span class="font-bold text-charcoal">Self-Exploration:</span> Verification via Natural Acceptance + Experiential Validation.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 4-Question Self-Check Quiz (Hidden on Print) -->
+      <div class="bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm quiz-section no-print">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-charcoal">Quick 4-Question Self-Check</h3>
+            <p class="text-xs text-slateInk">Test your conceptual clarity before your exam.</p>
+          </div>
+          <button onclick="resetQuiz()" class="text-xs font-semibold text-sage-700 hover:underline cursor-pointer">Reset Quiz</button>
+        </div>
+
+        <div id="quiz-container" class="space-y-5">
+          <!-- Questions injected by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="max-w-4xl mx-auto px-4 sm:px-6 py-6 border-t border-stone-200/70 text-xs text-slateInk flex flex-wrap items-center justify-between gap-2">
+    <span>Universal Human Values (Module I Summary) &bull; Concise Revision Guide</span>
+    <span class="ml-auto text-right">Made by <strong>Subhrajyoti Sarkar</strong> (aka Nil/azureblu) &middot; 1st Yr IT Student at HITK</span>
+  </footer>
+
+  <!-- Interactive Logic -->
+  <script>
+    // 1. Tab Switching Logic
+    function switchTab(tabId) {
+      const panels = document.querySelectorAll('.tab-panel');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      // Reset button styles
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-sage-600', 'text-white', 'font-semibold');
+        btn.classList.add('text-slateInk', 'font-medium');
+      });
+
+      // Highlight active button
+      const activeBtn = document.getElementById('tab-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slateInk', 'font-medium');
+        activeBtn.classList.add('bg-sage-600', 'text-white', 'font-semibold');
+      }
+
+      // Show/Hide sections
+      if (tabId === 'all') {
+        panels.forEach(p => p.classList.remove('hidden'));
+      } else {
+        panels.forEach(p => {
+          if (p.id === 'panel-' + tabId) {
+            p.classList.remove('hidden');
+          } else {
+            p.classList.add('hidden');
+          }
+        });
+      }
+    }
+
+    // 2. Prosperity vs Wealth Table Focus Toggle
+    function highlightCompare(mode) {
+      const btns = document.querySelectorAll('.comp-btn');
+      btns.forEach(b => {
+        b.classList.remove('bg-white', 'text-charcoal', 'shadow-xs', 'font-semibold');
+        b.classList.add('text-slateInk', 'font-medium');
+      });
+      const active = document.getElementById('btn-comp-' + mode);
+      active.classList.remove('text-slateInk', 'font-medium');
+      active.classList.add('bg-white', 'text-charcoal', 'shadow-xs', 'font-semibold');
+
+      const colP = document.getElementById('col-prosperity');
+      const colW = document.getElementById('col-wealth');
+
+      colP.style.opacity = (mode === 'wealth') ? '0.45' : '1';
+      colW.style.opacity = (mode === 'prosperity') ? '0.45' : '1';
+    }
+
+    // 3. Priority Order Interactive Cards
+    const priorityDetails = {
+      1: {
+        title: "1. Why Right Understanding Comes First:",
+        text: "Without Right Understanding, we neither know how to behave in Relationships nor how much Physical Facility we actually need. Right Understanding resolves inner contradictions, ensuring harmony in the Self first."
+      },
+      2: {
+        title: "2. Why Relationship Comes Second:",
+        text: "When we have Right Understanding, we recognize feelings like Trust and Respect in family and society. Working with human beings in mutual fulfillment directly produces Mutual Happiness."
+      },
+      3: {
+        title: "3. Why Physical Facility Comes Third:",
+        text: "Physical facilities are essential for nurturing and protecting the Body, but their need is limited. Guided by Right Understanding, we produce what is needed in harmony with Nature—leading to Mutual Prosperity without over-exploitation."
+      }
+    };
+
+    function selectPriority(step) {
+      [1, 2, 3].forEach(num => {
+        const card = document.getElementById('prio-card-' + num);
+        const badge = card.querySelector('span');
+        if (num === step) {
+          card.classList.remove('border', 'border-stone-200', 'bg-white');
+          card.classList.add('border-2', 'border-sage-600', 'bg-sage-50/60');
+          badge.classList.remove('bg-stone-200', 'text-charcoal');
+          badge.classList.add('bg-sage-600', 'text-white');
+        } else {
+          card.classList.remove('border-2', 'border-sage-600', 'bg-sage-50/60');
+          card.classList.add('border', 'border-stone-200', 'bg-white');
+          badge.classList.remove('bg-sage-600', 'text-white');
+          badge.classList.add('bg-stone-200', 'text-charcoal');
+        }
+      });
+
+      document.getElementById('prio-detail-title').textContent = priorityDetails[step].title;
+      document.getElementById('prio-detail-text').textContent = priorityDetails[step].text;
+    }
+
+    // 4. Self-Check Quiz Data & Rendering
+    const quizData = [
+      {
+        q: "1. According to UHV, what is the true definition of 'Happiness' (Sukh)?",
+        options: [
+          "Maximizing sensory pleasures and excitement",
+          "To be in a state of harmony or synergy in which one likes to live",
+          "Accumulating unlimited wealth and luxury items"
+        ],
+        answer: 1,
+        explanation: "Happiness is a continuous state of harmony/synergy in the Self, whereas sensory excitement is temporary."
+      },
+      {
+        q: "2. Which two conditions are required to feel 'Prosperous' (Samriddhi)?",
+        options: [
+          "Earning more than neighbors + buying expensive assets",
+          "Correct assessment of physical needs + having/producing more than required",
+          "Renouncing all physical facilities completely"
+        ],
+        answer: 1,
+        explanation: "Prosperity is a feeling that requires knowing how much is enough (assessment) plus having/producing more than that assessed need."
+      },
+      {
+        q: "3. What is the correct priority order for fulfilling basic human aspirations?",
+        options: [
+          "Physical Facility ➔ Relationship ➔ Right Understanding",
+          "Relationship ➔ Physical Facility ➔ Right Understanding",
+          "Right Understanding ➔ Relationship ➔ Physical Facility"
+        ],
+        answer: 2,
+        explanation: "Right Understanding must come first to guide both Relationships and the right assessment of Physical Facilities."
+      },
+      {
+        q: "4. Living solely for physical facilities without Right Understanding or Relationship is termed:",
+        options: [
+          "Holistic Development",
+          "Animal Consciousness",
+          "Self-Exploration"
+        ],
+        answer: 1,
+        explanation: "Living solely for physical facilities defines Animal Consciousness; Value Education helps transform this into Human Consciousness."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-4 rounded-xl bg-cream border border-stone-200/80" id="q-block-${qIdx}">
+          <p class="font-semibold text-sm text-charcoal mb-2.5">${item.q}</p>
+          <div class="space-y-2">
+            ${item.options.map((opt, oIdx) => `
+              <button onclick="checkAnswer(${qIdx}, ${oIdx})" id="q-${qIdx}-opt-${oIdx}"
+                class="w-full text-left px-3.5 py-2 rounded-lg border border-stone-200 bg-white hover:bg-sand/70 text-xs sm:text-sm text-charcoal transition cursor-pointer">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="q-feedback-${qIdx}" class="hidden mt-2.5 text-xs p-2.5 rounded-lg"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, selectedIdx) {
+      const item = quizData[qIdx];
+      const feedbackEl = document.getElementById(`q-feedback-${qIdx}`);
+
+      item.options.forEach((_, oIdx) => {
+        const btn = document.getElementById(`q-${qIdx}-opt-${oIdx}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-sand/70', 'cursor-pointer');
+        if (oIdx === item.answer) {
+          btn.classList.remove('bg-white', 'border-stone-200');
+          btn.classList.add('bg-sage-100', 'border-sage-600', 'font-semibold', 'text-sage-800');
+        } else if (oIdx === selectedIdx && selectedIdx !== item.answer) {
+          btn.classList.remove('bg-white', 'border-stone-200');
+          btn.classList.add('bg-terracotta-100', 'border-terracotta-600', 'text-terracotta-700');
+        }
+      });
+
+      feedbackEl.classList.remove('hidden');
+      if (selectedIdx === item.answer) {
+        feedbackEl.className = "mt-2.5 text-xs p-2.5 rounded-lg bg-sage-50 text-sage-800 border border-sage-200";
+        feedbackEl.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        feedbackEl.className = "mt-2.5 text-xs p-2.5 rounded-lg bg-terracotta-50 text-terracotta-700 border border-terracotta-200";
+        feedbackEl.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+    }
+
+    // Initialize Quiz on load
+    window.addEventListener('DOMContentLoaded', renderQuiz);
+  </script>
+</body>
+</html>
