@@ -68,7 +68,7 @@ window.COH_LIBRARY = [
             modules: [
               {
                 title: 'HUM Mod 1 · UHV Part 1 — Introduction to Human Values',
-                href: 'HUM MOD 1 - UHV P1.html',
+                href: 'mod-1-uhv-p1/index.html',
                 icon: 'fa-hands-holding-circle',
                 badge: 'Module 1 · 100 MCQs + 25 Broad Qs',
                 description: 'Complete Module 1 master study hub featuring verbatim handwritten notes, structured visual short notes, one-shot revision summary, a 100-question MCQ bank, and 25 broad questions with model answers.',
@@ -76,7 +76,7 @@ window.COH_LIBRARY = [
               },
               {
                 title: 'HUM Mod 1 · UHV Part 2 — Basic Human Aspirations & Strategies',
-                href: 'HUM MOD 1 - UHV P2.html',
+                href: 'mod-1-uhv-p2/index.html',
                 icon: 'fa-compass',
                 badge: 'Module 1 · Study Guide',
                 description: 'Focused guide covering Continuous Happiness (Sukh) & Prosperity (Samriddhi), prosperity vs. wealth accumulation, the 3 basic requirements in priority order, human consciousness, and a 1-minute exam cheat sheet.',
@@ -84,7 +84,7 @@ window.COH_LIBRARY = [
               },
               {
                 title: 'HUM Mod 4 · Harmony in Nature, Existence & Sustainable Development',
-                href: 'HUM MOD 4 - Nature.html',
+                href: 'mod-4-nature/index.html',
                 icon: 'fa-seedling',
                 badge: 'Module 4 · 100 MCQs + 25 Broad Qs',
                 description: 'Master study hub covering verbatim sources & handwritten notes, visual short notes & diagrams, one-shot exam cheat sheet, a 100-question Module 4 MCQ bank, and 25 broad questions with model answers.',
@@ -150,10 +150,12 @@ window.COH_LIBRARY = [
             shortName: 'Mech Workshop',
             path: '1st-year/sem-1/mech-workshop/index.html',
             category: 'practical',
-            tag: 'Workshop · 6 / 8 Modules',
+            tag: 'Workshop · 8 / 8 Modules',
             icon: 'fa-gears',
             accent: 'amber',
             totalPlannedModules: 8,
+            handbookHref: 'workshop-handbook.html',
+            handbookLabel: 'v1 ui',
             subtitle: 'Mechanical Workshop Practice — Manufacturing Shops, Tools & Question Banks',
             modules: [
               {
@@ -203,6 +205,22 @@ window.COH_LIBRARY = [
                 badge: 'Vol. 06 · 150-Q Quiz',
                 description: 'Sheet metal practice covering Indian Standards, gauge specification, sheet metal types, tools, operations, and terminology with a 150-question quiz.',
                 tags: ['Indian Standards', 'Sheet Operations', 'Terminology', '150-Q Quiz']
+              },
+              {
+                title: 'Vol. VII · Shaping Machine',
+                href: 'shaping/index.html',
+                icon: 'fa-arrows-left-right-to-line',
+                badge: 'Vol. 07 · 85-Q Quiz',
+                description: 'Reciprocating shaper machine components, power & quick-return motion transmission, ratchet-and-pawl feed mechanism, and stroke control with an 85-question quiz.',
+                tags: ['Shaper Components', 'Quick-Return', 'Feed Mechanism', '85-Q Quiz']
+              },
+              {
+                title: 'Vol. VIII · Milling Machine',
+                href: 'milling/index.html',
+                icon: 'fa-fan',
+                badge: 'Vol. 08 · 100-Q Quiz',
+                description: 'Complete sessional notes covering 16 milling components, kinematics, all 14 milling operations, Up vs. Down (Climb) milling, machine types, and worked numericals with a 100-question quiz.',
+                tags: ['14 Operations', 'Up vs Climb Milling', 'Kinematics', '100-Q Quiz']
               }
             ],
             notes: {

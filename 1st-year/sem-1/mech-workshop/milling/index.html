@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milling Machine Master — Complete Sessional Notes &amp; 100-Question Quiz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Merriweather -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        mill: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                            950: '#2e1065',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #8b5cf6;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #6d28d9;
+        }
+        .mill-pattern {
+            background-color: #0f172a;
+            background-image: radial-gradient(rgba(167, 139, 250, 0.14) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        .pdf-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            background-color: #ede9fe;
+            color: #5b21b6;
+            border: 1px solid #ddd6fe;
+            letter-spacing: 0.02em;
+        }
+        .highlight-pill {
+            background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+            color: #422006;
+            padding: 0.05rem 0.35rem;
+            border-radius: 0.25rem;
+            font-weight: 700;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-violet-200 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- TOP NAVIGATION HEADER -->
+    <header class="mill-pattern text-white shadow-xl sticky top-0 z-50 border-b-4 border-violet-500">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
+                <div class="flex items-center gap-3">
+                    <a href="../../../../index.html"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white transition shrink-0"
+                        title="Back to Library">
+                        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                        <span class="hidden sm:inline">Back to Library</span>
+                    </a>
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-400 to-indigo-600 text-slate-950 flex items-center justify-center shadow-md font-black text-xl shrink-0">
+                        <i class="fa-solid fa-fan"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-white">Milling Machine Master</h1>
+                            <span class="text-[11px] bg-violet-500/20 border border-violet-400/40 text-violet-300 px-2 py-0.5 rounded-full font-semibold">Oct 2026</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-300">Prepared by Dr. Sumanta Banerjee &bull; Complete Sessional Notes &amp; 100-MCQ Bank &bull; <span class="text-violet-300 font-semibold">azureblu &bull; HITK 2026</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Mode Switcher Tabs -->
+            <div class="flex items-center bg-slate-950/90 p-1.5 rounded-xl border border-slate-700 w-full md:w-auto justify-center">
+                <button id="tab-btn-notes" onclick="switchTab('notes')" class="flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-violet-500 text-white shadow-md">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Study Notes &amp; Diagrams</span>
+                </button>
+                <button id="tab-btn-quiz" onclick="switchTab('quiz')" class="flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/60">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Interactive Quiz (100 MCQs)</span>
+                    <span id="header-score-pill" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-800 text-violet-300 border border-slate-600">0/100</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: COMPLETE SESSIONAL STUDY NOTES (ALL 38 PAGES + SVG DIAGRAMS)   -->
+    <!-- ===================================================================== -->
+    <main id="view-notes" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- Sticky Quick Section Jumper Bar -->
+        <div class="bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-3 mb-6 shadow-sm sticky top-[106px] md:top-[72px] z-30 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs font-bold">
+                <span class="text-slate-500 px-1.5 py-1 uppercase tracking-wider"><i class="fa-solid fa-compass mr-1 text-violet-600"></i>Sections:</span>
+                <a href="#sec-1" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-violet-500 hover:text-white text-slate-800 transition">1. Components (16)</a>
+                <a href="#sec-2" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-violet-500 hover:text-white text-slate-800 transition">2. Kinematics &amp; Formulas</a>
+                <a href="#sec-3" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-violet-500 hover:text-white text-slate-800 transition">3. Specs &amp; Apps</a>
+                <a href="#sec-4" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-violet-500 hover:text-white text-slate-800 transition">4. 14 Operations</a>
+                <a href="#sec-5" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-violet-500 hover:text-white text-slate-800 transition">5. Up vs Down Milling</a>
+                <a href="#sec-6" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-violet-500 hover:text-white text-slate-800 transition">6. Machine Types</a>
+                <a href="#sec-7" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-violet-500 hover:text-white text-slate-800 transition">7. Worked Ex &amp; Safety</a>
+            </div>
+            <button onclick="switchTab('quiz')" class="text-xs font-bold bg-slate-900 hover:bg-slate-950 text-violet-300 px-3.5 py-1.5 rounded-lg transition flex items-center gap-1.5 ml-auto shadow-sm">
+                <span>Practice 100 MCQs</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-slate-950 via-mill-950 to-slate-950 text-white rounded-2xl p-6 md:p-8 mb-8 shadow-lg border border-slate-800 relative overflow-hidden">
+            <div class="relative z-10 max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 border border-violet-400/30 text-violet-300 text-xs font-bold mb-3">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>COMPLETE SESSIONAL NOTE &amp; TECHNICAL DIAGRAMS &bull; PAGES 1 TO 38</span>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-extrabold font-serif mb-2 leading-tight">Milling Machine: Components, Kinematics, Operations &amp; Climb/Up Milling</h2>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                    Every single component (Base through Machine Guards), kinematic equation, specification parameter, all 14 milling operations, Up Milling vs. Down (Climb) Milling chip-thickness physics, Horizontal vs. Vertical comparison, all 6 worked numerical examples, and 13 safety rules compressed into clean notes with custom technical SVGs.
+                </p>
+            </div>
+            <i class="fa-solid fa-gears absolute -right-6 -bottom-6 text-[150px] text-violet-400/10 pointer-events-none"></i>
+        </div>
+
+        <!-- ================================================= -->
+        <!-- SECTION 1: INTRO & 16 PRINCIPAL COMPONENTS        -->
+        <!-- ================================================= -->
+        <section id="sec-1" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-violet-400 flex items-center justify-center font-black text-lg">1</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">1. Introduction &amp; Principal Components (2.1 – 2.16)</h3>
+                        <p class="text-xs text-slate-500">Multi-point intermittent cutting, X/Y/Z axes, Knee vs. Quill, and Horizontal/Vertical assemblies</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 5–11</span>
+            </div>
+
+            <!-- Core Principle Callout -->
+            <div class="bg-violet-50/80 border-l-4 border-violet-600 p-4 rounded-r-xl text-xs sm:text-sm text-slate-900 leading-relaxed mb-6">
+                <p class="mb-2">
+                    <strong>Definition &amp; Multi-Point Action (Page 5, 12–13):</strong> A milling machine removes material by feeding a workpiece against a <span class="highlight-pill">rotating, multi-point cutting tool (milling cutter)</span>. Unlike a single-point lathe tool, a milling cutter has multiple teeth that engage and disengage successively, making milling an <span class="highlight-pill">intermittent cutting</span> process.
+                </p>
+                <p>
+                    <strong>Three Principal Axes (Knee-Type Milling, Page 7):</strong> <strong>X-axis</strong> = Longitudinal movement of table along its length &bull; <strong>Y-axis</strong> = Cross movement of saddle &amp; table across machine &bull; <strong>Z-axis</strong> = Vertical movement of the knee.
+                </p>
+            </div>
+
+            <!-- Custom Labeled SVG Diagram: Horizontal Knee-Type Milling Machine (Fig 1) -->
+            <div class="bg-slate-950 text-white rounded-2xl p-5 mb-6 border border-slate-800 shadow-inner">
+                <div class="text-xs font-bold uppercase tracking-wider text-violet-400 mb-3 text-center">
+                    Technical Schematic (Figure 1): Horizontal Knee-Type Milling Machine Assemblies
+                </div>
+                <svg viewBox="0 0 760 290" class="w-full h-auto">
+                    <!-- 2.1 Base -->
+                    <rect x="80" y="250" width="520" height="24" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                    <text x="340" y="266" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="bold">2.1 BASE (Cast Iron — Vibration Damping &amp; Coolant Reservoir)</text>
+
+                    <!-- 2.2 Column -->
+                    <rect x="420" y="45" width="135" height="205" rx="4" fill="#1e293b" stroke="#8b5cf6" stroke-width="2.5"/>
+                    <text x="487" y="145" text-anchor="middle" fill="#c4b5fd" font-size="12" font-weight="bold">2.2 COLUMN</text>
+                    <text x="487" y="161" text-anchor="middle" fill="#94a3b8" font-size="9">(Motor, Gearbox &amp;</text>
+                    <text x="487" y="173" text-anchor="middle" fill="#94a3b8" font-size="9">Vertical Guideways)</text>
+
+                    <!-- 2.9 Overarm -->
+                    <rect x="190" y="48" width="230" height="24" rx="3" fill="#4c1d95" stroke="#a78bfa" stroke-width="2"/>
+                    <text x="305" y="64" text-anchor="middle" fill="#f5f3ff" font-size="10" font-weight="bold">2.9 OVERARM (Supports Outer Arbor)</text>
+
+                    <!-- 2.11 Arbor Support -->
+                    <rect x="205" y="72" width="22" height="54" fill="#6d28d9" stroke="#ddd6fe" stroke-width="1.5"/>
+                    <text x="198" y="96" text-anchor="end" fill="#ddd6fe" font-size="9.5" font-weight="bold">2.11 Arbor Support</text>
+
+                    <!-- 2.10 Arbor & Rotating Cutter -->
+                    <rect x="227" y="98" width="193" height="14" fill="#94a3b8" stroke="#f8fafc" stroke-width="1"/>
+                    <rect x="300" y="82" width="44" height="46" rx="3" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/>
+                    <text x="322" y="109" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="bold">CUTTER</text>
+                    <text x="378" y="92" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="bold">2.10 Arbor</text>
+
+                    <!-- 2.5 Worktable (X-Axis) -->
+                    <rect x="200" y="146" width="210" height="18" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+                    <text x="192" y="158" text-anchor="end" fill="#7dd3fc" font-size="9.5" font-weight="bold">2.5 Table (X-Axis)</text>
+
+                    <!-- 2.4 Saddle (Y-Axis) -->
+                    <rect x="255" y="164" width="110" height="16" fill="#0d9488" stroke="#99f6e4" stroke-width="1.5"/>
+                    <text x="248" y="176" text-anchor="end" fill="#5eead4" font-size="9.5" font-weight="bold">2.4 Saddle (Y-Axis)</text>
+
+                    <!-- 2.3 Knee (Z-Axis) -->
+                    <polygon points="240,180 420,180 420,226 275,226" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="342" y="207" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-weight="bold">2.3 KNEE (Z-Axis Vertical)</text>
+
+                    <!-- Elevating Screw -->
+                    <rect x="315" y="226" width="14" height="24" fill="#facc15" stroke="#fef08a"/>
+                    <text x="308" y="241" text-anchor="end" fill="#fde047" font-size="9" font-weight="bold">Elevating Screw</text>
+                </svg>
+            </div>
+
+            <!-- All 16 Components Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.1 Base:</strong> Cast iron foundation; supports machine, absorbs vibration, houses coolant reservoir.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.2 Column:</strong> Main vertical frame; houses motor, gears, speed-change mechanisms &amp; knee guideways.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.3 Knee:</strong> Vertically movable casting on column guideways (<strong>Z-axis</strong>); sets depth of cut.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.4 Saddle:</strong> Mounted on knee; moves crosswise perpendicular to table length (<strong>Y-axis</strong> cross-feed).</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.5 Worktable:</strong> T-slotted work platform providing longitudinal feed (<strong>X-axis</strong>); holds vises/dividing heads.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.6 Spindle:</strong> Rotating shaft on precision bearings transmitting torque &amp; rotary motion (rpm) to cutter/arbor.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.7 Milling Head:</strong> On vertical mills; houses spindle, bearings, drive &amp; quill; may be fixed, tiltable, or swivelling.</div>
+                <div class="p-3 rounded-xl border border-violet-300 bg-violet-50/60"><strong>2.8 Quill:</strong> Hollow sleeve on turret/ram vertical mills permitting axial spindle travel over a limited stroke (fine depth, drilling, boring without moving heavy knee).</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.9 Overarm:</strong> Horizontal beam extending from top of column on horizontal mills; supports arbor support.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.10 Arbor:</strong> Shaft mounting/driving cutters on horizontal mills via spacers, keys &amp; retaining nut (can hold multiple cutters).</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.11 Arbor Support:</strong> Mounted on overarm; supports outer end of arbor to reduce deflection &amp; improve accuracy.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.12 Ram:</strong> Movable horizontal member on vertical mills carrying milling head toward/away from column to extend reach.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.13 Feed Mechanism:</strong> Manual or powered drive advancing table/saddle/knee at controlled feed rate (v<sub>f</sub> = f<sub>z</sub> z n).</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.14 Power-Drive Mechanism:</strong> Electric motor, belts, gears &amp; controls driving spindle speeds and automatic feeds.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.15 Coolant &amp; Lubrication:</strong> Removes heat, reduces friction, flushes chips (dry milling also used where appropriate); lubes bearings/ways.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>2.16 Machine Guards:</strong> Protect operator from rotating cutters, hot flying chips, and cutting-fluid splashes.</div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 2: KINEMATICS, TERMINOLOGY & CALCULATOR   -->
+        <!-- ================================================= -->
+        <section id="sec-2" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-violet-400 flex items-center justify-center font-black text-lg">2</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">2. Working Principle, Fundamental Equations &amp; Calculator</h3>
+                        <p class="text-xs text-slate-500">All 6 Fundamental Equations (Page 38) + Interactive Milling Kinematics, MRR &amp; Power Calculator</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 12–18, 38</span>
+            </div>
+
+            <!-- 6 Fundamental Formula Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 text-xs">
+                <div class="p-4 rounded-xl bg-slate-900 text-white border border-slate-800">
+                    <div class="text-violet-300 font-bold uppercase mb-1">1. Cutting Speed (V) [m/min]</div>
+                    <div class="font-mono text-base text-amber-300 font-extrabold mb-1">V = (&pi; &times; D &times; n) / 1000</div>
+                    <p class="text-slate-300">Linear peripheral speed of cutter teeth (<em>D</em> in mm, <em>n</em> in rpm). Distinct from table feed rate!</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900 text-white border border-slate-800">
+                    <div class="text-violet-300 font-bold uppercase mb-1">2. Spindle Speed (n) [rpm]</div>
+                    <div class="font-mono text-base text-amber-300 font-extrabold mb-1">n = (1000 &times; V) / (&pi; &times; D)</div>
+                    <p class="text-slate-300">Revolutions per minute. Select closest discrete gearbox speed available on machine.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900 text-white border border-slate-800">
+                    <div class="text-violet-300 font-bold uppercase mb-1">3. Table Feed Rate (v<sub>f</sub>) [mm/min]</div>
+                    <div class="font-mono text-base text-amber-300 font-extrabold mb-1">v<sub>f</sub> = f<sub>z</sub> &times; z &times; n</div>
+                    <p class="text-slate-300"><em>f<sub>z</sub></em> = feed/tooth (mm/tooth); <em>z</em> = number of teeth. Too high &rarr; excessive force; too low &rarr; rubbing.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900 text-white border border-slate-800">
+                    <div class="text-violet-300 font-bold uppercase mb-1">4. Milling Pass Time (T) [min]</div>
+                    <div class="font-mono text-base text-amber-300 font-extrabold mb-1">T = L<sub>t</sub> / v<sub>f</sub></div>
+                    <p class="text-slate-300"><em>L<sub>t</sub></em> = workpiece length + approach + overtravel allowance (mm). Excludes setup/inspection.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900 text-white border border-slate-800">
+                    <div class="text-violet-300 font-bold uppercase mb-1">5. Material Removal Rate (MRR)</div>
+                    <div class="font-mono text-base text-amber-300 font-extrabold mb-1">MRR = b &times; a<sub>p</sub> &times; v<sub>f</sub></div>
+                    <p class="text-slate-300"><em>b</em> = width of cut (mm), <em>a<sub>p</sub></em> = depth of cut (mm). Units: mm&sup3;/min (&divide;1000 = cm&sup3;/min).</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900 text-white border border-slate-800">
+                    <div class="text-violet-300 font-bold uppercase mb-1">6. Cutting Power (P<sub>c</sub>) [kW]</div>
+                    <div class="font-mono text-base text-amber-300 font-extrabold mb-1">P<sub>c</sub> = (F<sub>c</sub> &times; V) / 60,000</div>
+                    <p class="text-slate-300"><em>F<sub>c</sub></em> = effective tangential cutting force (N), <em>V</em> in m/min. Motor rating must exceed P<sub>c</sub> for losses.</p>
+                </div>
+            </div>
+
+            <!-- Interactive All-in-One Milling Calculator -->
+            <div class="bg-violet-50 border border-violet-200 rounded-2xl p-5">
+                <h4 class="font-extrabold text-mill-950 text-sm mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-calculator text-violet-600"></i>
+                    <span>Interactive Milling Kinematics, Time, MRR &amp; Power Calculator</span>
+                </h4>
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 text-xs mb-3">
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Cutter D (mm)</label>
+                        <input id="m-d" type="number" value="80" oninput="calcMilling()" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-bold">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Speed V (m/min)</label>
+                        <input id="m-v" type="number" value="100" oninput="calcMilling()" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-bold">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Teeth (z)</label>
+                        <input id="m-z" type="number" value="8" oninput="calcMilling()" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-bold">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Feed f<sub>z</sub> (mm)</label>
+                        <input id="m-fz" type="number" step="0.01" value="0.06" oninput="calcMilling()" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-bold">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Travel L<sub>t</sub> (mm)</label>
+                        <input id="m-lt" type="number" value="340" oninput="calcMilling()" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-bold">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Width b (mm)</label>
+                        <input id="m-b" type="number" value="30" oninput="calcMilling()" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-bold">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Depth a<sub>p</sub> (mm)</label>
+                        <input id="m-ap" type="number" step="0.5" value="2.5" oninput="calcMilling()" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-bold">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Force F<sub>c</sub> (N)</label>
+                        <input id="m-fc" type="number" value="600" oninput="calcMilling()" class="w-full p-2 rounded-lg border border-slate-300 bg-white font-bold">
+                    </div>
+                </div>
+                <div id="m-out" class="bg-slate-900 text-violet-200 font-mono text-xs p-3.5 rounded-xl border border-violet-500/40 space-y-1">
+                    <div>Spindle Speed n = 397.9 rpm &bull; Table Feed Rate v<sub>f</sub> = 191.0 mm/min &bull; Pass Time T = 1.78 min (106.8 s)</div>
+                    <div class="text-amber-300 font-bold">MRR = 14,324 mm&sup3;/min (14.32 cm&sup3;/min) &bull; Cutting Power P<sub>c</sub> = 1.00 kW</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 3: APPLICATIONS & TECHNICAL SPECS         -->
+        <!-- ================================================= -->
+        <section id="sec-3" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-violet-400 flex items-center justify-center font-black text-lg">3</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">3. Applications &amp; Technical Specifications</h3>
+                        <p class="text-xs text-slate-500">10 Principal Specifications, Accuracy vs. Repeatability (0.02 mm = 20 &mu;m), &amp; Illustrative Spec Sheet</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 17–22</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 leading-relaxed">
+                        <strong class="text-slate-950 text-sm block">Key Technical Specifications (Section 5.1):</strong>
+                        <p>&bull; <strong>Table Size &amp; Travel:</strong> E.g., 1000 &times; 250 mm table; X/Y/Z travel (e.g., 600 / 250 / 350 mm) defines axis movement, not necessarily max workpiece dimension.</p>
+                        <p>&bull; <strong>Spindle Speed &amp; Motor Power:</strong> E.g., 50–2500 rpm and 5.5 kW rated motor (available cutting power is lower due to transmission losses).</p>
+                        <p>&bull; <strong>Feed Rate &amp; Capacity:</strong> E.g., 10–800 mm/min feed; max table load (250 kg), max workpiece height, spindle-to-table &amp; spindle-to-column distances.</p>
+                        <p>&bull; <strong>Spindle Taper:</strong> Standardised tapered interface (<strong>Morse taper</strong> or steep-taper <strong>ISO / BT</strong> systems) for alignment &amp; torque transmission.</p>
+                        <p class="bg-amber-50 border border-amber-200 p-2 rounded-lg text-amber-950">
+                            <strong>Accuracy vs. Repeatability (5.1.8):</strong> <strong>Accuracy</strong> = how closely machine achieves intended dimension/position. <strong>Repeatability</strong> = how consistently it returns to the same position. Note: <strong>0.02 mm = 20 &mu;m</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 overflow-x-auto rounded-xl border border-slate-200">
+                    <div class="bg-slate-900 text-violet-300 px-4 py-2.5 font-extrabold uppercase">Illustrative Vertical Knee-Type Spec Sheet (p.22)</div>
+                    <table class="min-w-full text-left">
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr><td class="p-2 font-bold">Table Size</td><td class="p-2">1000 &times; 250 mm</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2 font-bold">X / Y / Z Travel</td><td class="p-2">600 mm / 250 mm / 350 mm</td></tr>
+                            <tr><td class="p-2 font-bold">Spindle Speed Range</td><td class="p-2">50 – 2500 rpm</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2 font-bold">Spindle Motor Power</td><td class="p-2">5.5 kW</td></tr>
+                            <tr><td class="p-2 font-bold">Feed Rate Range</td><td class="p-2">10 – 800 mm/min</td></tr>
+                            <tr class="bg-slate-50"><td class="p-2 font-bold">Max Table Load</td><td class="p-2">250 kg</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 4: ALL 14 TYPES OF MILLING OPERATIONS     -->
+        <!-- ================================================= -->
+        <section id="sec-4" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-violet-400 flex items-center justify-center font-black text-lg">4</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">4. All 14 Types of Milling Operations (6.1 – 6.14)</h3>
+                        <p class="text-xs text-slate-500">Slab vs. Face Milling SVGs, Gang vs. Straddle Milling, 2-Stage T-Slot Milling, and Gear Indexing (&theta; = 360&deg;/Z)</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 22–27</span>
+            </div>
+
+            <!-- Visual SVG Diagram: Plain/Slab Milling vs Face Milling vs Straddle/Gang Milling -->
+            <div class="bg-slate-950 text-white rounded-2xl p-5 mb-6 border border-slate-800 shadow-inner">
+                <div class="text-xs font-bold uppercase tracking-wider text-violet-400 mb-3 text-center">
+                    Technical Schematic: Cutter Axis Orientation Across Key Milling Operations
+                </div>
+                <svg viewBox="0 0 760 155" class="w-full h-auto">
+                    <!-- 1. Plain / Slab Milling -->
+                    <rect x="20" y="95" width="190" height="32" fill="#475569" stroke="#cbd5e1"/>
+                    <rect x="65" y="52" width="100" height="43" rx="4" fill="#8b5cf6" stroke="#ddd6fe" stroke-width="2"/>
+                    <line x1="40" y1="73" x2="190" y2="73" stroke="#fde047" stroke-width="2" stroke-dasharray="5 3"/>
+                    <text x="115" y="22" text-anchor="middle" fill="#c4b5fd" font-size="10" font-weight="bold">1. PLAIN / SLAB MILLING</text>
+                    <text x="115" y="36" text-anchor="middle" fill="#fde047" font-size="8.5">Cutter Axis PARALLEL to Surface</text>
+                    <text x="115" y="144" text-anchor="middle" fill="#94a3b8" font-size="8.5">Peripheral Teeth Cut (Horizontal Mill)</text>
+
+                    <line x1="245" y1="15" x2="245" y2="145" stroke="#334155" stroke-width="1.5"/>
+
+                    <!-- 2. Face Milling -->
+                    <rect x="280" y="95" width="190" height="32" fill="#475569" stroke="#cbd5e1"/>
+                    <rect x="335" y="65" width="80" height="30" rx="2" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/>
+                    <rect x="363" y="38" width="24" height="27" fill="#94a3b8"/>
+                    <line x1="375" y1="28" x2="375" y2="105" stroke="#fde047" stroke-width="2" stroke-dasharray="5 3"/>
+                    <text x="375" y="22" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="bold">2. FACE MILLING</text>
+                    <text x="435" y="52" fill="#fde047" font-size="8.5">Axis PERPENDICULAR</text>
+                    <text x="375" y="144" text-anchor="middle" fill="#94a3b8" font-size="8.5">Face + Peripheral Teeth Cut (Vertical Mill)</text>
+
+                    <line x1="505" y1="15" x2="505" y2="145" stroke="#334155" stroke-width="1.5"/>
+
+                    <!-- 3. Straddle Milling -->
+                    <rect x="575" y="75" width="110" height="52" fill="#475569" stroke="#cbd5e1"/>
+                    <rect x="557" y="55" width="18" height="58" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+                    <rect x="685" y="55" width="18" height="58" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+                    <line x1="535" y1="84" x2="725" y2="84" stroke="#fde047" stroke-width="2"/>
+                    <text x="630" y="22" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="bold">3. STRADDLE MILLING</text>
+                    <text x="630" y="36" text-anchor="middle" fill="#cbd5e1" font-size="8.5">Two Side Cutters on Same Arbor</text>
+                    <text x="630" y="144" text-anchor="middle" fill="#94a3b8" font-size="8.5">Machines Two Parallel Vertical Sides</text>
+                </svg>
+            </div>
+
+            <!-- 14 Operations Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>6.1 Plain / Slab Milling:</strong> Flat surface <strong>parallel</strong> to cylindrical cutter axis on horizontal mill arbor; peripheral teeth cut.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>6.2 Face Milling:</strong> Cutter axis <strong>perpendicular</strong> to machined surface; face &amp; peripheral edges cut on vertical mills.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>6.3 End Milling:</strong> End mill has cutting edges on both <strong>end and periphery</strong>; cuts slots, pockets, shoulders, contours.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>6.4 Side Milling:</strong> Machines vertical/lateral faces, steps &amp; shoulders using peripheral/side teeth (side-and-face cutter).</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>6.5 Angular Milling:</strong> Produces bevels, V-grooves &amp; inclined surfaces (e.g., 45&deg;) via angular cutters or tilted head.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>6.6 Slot Milling:</strong> Cuts narrow channels, keyways &amp; locating slots using end mill, slot drill, or side cutter.</div>
+                <div class="p-3 rounded-xl border border-violet-300 bg-violet-50/60"><strong>6.7 T-Slot Milling (2-Stage):</strong> (1) Mill straight slot with <strong>end mill</strong>, then (2) enlarge lower portion with a <strong>T-slot cutter</strong>.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>6.8 Form Milling:</strong> Cutter profile matches required contour (concave, convex, curved grooves, gear teeth).</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>6.9 Gang Milling:</strong> <strong>Two or more cutters</strong> mounted on a common arbor to machine multiple surfaces in a single pass.</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>6.10 Straddle Milling:</strong> <strong>Two side milling cutters</strong> on same arbor machining <strong>two parallel vertical surfaces</strong> simultaneously.</div>
+                <div class="p-3 rounded-xl border border-amber-300 bg-amber-50/60"><strong>6.11 Gear Milling:</strong> Cuts gear teeth with form cutter &amp; indexing head; indexing angle <strong>&theta; = 360&deg; / Z</strong> (e.g., 24 teeth &rarr; 15&deg;).</div>
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50"><strong>6.12 Helical, 6.13 Profile &amp; 6.14 Pocket Milling:</strong> <strong>Helical:</strong> coordinated rotation &amp; feed on universal mill. <strong>Profile:</strong> external/internal contours. <strong>Pocket:</strong> enclosed/partially enclosed recess.</div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 5: UP MILLING VS DOWN (CLIMB) MILLING     -->
+        <!-- ================================================= -->
+        <section id="sec-5" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-violet-400 flex items-center justify-center font-black text-lg">5</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">5. Up Milling (Conventional) vs. Down Milling (Climb)</h3>
+                        <p class="text-xs text-slate-500">Cutter rotation vs. workpiece feed direction, chip thickness progression (0 &rarr; max vs. max &rarr; 0), and backlash</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 27–30</span>
+            </div>
+
+            <!-- Custom SVG Diagram: Up Milling vs Down Milling (Fig 5) -->
+            <div class="bg-slate-950 text-white rounded-2xl p-5 mb-6 border border-slate-800 shadow-inner">
+                <div class="text-xs font-bold uppercase tracking-wider text-violet-400 mb-3 text-center">
+                    Technical Schematic (Figure 5): Up Milling vs. Down Milling Chip Formation &amp; Forces
+                </div>
+                <svg viewBox="0 0 760 205" class="w-full h-auto">
+                    <!-- LEFT: UP MILLING -->
+                    <text x="185" y="20" text-anchor="middle" fill="#fde047" font-size="11" font-weight="bold">1. UP MILLING (Conventional Milling)</text>
+                    <!-- Workpiece -->
+                    <path d="M40,120 L165,120 Q190,120 205,142 L330,142 L330,175 L40,175 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+                    <!-- Cutter -->
+                    <circle cx="195" cy="92" r="48" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="10 5"/>
+                    <!-- Chip wedge (0 at bottom -> thick at top exit) -->
+                    <path d="M195,140 Q168,136 155,118 L164,116 Q174,132 195,140 Z" fill="#facc15"/>
+                    <!-- Arrows -->
+                    <path d="M235,62 A52,52 0 0,0 155,62" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                    <polygon points="155,62 164,56 162,67" fill="#38bdf8"/>
+                    <text x="195" y="45" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="bold">Cutter CCW (Opposite to Feed at Contact)</text>
+
+                    <line x1="90" y1="158" x2="170" y2="158" stroke="#34d399" stroke-width="2.5"/>
+                    <polygon points="170,158 160,153 160,163" fill="#34d399"/>
+                    <text x="130" y="192" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="bold">Work Feed &rarr; | Chip: 0 &rarr; Max (Lifts Work)</text>
+
+                    <!-- Divider -->
+                    <line x1="380" y1="15" x2="380" y2="195" stroke="#475569" stroke-width="1.5"/>
+
+                    <!-- RIGHT: DOWN MILLING -->
+                    <text x="575" y="20" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="bold">2. DOWN MILLING (Climb Milling)</text>
+                    <!-- Workpiece -->
+                    <path d="M430,142 L555,142 Q570,120 595,120 L720,120 L720,175 L430,175 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+                    <!-- Cutter -->
+                    <circle cx="565" cy="92" r="48" fill="#1e293b" stroke="#8b5cf6" stroke-width="2.5" stroke-dasharray="10 5"/>
+                    <!-- Chip wedge (thick at top entry -> 0 at bottom exit) -->
+                    <path d="M565,140 Q592,136 605,118 L596,116 Q586,132 565,140 Z" fill="#c4b5fd"/>
+                    <!-- Arrows -->
+                    <path d="M525,62 A52,52 0 0,1 605,62" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                    <polygon points="605,62 596,56 598,67" fill="#38bdf8"/>
+                    <text x="565" y="45" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="bold">Cutter CW (Same Direction as Feed at Contact)</text>
+
+                    <line x1="590" y1="158" x2="670" y2="158" stroke="#34d399" stroke-width="2.5"/>
+                    <polygon points="670,158 660,153 660,163" fill="#34d399"/>
+                    <text x="575" y="192" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="bold">Work Feed &rarr; | Chip: Max &rarr; 0 (Presses Down)</text>
+                </svg>
+            </div>
+
+            <!-- Comparison Table (Section 7.3) -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="min-w-full text-left text-xs">
+                    <thead class="bg-slate-900 text-violet-300 uppercase">
+                        <tr>
+                            <th class="py-2.5 px-4 w-1/4">Basis of Comparison</th>
+                            <th class="py-2.5 px-4 w-3/8">Up Milling (Conventional Milling)</th>
+                            <th class="py-2.5 px-4 w-3/8">Down Milling (Climb Milling)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                        <tr><td class="py-2 px-4 font-bold">Cutter Motion at Contact</td><td class="py-2 px-4"><strong>Opposite</strong> to workpiece feed direction</td><td class="py-2 px-4 font-bold text-violet-800">Same direction as workpiece feed</td></tr>
+                        <tr class="bg-slate-50"><td class="py-2 px-4 font-bold">Chip Thickness</td><td class="py-2 px-4">Increases from <strong>~0 to maximum</strong> (e.g., 0 &rarr; 0.20 mm)</td><td class="py-2 px-4 font-bold text-violet-800">Decreases from maximum to ~0 (e.g., 0.20 &rarr; 0 mm)</td></tr>
+                        <tr><td class="py-2 px-4 font-bold">Initial Cutting Action</td><td class="py-2 px-4">Initial <strong>rubbing &amp; heat</strong> before substantial cutting</td><td class="py-2 px-4">Begins cutting immediately with substantial chip</td></tr>
+                        <tr class="bg-slate-50"><td class="py-2 px-4 font-bold">Cutting-Force Tendency</td><td class="py-2 px-4 text-rose-700 font-semibold">Tends to <strong>lift</strong> the workpiece away from table</td><td class="py-2 px-4 text-emerald-700 font-semibold">Tends to <strong>press</strong> workpiece downward against table</td></tr>
+                        <tr><td class="py-2 px-4 font-bold">Feed-System Requirement</td><td class="py-2 px-4">Less sensitive to backlash-induced self-feeding</td><td class="py-2 px-4 text-amber-800 font-bold">Requires rigid feed &amp; effective backlash control</td></tr>
+                        <tr class="bg-slate-50"><td class="py-2 px-4 font-bold">Surface Finish &amp; Tool Wear</td><td class="py-2 px-4">Poorer finish &amp; higher wear if tool dull / work scaled</td><td class="py-2 px-4">Better surface finish &amp; longer tool life (less rubbing)</td></tr>
+                        <tr><td class="py-2 px-4 font-bold">Workpiece with Surface Scale</td><td class="py-2 px-4 font-semibold text-emerald-800">More suitable (tooth enters from thin chip underneath scale)</td><td class="py-2 px-4">Tooth initially strikes hard surface scale at thick entry</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 6: TYPES OF MILLING MACHINES              -->
+        <!-- ================================================= -->
+        <section id="sec-6" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-violet-400 flex items-center justify-center font-black text-lg">6</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">6. Types of Milling Machines (Horizontal, Vertical &amp; Special)</h3>
+                        <p class="text-xs text-slate-500">Horizontal vs. Vertical comparison + Universal, Turret, Bed-Type, CNC &amp; Machining Centre</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 30–34</span>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 mb-6">
+                <table class="min-w-full text-left text-xs">
+                    <thead class="bg-slate-900 text-violet-300 uppercase">
+                        <tr>
+                            <th class="py-2.5 px-4">Basis</th>
+                            <th class="py-2.5 px-4">Horizontal Milling Machine</th>
+                            <th class="py-2.5 px-4">Vertical Milling Machine</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                        <tr><td class="py-2 px-4 font-bold">Spindle Axis</td><td class="py-2 px-4 font-semibold">Horizontal (parallel to worktable)</td><td class="py-2 px-4 font-semibold">Vertical (perpendicular to worktable)</td></tr>
+                        <tr class="bg-slate-50"><td class="py-2 px-4 font-bold">Cutter Mounting</td><td class="py-2 px-4">Arbor-mounted cutters (with overarm &amp; arbor support)</td><td class="py-2 px-4">Spindle-mounted cutters or tool holders (often with quill)</td></tr>
+                        <tr><td class="py-2 px-4 font-bold">Typical Cutters</td><td class="py-2 px-4">Slab, side-and-face, and gang cutters</td><td class="py-2 px-4">End mills, face mills, and slot drills</td></tr>
+                        <tr class="bg-slate-50"><td class="py-2 px-4 font-bold">Major Operations</td><td class="py-2 px-4">Slab milling, side milling, gang milling, straddle milling</td><td class="py-2 px-4">Face milling, end milling, slotting, pocketing, drilling/boring</td></tr>
+                        <tr><td class="py-2 px-4 font-bold">Visibility &amp; Setup</td><td class="py-2 px-4">More setup time for arbor; multiple cutters easy on 1 arbor</td><td class="py-2 px-4">Good cutting-zone visibility; convenient general workshop setup</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 5 Other Types Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50"><strong>8.4.1 Universal Mill:</strong> Horizontal mill whose table <strong>swivels horizontally</strong> for angular &amp; helical milling.</div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50"><strong>8.4.2 Turret Mill:</strong> Features a <strong>swivelling turret</strong> and <strong>movable ram</strong> supporting the milling head for flexible reach.</div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50"><strong>8.4.3 Bed-Type Mill:</strong> Worktable supported directly on a <strong>rigid bed</strong> (heavy cuts); spindle head provides positioning.</div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50"><strong>8.4.4 CNC Mill:</strong> Programmed commands control multi-axis paths, spindle speed, and feed for complex 3D contours.</div>
+                <div class="p-3.5 rounded-xl border border-violet-300 bg-violet-50/70"><strong>8.4.5 Machining Centre:</strong> CNC machine with <strong>Automatic Tool Changer (ATC)</strong> performing milling, drilling, boring &amp; tapping in a single setup.</div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 7: WORKED EXAMPLES (1–6) & SAFETY (13)    -->
+        <!-- ================================================= -->
+        <section id="sec-7" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-violet-400 flex items-center justify-center font-black text-lg">7</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">7. Worked Numerical Examples (1–6) &amp; 13 Safety Rules</h3>
+                        <p class="text-xs text-slate-500">All 6 Section 9 numerical problems solved verbatim + essential workshop safety rules</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 34–37</span>
+            </div>
+
+            <!-- 6 Worked Examples Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 text-xs">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <strong class="text-violet-900 block mb-1">Example 1: Spindle Speed (p.34)</strong>
+                    <p class="text-slate-700">D = 80 mm, V = 100 m/min &rarr; <code>n = (1000&times;100)/(&pi;&times;80)</code> = <strong>397.9 &approx; 398 rpm</strong>.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <strong class="text-violet-900 block mb-1">Example 2: Table Feed Rate (p.35)</strong>
+                    <p class="text-slate-700">z = 8 teeth, n = 500 rpm, f<sub>z</sub> = 0.06 mm/tooth &rarr; <code>v<sub>f</sub> = 0.06&times;8&times;500</code> = <strong>240 mm/min</strong>.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <strong class="text-violet-900 block mb-1">Example 3: Machining Time (p.35)</strong>
+                    <p class="text-slate-700">Work = 300 mm + 40 mm allowance = 340 mm; v<sub>f</sub> = 250 mm/min &rarr; <code>T = 340/250</code> = <strong>1.36 min (81.6 s)</strong>.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <strong class="text-violet-900 block mb-1">Example 4: Material Removal Rate (p.35)</strong>
+                    <p class="text-slate-700">b = 30 mm, a<sub>p</sub> = 2.5 mm, v<sub>f</sub> = 180 mm/min &rarr; <code>MRR = 30&times;2.5&times;180</code> = <strong>13,500 mm&sup3;/min (13.5 cm&sup3;/min)</strong>.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <strong class="text-violet-900 block mb-1">Example 5: Cutting Power (p.36)</strong>
+                    <p class="text-slate-700">F<sub>c</sub> = 600 N, V = 150 m/min &rarr; <code>P<sub>c</sub> = (600&times;150)/60,000</code> = <strong>1.5 kW</strong>.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <strong class="text-violet-900 block mb-1">Example 6: Indexing a Gear Blank (p.36)</strong>
+                    <p class="text-slate-700">Z = 36 equally spaced teeth &rarr; <code>&theta; = 360&deg; / 36</code> = <strong>10&deg; per tooth space</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Safety Callout -->
+            <div class="bg-rose-50 border-l-4 border-rose-600 p-4 rounded-r-xl text-xs text-rose-950 leading-relaxed">
+                <div class="font-extrabold text-rose-900 text-sm mb-1.5"><i class="fa-solid fa-helmet-safety mr-1.5"></i>13 Critical Safety Precautions During Milling (Pages 36–37)</div>
+                <p>
+                    (1) Wear eye protection &amp; PPE; (2) Secure workpiece firmly in vice/clamps; (3) Mount cutter/holder properly; (4) <strong>Remove spanner/tightening tool before starting machine</strong>; (5) Keep guards in place; (6) Select proper speed, feed &amp; DOC; (7) Keep hands away from rotating cutter/moving table; (8) <strong>Never measure, adjust, or clean workpiece while cutter is rotating</strong>; (9) <strong>Remove chips with a brush/chip tool, NEVER bare hands</strong>; (10) Stop machine before changing cutters; (11) Avoid loose clothing, jewellery &amp; unsecured long hair; (12) Verify clearance before starting cut; (13) Stop immediately if abnormal vibration/noise occurs.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: INTERACTIVE 100-QUESTION QUIZ + SUB-TOPIC OVERVIEW SIDEBAR     -->
+    <!-- ===================================================================== -->
+    <main id="view-quiz" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT/CENTER COLUMN (8 Cols): Active Question Card -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+
+                <!-- Top Stats & Controls Bar -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-slate-500">Current Progress</div>
+                            <div id="quiz-progress-label" class="text-base sm:text-lg font-extrabold text-slate-900">Question 1 of 100</div>
+                        </div>
+                        <div class="h-8 w-px bg-slate-200"></div>
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-slate-500">Score</div>
+                            <div id="quiz-score-label" class="text-base sm:text-lg font-extrabold text-emerald-700">0 Correct (0%)</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset Quiz</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Question Card -->
+                <div class="bg-white rounded-2xl shadow-lg border-t-8 border-violet-600 border-x border-b border-slate-200 p-5 sm:p-6 md:p-8 relative">
+
+                    <!-- Chapter / Sub-topic Badges + Info Button -->
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="q-chapter-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 text-violet-300">
+                                1. Principal Components
+                            </span>
+                            <span id="q-subtopic-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-violet-50 text-violet-900 border border-violet-200">
+                                1.0 Introduction
+                            </span>
+                        </div>
+
+                        <!-- Info Button -->
+                        <div class="relative">
+                            <button id="info-btn" onclick="toggleInfoPopover()" class="px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-900 border border-violet-300 text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                                <i class="fa-solid fa-circle-info text-violet-600 text-sm"></i>
+                                <span>PDF Page &amp; Section Info</span>
+                            </button>
+
+                            <!-- Popover Card -->
+                            <div id="info-popover" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-slate-950 text-white rounded-2xl shadow-2xl p-4 z-30 border border-violet-500/40 animate-fade">
+                                <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2.5">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-violet-400 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-pdf"></i> PDF Citation
+                                    </span>
+                                    <button onclick="toggleInfoPopover()" class="text-slate-400 hover:text-white text-xs">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                                <div class="space-y-1.5 text-xs">
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-400">Chapter:</span>
+                                        <span id="info-chapter" class="font-bold text-white text-right">1. Components</span>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-400">Sub-Topic:</span>
+                                        <span id="info-subtopic" class="font-bold text-violet-300 text-right">1.0 Intro</span>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-400">PDF Location:</span>
+                                        <span id="info-location" class="font-extrabold bg-violet-500 text-white px-2 py-0.5 rounded">Page 5</span>
+                                    </div>
+                                    <div class="pt-2 mt-2 border-t border-slate-800">
+                                        <button onclick="jumpToNotesSection()" class="w-full py-1.5 bg-slate-800 hover:bg-slate-700 text-violet-300 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1.5">
+                                            <i class="fa-solid fa-book-open"></i>
+                                            <span>Open Section in Study Notes</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <h2 id="q-text" class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-950 leading-snug mb-6">
+                        Loading question...
+                    </h2>
+
+                    <!-- Options Container -->
+                    <div id="q-options" class="space-y-3 mb-6"></div>
+
+                    <!-- Explanation Box -->
+                    <div id="q-explanation-box" class="hidden rounded-xl p-4 mb-6 border-l-4 animate-fade">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h4 id="q-feedback-title" class="font-extrabold text-sm"></h4>
+                            <span id="q-explanation-citation" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-slate-900 border border-slate-300"></span>
+                        </div>
+                        <p id="q-explanation-text" class="text-sm text-slate-900 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Bottom Navigation Buttons -->
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100 gap-2">
+                        <button id="btn-prev" onclick="prevQuestion()" class="px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm border border-slate-300 text-slate-800 hover:bg-slate-100 transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Previous</span>
+                        </button>
+                        <span class="text-xs text-slate-400 hidden sm:inline">Keys: <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-semibold">A–D</kbd> &amp; <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-semibold">&larr;/&rarr;</kbd></span>
+                        <button id="btn-next" onclick="nextQuestion()" class="px-5 sm:px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900 hover:bg-slate-950 text-violet-300 shadow-md transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <span>Next Question</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR (4 Cols): Question Overview Divided by Chapter -->
+            <aside class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden lg:sticky lg:top-[76px]">
+                <div class="bg-slate-900 text-white p-4 border-b-2 border-violet-500">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-extrabold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-table-cells text-violet-400"></i>
+                            <span>Question Overview (100)</span>
+                        </h3>
+                        <span id="sidebar-answered-count" class="text-xs font-bold text-violet-300">0/100 Answered</span>
+                    </div>
+                    <!-- Legend -->
+                    <div class="flex items-center gap-3 mt-2.5 text-[11px] text-slate-300">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Correct</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Wrong</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-violet-400 inline-block"></span> Current</span>
+                    </div>
+                </div>
+
+                <!-- Scrollable Chapter Grid Container -->
+                <div id="sidebar-topics-container" class="p-4 max-h-[65vh] overflow-y-auto custom-scroll space-y-4 bg-slate-50/60">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer style="margin-top:auto;border-top:1px solid rgba(148,163,184,0.28);padding:0.85rem 1.25rem;font-family:Inter,system-ui,sans-serif;font-size:0.75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;opacity:0.88;">
+        <span><strong>Compendium of Heritage</strong> &middot; An Unofficial Library for HITK</span>
+        <span style="margin-left:auto;text-align:right;">Made by <strong>Subhrajyoti Sarkar</strong> (aka Nil/azureblu) &middot; 1st Yr IT Student at HITK</span>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETE 100-QUESTION DATASET & INTERACTIVE APPLICATION LOGIC         -->
+    <!-- ===================================================================== -->
+    <script>
+        const rawQuestions = [
+            // ================= 1. INTRO & PRINCIPAL COMPONENTS (Q1 - Q26) =================
+            [1, "How does a milling machine remove material from a workpiece?", ["A) By feeding the workpiece against a rotating, multi-point cutting tool called a milling cutter", "B) By rotating the workpiece against a stationary single-point tool", "C) By melting the workpiece surface with an electric arc", "D) By pouring molten alloy into a sand cavity"], "A", "A milling machine removes material by feeding a workpiece against a rotating, multi-point cutting tool called a milling cutter.", "1. Components (16)", "1.0 Introduction", 5, "sec-1"],
+            [2, "Why does milling involve 'intermittent cutting' rather than continuous engagement?", ["A) Because the spindle motor stops every 5 seconds", "B) Because the multiple cutter teeth repeatedly enter and leave the workpiece successively", "C) Because the worktable oscillates vertically", "D) Because cutting fluid washes away the tool"], "B", "A milling cutter has several cutting teeth that repeatedly enter and leave the workpiece successively, making milling an intermittent cutting process.", "1. Components (16)", "3.2 Intermittent Cutting", 13, "sec-1"],
+            [3, "Suppose a steel workpiece has an initial thickness of 25 mm and milling reduces it to 22 mm using 1.5 mm depth per pass. How many passes are required?", ["A) 1 pass", "B) 2 passes", "C) 3 passes", "D) 4 passes"], "B", "Total material removed = 25 − 22 = 3 mm; at 1.5 mm per pass, 3 / 1.5 = 2 passes are required.", "1. Components (16)", "1.0 Pass Example", 5, "sec-1"],
+            [4, "Which material is typically used for the Base of a milling machine, and why?", ["A) Cast iron, due to its good vibration-damping capacity and compressive strength", "B) Soft aluminum, to reduce shipping cost", "C) Hardened high-speed steel, for magnetic clamping", "D) Brass, for thermal conductivity"], "A", "The base is usually made of cast iron because of its good vibration-damping capacity and compressive strength; it may also contain a cutting fluid reservoir.", "1. Components (16)", "2.1 Base", 6, "sec-1"],
+            [5, "What is the main vertical structural member mounted on the base that houses the motor, gears, and vertical guideways?", ["A) The knee", "B) The column", "C) The saddle", "D) The arbor"], "B", "The column is the main vertical structural member mounted on the base, housing drive mechanisms and providing guideways for the knee.", "1. Components (16)", "2.2 Column", 6, "sec-1"],
+            [6, "Which component is a heavy, vertically movable casting mounted on the vertical guideways of the column?", ["A) The overarm", "B) The knee", "C) The quill", "D) The arbor support"], "B", "The knee is a heavy, vertically movable casting mounted on the column's guideways that supports the saddle and table and sets depth of cut.", "1. Components (16)", "2.3 Knee", 6, "sec-1"],
+            [7, "What is the function of the Saddle in a knee-type milling machine?", ["A) Supports the outer end of the arbor", "B) Mounted on the knee; supports the table and allows crosswise (Y-axis) feed movement", "C) Houses the main electric motor", "D) Protects the operator from flying chips"], "B", "The saddle is mounted on the knee, supports the table, and provides crosswise movement perpendicular to the table's longitudinal motion.", "1. Components (16)", "2.4 Saddle", 7, "sec-1"],
+            [8, "What are the three principal linear axes (X, Y, Z) in a conventional knee-type milling machine?", ["A) X = Longitudinal table movement; Y = Cross saddle/table movement; Z = Vertical knee movement", "B) X = Vertical knee movement; Y = Spindle rotation; Z = Overarm slide", "C) X = Quill stroke; Y = Ram travel; Z = Longitudinal table movement", "D) X = Cross movement; Y = Vertical movement; Z = Longitudinal movement"], "A", "By common convention: X-axis = longitudinal table movement, Y-axis = cross movement of saddle/table, and Z-axis = vertical movement of knee.", "1. Components (16)", "2.5 Worktable Axes", 7, "sec-1"],
+            [9, "What feature on the top surface of a milling machine worktable accommodates bolts, clamps, and fixtures?", ["A) Helical flutes", "B) T-slots", "C) Morse tapers", "D) Ratchet teeth"], "B", "The worktable normally contains T-slots that accommodate bolts, clamps, and fixtures to hold the workpiece or vice.", "1. Components (16)", "2.5 Worktable", 7, "sec-1"],
+            [10, "What is the function of the Spindle in a milling machine?", ["A) Raises and lowers the knee", "B) Rotating shaft that holds/drives the cutting tool or arbor and transmits cutting torque at selected RPM", "C) Collects and filters cutting fluid", "D) Supports the outer end of the overarm"], "B", "The spindle is the rotating shaft supported by precision bearings that transmits rotary motion and torque to the cutter or arbor.", "1. Components (16)", "2.6 Spindle", 7, "sec-1"],
+            [11, "How many revolutions does a milling spindle rotating at a constant 600 rpm complete in one hour?", ["A) 6,000 revolutions", "B) 36,000 revolutions", "C) 60,000 revolutions", "D) 3,600 revolutions"], "B", "600 rpm × 60 minutes = 36,000 revolutions in one hour.", "1. Components (16)", "2.6 Spindle Example", 8, "sec-1"],
+            [12, "What is the 'Quill' on turret-type and ram-type vertical milling machines, and how does it differ from the knee?", ["A) A horizontal beam supporting an arbor; moves sideways", "B) A hollow sleeve permitting the spindle to move axially up and down over a limited stroke for fine depth/drilling without moving the entire knee", "C) A gear train inside the base", "D) A T-slotted rotary table"], "B", "The quill moves the spindle assembly axially over a limited stroke for fine depth adjustments, drilling, and boring, whereas the knee moves the entire table assembly over a larger vertical range.", "1. Components (16)", "2.8 Quill", 8, "sec-1"],
+            [13, "What is the purpose of the Overarm and Arbor Support on a horizontal milling machine?", ["A) To tilt the milling head at 45°", "B) The overarm extends from the top of the column to hold the arbor support, which supports the outer end of the arbor to reduce deflection", "C) To drive the elevating screw automatically", "D) To pump coolant to the base reservoir"], "B", "The overarm supports the arbor-support assembly, which supports the outer end of the arbor to reduce deflection and improve cutting stability and accuracy.", "1. Components (16)", "2.9–2.11 Arbor & Overarm", 9, "sec-1"],
+            [14, "How is a milling cutter secured onto an Arbor on a horizontal milling machine?", ["A) By magnetic induction only", "B) Fitted over the arbor and secured using spacers, keys, and a retaining nut", "C) Welded directly to the spindle nose", "D) Clamped inside a 3-jaw lathe chuck"], "B", "The cutter is fitted over the arbor and secured using spacers, keys, and a retaining nut; an arbor can also carry multiple cutters simultaneously.", "1. Components (16)", "2.10 Arbor", 9, "sec-1"],
+            [15, "What is the function of the 'Ram' on many vertical milling machines?", ["A) Reciprocates continuously like a shaper ram", "B) A movable horizontal structural member carrying the milling head toward or away from the column to increase working reach", "C) Clamps the workpiece to the T-slots", "D) Houses the coolant reservoir"], "B", "The ram carries the milling head and moves horizontally toward or away from the column to position the head and increase working reach.", "1. Components (16)", "2.12 Ram", 10, "sec-1"],
+
+            // ================= 2. KINEMATICS, FORMULAS & CALCULATIONS (Q16 - Q36) =================
+            [16, "Which two fundamental motions are involved in the working principle of a milling machine?", ["A) Primary cutting motion (cutter rotation) and Feed motion (relative advance of workpiece)", "B) Reciprocating ram motion and clapper lift", "C) Helical lead-screw motion and tailstock offset", "D) Hydraulic clamping and pneumatic ejection"], "A", "Milling combines primary cutting motion (rotational movement of the cutter) and feed motion (relative movement bringing fresh workpiece material to the teeth).", "2. Kinematics & Formulas", "3.1 Basic Principle", 12, "sec-2"],
+            [17, "What is the standard formula for Cutting Speed (V) in m/min for a milling cutter of diameter D (mm) rotating at n (rpm)?", ["A) V = (1000 × D) / (π × n)", "B) V = (π × D × n) / 1000", "C) V = f_z × z × n", "D) V = (F_c × n) / 60,000"], "B", "Cutting speed V = (π D n) / 1000 m/min, where 1000 converts millimeters to meters.", "2. Kinematics & Formulas", "3.3.1 Cutting Speed", 13, "sec-2"],
+            [18, "What is the key distinction between Cutting Speed (V) and Table Feed Rate (v_f)?", ["A) Cutting speed is in mm/min; table feed rate is in rpm", "B) Cutting speed describes the linear peripheral speed of the cutter's cutting edge, whereas table feed rate describes the advance of the workpiece relative to the cutter", "C) They are identical parameters", "D) Cutting speed applies only to horizontal mills"], "B", "Cutting speed (m/min) is the linear speed of the cutting edge at the cutter periphery, while table feed rate (mm/min) is the speed at which the workpiece advances.", "2. Kinematics & Formulas", "3.3.1 Important Distinction", 13, "sec-2"],
+            [19, "A milling cutter of diameter 100 mm rotates at 400 rpm. What is its cutting speed V?", ["A) 40.0 m/min", "B) 125.66 m/min (≈ 125.7 m/min)", "C) 314.2 m/min", "D) 12.57 m/min"], "B", "V = (π × 100 × 400) / 1000 = 125.66 m/min (≈ 125.7 m/min).", "2. Kinematics & Formulas", "3.3.1 Numerical Example", 13, "sec-2"],
+            [20, "How is Feed per Tooth (f_z) defined, and what happens if f_z is too low?", ["A) Distance advanced per revolution; causes tool breakage", "B) Distance the workpiece advances during the passage of one cutter tooth (mm/tooth); if too low, productivity drops and teeth may rub rather than cut", "C) Vertical depth of cut; causes chatter", "D) Angular indexing increment"], "B", "Feed per tooth f_z (mm/tooth) is the workpiece advance per tooth; if too high, cutting forces are excessive; if too low, productivity decreases and tools may rub rather than cut.", "2. Kinematics & Formulas", "3.3.3 Feed per Tooth", 14, "sec-2"],
+            [21, "What is the formula for Table Feed Rate (v_f) in mm/min?", ["A) v_f = (f_z × n) / z", "B) v_f = f_z × z × n", "C) v_f = (1000 × V) / (π × D)", "D) v_f = b × a_p × n"], "B", "Table feed rate is v_f = f_z × z × n, where f_z is feed per tooth, z is number of teeth, and n is spindle speed in rpm.", "2. Kinematics & Formulas", "3.3.4 Table Feed Rate", 14, "sec-2"],
+            [22, "A 10-tooth milling cutter rotates at 600 rpm with a feed per tooth of 0.04 mm/tooth. What is the table feed rate v_f?", ["A) 24 mm/min", "B) 240 mm/min", "C) 600 mm/min", "D) 2400 mm/min"], "B", "v_f = f_z × z × n = 0.04 × 10 × 600 = 240 mm/min.", "2. Kinematics & Formulas", "3.3.4 Numerical Example", 14, "sec-2"],
+            [23, "A steel plate of initial thickness 30 mm is milled down to 27.5 mm in two equal passes. What is the depth of cut per pass (a_p)?", ["A) 2.50 mm", "B) 1.25 mm", "C) 0.625 mm", "D) 5.00 mm"], "B", "Total thickness reduction = 30 − 27.5 = 2.5 mm; over two equal passes, a_p = 2.5 / 2 = 1.25 mm per pass.", "2. Kinematics & Formulas", "3.3.5 Depth of Cut", 15, "sec-2"],
+            [24, "What is the simplified formula for estimating Cutting Power (P_c) in kilowatts (kW)?", ["A) P_c = (F_c × V) / 60,000", "B) P_c = (F_c × V) / 1000", "C) P_c = (60,000 × F_c) / V", "D) P_c = b × a_p × v_f"], "A", "Cutting power P_c (kW) = (F_c × V) / 60,000, where F_c is effective tangential cutting force in N and V is cutting speed in m/min.", "2. Kinematics & Formulas", "3.3.8 Cutting Power", 15, "sec-2"],
+            [25, "If the effective cutting force is 800 N and the cutting speed is 120 m/min, what is the estimated cutting power P_c?", ["A) 0.16 kW", "B) 1.6 kW", "C) 16 kW", "D) 96 kW"], "B", "P_c = (800 × 120) / 60,000 = 96,000 / 60,000 = 1.6 kW.", "2. Kinematics & Formulas", "3.3.8 Numerical Example", 16, "sec-2"],
+            [26, "How is approximate Milling Time (T) calculated for a straight pass?", ["A) T = v_f / L_t", "B) T = L_t / v_f (where L_t = workpiece length + approach + overtravel)", "C) T = (π × D) / v_f", "D) T = L_t × f_z"], "B", "Milling pass time T = L_t / v_f (minutes), where total table travel L_t includes workpiece length plus approach and overtravel allowances.", "2. Kinematics & Formulas", "3.4 Milling Time", 16, "sec-2"],
+            [27, "A workpiece requires a milling length of 180 mm with a combined approach and overtravel allowance of 20 mm at a feed rate of 200 mm/min. What is the cutting-pass time?", ["A) 0.9 min", "B) 1.0 min", "C) 1.1 min", "D) 2.0 min"], "B", "L_t = 180 + 20 = 200 mm; T = L_t / v_f = 200 / 200 = 1 minute.", "2. Kinematics & Formulas", "3.4 Numerical Example", 16, "sec-2"],
+            [28, "What is the formula for Material Removal Rate (MRR) in a straight milling operation with a rectangular cross-section?", ["A) MRR = b × a_p × v_f (mm³/min)", "B) MRR = (b × a_p) / v_f", "C) MRR = V × f_z × z", "D) MRR = (F_c × V) / 60,000"], "A", "MRR = b × a_p × v_f (mm³/min), where b is width of cut (mm), a_p is depth of cut (mm), and v_f is table feed rate (mm/min).", "2. Kinematics & Formulas", "4.9 MRR Formula", 18, "sec-2"],
+            [29, "A milling operation uses width of cut b = 25 mm, depth of cut a_p = 2 mm, and table feed rate v_f = 150 mm/min. What is the MRR in cm³/min?", ["A) 750 cm³/min", "B) 75 cm³/min", "C) 7.5 cm³/min", "D) 0.75 cm³/min"], "C", "MRR = 25 × 2 × 150 = 7,500 mm³/min; dividing by 1000 gives 7.5 cm³/min.", "2. Kinematics & Formulas", "4.9 MRR Example", 18, "sec-2"],
+
+            // ================= 3. TECHNICAL SPECIFICATIONS & CHECKING SPEED (Q30 - Q42) =================
+            [30, "What does the 'Table Travel' specification (e.g., X = 600 mm, Y = 250 mm, Z = 350 mm) indicate?", ["A) The maximum available axis movements of the table (not necessarily the maximum workpiece dimensions)", "B) The physical outer dimensions of the cast iron base", "C) The speed of the coolant pump", "D) The diameter of the spindle taper"], "A", "Table travel specifies the maximum distance the table can move along X, Y, and Z axes; it indicates available axis movements rather than maximum workpiece dimensions.", "3. Specs & Apps", "5.1.2 Table Travel", 19, "sec-3"],
+            [31, "Why is the entire rated Spindle Motor Power (e.g., 5.5 kW) NOT available as pure cutting power at the cutter?", ["A) Because half the motor runs the coolant tank", "B) Because mechanical transmission losses and operating limits must be accounted for", "C) Because vertical mills do not use electric motors", "D) Because spindle speed is fixed"], "B", "Rated motor power (e.g., 5.5 kW) is not 100% available as cutting power because mechanical transmission losses and operating limits occur.", "3. Specs & Apps", "5.1.4 Motor Power", 20, "sec-3"],
+            [32, "Which standardised tapered interfaces are commonly used as the 'Spindle Taper' on milling machines?", ["A) Acme and Buttress tapers", "B) Morse tapers and steep-taper interfaces such as ISO or BT systems", "C) 1:16 pipe tapers only", "D) Metric 60° tapers"], "B", "Common spindle tapers include Morse tapers and steep-taper interfaces such as ISO or BT systems for secure mounting, alignment, and torque transmission.", "3. Specs & Apps", "5.1.7 Spindle Taper", 20, "sec-3"],
+            [33, "How do 'Accuracy' and 'Repeatability' differ in milling machine specifications?", ["A) Accuracy is how closely the machine achieves intended dimensions/positions; Repeatability is how consistently it returns to the same position", "B) Accuracy is measured in RPM; Repeatability is measured in kW", "C) Both mean identical things", "D) Accuracy applies only to horizontal mills; Repeatability applies only to lathes"], "A", "Accuracy indicates how closely the machine achieves the intended dimension/position, whereas repeatability indicates how consistently it returns to the same position.", "3. Specs & Apps", "5.1.8 Accuracy & Repeatability", 21, "sec-3"],
+            [34, "In Section 5.1.8, 0.02 mm is equal to how many micrometres (μm)?", ["A) 2 μm", "B) 20 μm", "C) 200 μm", "D) 2000 μm"], "B", "0.02 mm × 1000 = 20 μm.", "3. Specs & Apps", "5.1.8 Unit Conversion", 21, "sec-3"],
+            [35, "In Section 5.3, a 60 mm cutter requires a cutting speed of 120 m/min (n = 636.6 rpm). If the machine offers 500, 630, 800, and 1000 rpm, what is the closest available setting and resulting cutting speed?", ["A) 630 rpm, giving V = 118.75 m/min (≈ 118.8 m/min)", "B) 800 rpm, giving V = 150.8 m/min", "C) 500 rpm, giving V = 94.2 m/min", "D) 1000 rpm, giving V = 188.5 m/min"], "A", "Closest setting is 630 rpm; actual V = (π × 60 × 630) / 1000 = 118.75 m/min (≈ 118.8 m/min).", "3. Specs & Apps", "5.3 Speed Check Example", 22, "sec-3"],
+
+            // ================= 4. 14 TYPES OF MILLING OPERATIONS (Q36 - Q58) =================
+            [36, "How is Plain (or Slab) Milling defined?", ["A) Producing a flat surface parallel to the axis of a cylindrical cutter (mounted on a horizontal arbor), cut mainly by peripheral teeth", "B) Producing a flat surface perpendicular to the cutter axis", "C) Cutting enclosed pockets with a drill bit", "D) Cutting helical gear teeth on a vertical mill"], "A", "Plain/slab milling produces a flat surface parallel to the axis of a cylindrical milling cutter mounted on an arbor in a horizontal milling machine.", "4. 14 Operations", "6.1 Plain / Slab Milling", 23, "sec-4"],
+            [37, "How is the cutter axis oriented relative to the machined surface in Face Milling?", ["A) Parallel to the machined surface", "B) Generally perpendicular to the surface being machined", "C) Tilted at 15° to the base", "D) Aligned horizontally with the overarm"], "B", "In face milling, the cutter axis is generally perpendicular to the surface being machined, with cutting edges on both the face and periphery.", "4. 14 Operations", "6.2 Face Milling", 23, "sec-4"],
+            [38, "Where are the cutting edges located on an End Mill?", ["A) Only on its flat top shank", "B) On its end and usually along its periphery", "C) Only inside a central bore", "D) Only on one side face"], "B", "An end mill has cutting edges on its end and usually along its periphery, enabling slots, pockets, profiles, and shoulders.", "4. 14 Operations", "6.3 End Milling", 24, "sec-4"],
+            [39, "Which milling operation uses peripheral or side cutting edges (such as a side-and-face cutter) to machine vertical or lateral surfaces?", ["A) Slab milling", "B) Side milling", "C) Pocket milling", "D) Face milling"], "B", "Side milling machines a vertical or lateral surface using peripheral or side cutting edges (e.g., side-and-face cutter).", "4. 14 Operations", "6.4 Side Milling", 24, "sec-4"],
+            [40, "What are the correct two stages for performing T-Slot Milling?", ["A) (1) Cut T-shape directly with a slab cutter, then (2) finish with a drill", "B) (1) Mill a straight slot using a suitable end mill, then (2) enlarge the lower portion using a T-slot cutter", "C) (1) Use a form cutter, then (2) use a straddle cutter", "D) (1) Bore a round hole, then (2) tap internal threads"], "B", "T-slot milling is done in stages: first a straight slot is milled with an end mill, then a T-slot cutter enlarges the lower portion.", "4. 14 Operations", "6.7 T-Slot Milling", 25, "sec-4"],
+            [41, "Which milling operation uses a cutter whose cutting edge profile corresponds directly to the required concave, convex, or curved contour?", ["A) Gang milling", "B) Form milling", "C) Straddle milling", "D) Plain milling"], "B", "Form milling uses a cutter whose cutting profile corresponds to the required workpiece contour (concave, convex, curved grooves, gear teeth).", "4. 14 Operations", "6.8 Form Milling", 25, "sec-4"],
+            [42, "What is 'Gang Milling'?", ["A) Using two side cutters to machine two parallel vertical sides", "B) Mounting two or more milling cutters on a common arbor so multiple surfaces can be machined simultaneously in a single pass", "C) Milling an enclosed cavity with an end mill", "D) Milling helical flutes on a universal mill"], "B", "Gang milling mounts two or more milling cutters on a common arbor to machine multiple surfaces simultaneously in one pass.", "4. 14 Operations", "6.9 Gang Milling", 25, "sec-4"],
+            [43, "How does 'Straddle Milling' differ from general Gang Milling?", ["A) Straddle milling uses specifically two side milling cutters mounted on the same arbor to machine two parallel vertical surfaces simultaneously (e.g., hexagonal/rectangular sides)", "B) Straddle milling is done only on a CNC lathe", "C) Straddle milling uses only a single face mill", "D) Straddle milling cuts internal T-slots"], "A", "Straddle milling uses two side milling cutters mounted on the same arbor at a set spacing to machine two parallel surfaces simultaneously.", "4. 14 Operations", "6.10 Straddle Milling", 26, "sec-4"],
+            [44, "What is the formula for the angular indexing increment (θ) when cutting a gear with Z equally spaced teeth?", ["A) θ = 180° / Z", "B) θ = 360° / Z", "C) θ = Z / 360°", "D) θ = 360° × Z"], "B", "For a gear with Z equally spaced teeth, the angular indexing increment between successive tooth spaces is θ = 360° / Z.", "4. 14 Operations", "6.11 Gear Milling", 26, "sec-4"],
+            [45, "In Section 6.11, if a gear blank must have 24 equally spaced teeth, through what angle (θ) must it be indexed between cuts?", ["A) 10°", "B) 12°", "C) 15°", "D) 24°"], "C", "θ = 360° / 24 = 15°.", "4. 14 Operations", "6.11 Gear Indexing Example", 26, "sec-4"],
+            [46, "Which milling operation removes material from an enclosed or partially enclosed region of a workpiece to produce a recess?", ["A) Straddle milling", "B) Pocket milling", "C) Slab milling", "D) Gang milling"], "B", "Pocket milling removes material from an enclosed or partially enclosed region of a workpiece to produce a recess (commonly with an end mill).", "4. 14 Operations", "6.14 Pocket Milling", 27, "sec-4"],
+
+            // ================= 5. UP MILLING VS DOWN MILLING (Q47 - Q64) =================
+            [47, "What are the alternative names for Up Milling and Down Milling?", ["A) Up Milling = Climb Milling; Down Milling = Conventional Milling", "B) Up Milling = Conventional Milling; Down Milling = Climb Milling", "C) Up Milling = Face Milling; Down Milling = Slab Milling", "D) Up Milling = Straddle Milling; Down Milling = Gang Milling"], "B", "Up milling is also called conventional milling, and down milling is also called climb milling.", "5. Up vs Down Milling", "7.0 Overview", 27, "sec-5"],
+            [48, "In Up Milling (Conventional Milling), how is the cutter's tangential motion at the contact point directed relative to the workpiece feed?", ["A) In the same direction as the workpiece feed", "B) Opposite to the direction of workpiece feed", "C) Perpendicular to the worktable", "D) Stationary relative to the feed"], "B", "In up milling, the cutter rotates so that the tangential motion of the cutting edge at the point of contact is opposite to the direction of workpiece feed.", "5. Up vs Down Milling", "7.1 Up Milling", 27, "sec-5"],
+            [49, "How does chip thickness vary during a tooth's engagement in Up Milling versus Down Milling?", ["A) Up milling: increases from ~0 to maximum; Down milling: decreases from maximum to ~0", "B) Up milling: decreases from maximum to ~0; Down milling: increases from ~0 to maximum", "C) Chip thickness remains constant in both", "D) Up milling produces no chips"], "A", "In up milling, chip thickness starts at ~0 and increases to maximum at exit; in down milling, chip thickness starts at maximum at entry and decreases to ~0 at exit.", "5. Up vs Down Milling", "7.1–7.2 Chip Thickness", 27, "sec-5"],
+            [50, "In the numerical illustration (Section 7.4) with a maximum chip thickness of 0.20 mm, how does chip thickness progress in Down Milling?", ["A) 0 → 0.20 mm", "B) 0.20 → 0 mm", "C) Constant 0.20 mm", "D) 0.10 → 0.40 mm"], "B", "In down milling, chip thickness decreases approximately as 0.20 → 0 mm (whereas up milling is 0 → 0.20 mm).", "5. Up vs Down Milling", "7.4 Numerical Illustration", 30, "sec-5"],
+            [51, "What is the cutting-force tendency on the workpiece in Up Milling versus Down Milling?", ["A) Up milling tends to press workpiece downward; Down milling tends to lift workpiece", "B) Up milling tends to lift the workpiece away from the table; Down milling tends to press the workpiece downward against the table", "C) Both lift the workpiece equally", "D) Neither exerts any vertical force"], "B", "In peripheral milling, up milling tends to lift the workpiece away from the table, while down milling tends to press the workpiece downward against the table.", "5. Up vs Down Milling", "7.3 Comparison Table", 29, "sec-5"],
+            [52, "Why does Down Milling (Climb Milling) require a rigid feed mechanism with effective backlash control?", ["A) Because the cutter tends to lift the table vertically", "B) Because cutting forces act in the same direction as feed and can pull the workpiece and table forward (self-feeding)", "C) Because the spindle rotates backward", "D) Because chip thickness starts at zero"], "B", "In down milling, cutting forces can pull the workpiece and table in the feed direction, so backlash must be controlled and the feed system must be rigid.", "5. Up vs Down Milling", "7.2 Down Milling", 29, "sec-5"],
+            [53, "Which milling method is more suitable for workpieces with hard surface scale (such as rough castings/forgings), and why?", ["A) Down milling, because the tooth strikes the scale at maximum chip thickness", "B) Up milling, because the tooth enters from the thinner chip region underneath the scale rather than striking the hard outer scale first", "C) Neither can cut scaled surfaces", "D) Both behave identically on surface scale"], "B", "Up milling is often more suitable for scaled surfaces because the tooth enters from underneath the scale (thin chip region) rather than impacting the hard scale at maximum chip thickness.", "5. Up vs Down Milling", "7.3 Comparison Table", 29, "sec-5"],
+            [54, "Why does Down Milling generally produce a better surface finish and longer tool life on modern rigid CNC machines?", ["A) Because it eliminates initial rubbing and heat by starting immediately with a substantial chip thickness", "B) Because the feed rate drops to zero", "C) Because the cutter does not touch the workpiece", "D) Because it uses twice as much backlash"], "A", "In down milling, the tooth begins cutting immediately with a substantial chip thickness rather than rubbing over an initial distance, reducing rubbing, heat, and tool wear.", "5. Up vs Down Milling", "7.2–7.3 Down Milling", 29, "sec-5"],
+            [55, "If workpiece feed rate is 200 mm/min, how does switching from Up Milling to Down Milling affect the feed rate magnitude versus cutting direction?", ["A) Feed rate doubles to 400 mm/min", "B) Feed rate remains 200 mm/min; only the relative direction of cutter motion at contact changes from opposite to same as feed", "C) Feed rate drops to 100 mm/min", "D) Feed direction becomes vertical"], "B", "Section 7.5 emphasizes that the feed rate magnitude remains 200 mm/min; changing from up to down milling changes only the relative direction of cutting action.", "5. Up vs Down Milling", "7.5 Cutting Direction", 30, "sec-5"],
+
+            // ================= 6. TYPES OF MILLING MACHINES (Q56 - Q72) =================
+            [56, "How is the spindle axis oriented on a Horizontal Milling Machine versus a Vertical Milling Machine?", ["A) Horizontal mill: horizontal spindle parallel to worktable; Vertical mill: vertical spindle perpendicular to worktable", "B) Horizontal mill: vertical spindle; Vertical mill: horizontal spindle", "C) Both have 45° inclined spindles", "D) Neither has a rotating spindle"], "A", "A horizontal milling machine has a horizontal spindle parallel to the worktable, while a vertical milling machine has a vertical spindle.", "6. Machine Types", "8.1–8.3 Comparison", 33, "sec-6"],
+            [57, "Which milling machine type is best suited for heavy slab milling, straddle milling, and gang milling using arbor-mounted cutters?", ["A) Horizontal milling machine", "B) Vertical turret milling machine", "C) Bench drill press", "D) Hand shaper"], "A", "Horizontal milling machines use arbor-mounted cutters supported by the overarm and arbor support, making them ideal for slab, side, straddle, and gang milling.", "6. Machine Types", "8.1 Horizontal Mill", 31, "sec-6"],
+            [58, "Which milling machine type is most convenient for face milling, end milling, slotting, pocketing, and offers good cutting-zone visibility?", ["A) Horizontal milling machine", "B) Vertical milling machine", "C) Gear hobber", "D) Power hacksaw"], "B", "Vertical milling machines conveniently use end mills and face mills for face milling, end milling, slotting, and pocketing with good cutting-zone visibility.", "6. Machine Types", "8.2 Vertical Mill", 32, "sec-6"],
+            [59, "What distinguishes a 'Universal Milling Machine' from a standard plain horizontal milling machine?", ["A) It has no knee", "B) It is a horizontal milling machine whose table can be swivelled through an angle in the horizontal plane (for angular and helical milling)", "C) It has an automatic tool changer", "D) It only cuts wood"], "B", "A universal milling machine is a horizontal milling machine whose table can be swivelled horizontally to facilitate angular and helical milling.", "6. Machine Types", "8.4.1 Universal Mill", 33, "sec-6"],
+            [60, "Which milling machine features a swivelling turret and a movable ram supporting the milling head for flexible head positioning?", ["A) Bed-type milling machine", "B) Turret milling machine", "C) Plain horizontal milling machine", "D) Gang milling machine"], "B", "A turret milling machine has a swivelling turret and a movable ram supporting the milling head.", "6. Machine Types", "8.4.2 Turret Mill", 34, "sec-6"],
+            [61, "How does a 'Bed-Type Milling Machine' differ from a conventional knee-type milling machine?", ["A) Its worktable is supported directly on a rigid bed (no knee) for heavy rigidity, while the spindle head provides vertical positioning", "B) Its worktable hangs from the overarm", "C) It has no electric motor", "D) It is portable and handheld"], "A", "In a bed-type milling machine, the worktable is supported on a rigid bed with limited movement, and the spindle head provides relative vertical positioning.", "6. Machine Types", "8.4.3 Bed-Type Mill", 34, "sec-6"],
+            [62, "What key feature distinguishes a 'Machining Centre' from a basic CNC milling machine?", ["A) Manual handwheels only", "B) Generally incorporates an Automatic Tool Changer (ATC) to perform milling, drilling, boring, and tapping in a single setup with minimal manual intervention", "C) Wooden worktable", "D) Lack of programmable spindle speeds"], "B", "A machining centre is a CNC machine that generally incorporates an automatic tool changer (ATC) to perform multiple operations in one setup.", "6. Machine Types", "8.4.5 Machining Centre", 34, "sec-6"],
+
+            // ================= 7. WORKED EXAMPLES, SAFETY & REVISION (Q63 - Q100) =================
+            [63, "In Worked Example 1 (Page 34), a cutter of diameter 80 mm cuts at V = 100 m/min. What is the required spindle speed n?", ["A) 250 rpm", "B) ≈ 398 rpm", "C) 637 rpm", "D) 800 rpm"], "B", "n = (1000 × 100) / (π × 80) = 397.9 ≈ 398 rpm.", "7. Worked Ex & Safety", "9. Example 1", 34, "sec-7"],
+            [64, "In Worked Example 2 (Page 35), an 8-tooth cutter rotates at 500 rpm with f_z = 0.06 mm/tooth. What is the table feed rate v_f?", ["A) 48 mm/min", "B) 240 mm/min", "C) 300 mm/min", "D) 480 mm/min"], "B", "v_f = f_z × z × n = 0.06 × 8 × 500 = 240 mm/min.", "7. Worked Ex & Safety", "9. Example 2", 35, "sec-7"],
+            [65, "In Worked Example 3 (Page 35), a workpiece of length 300 mm has an approach + overtravel allowance of 40 mm and feed rate 250 mm/min. What is the time for one pass?", ["A) 1.20 min (72 s)", "B) 1.36 min (81.6 s)", "C) 1.50 min (90 s)", "D) 0.74 min (44 s)"], "B", "L_t = 300 + 40 = 340 mm; T = 340 / 250 = 1.36 min = 81.6 s.", "7. Worked Ex & Safety", "9. Example 3", 35, "sec-7"],
+            [66, "In Worked Example 4 (Page 35), width of cut b = 30 mm, depth a_p = 2.5 mm, and feed rate v_f = 180 mm/min. What is the MRR in cm³/min?", ["A) 1.35 cm³/min", "B) 13.5 cm³/min (13,500 mm³/min)", "C) 135 cm³/min", "D) 450 cm³/min"], "B", "MRR = 30 × 2.5 × 180 = 13,500 mm³/min = 13.5 cm³/min.", "7. Worked Ex & Safety", "9. Example 4", 35, "sec-7"],
+            [67, "In Worked Example 5 (Page 36), effective cutting force F_c = 600 N and cutting speed V = 150 m/min. What is the estimated cutting power P_c?", ["A) 0.9 kW", "B) 1.5 kW", "C) 9.0 kW", "D) 15.0 kW"], "B", "P_c = (600 × 150) / 60,000 = 90,000 / 60,000 = 1.5 kW.", "7. Worked Ex & Safety", "9. Example 5", 36, "sec-7"],
+            [68, "In Worked Example 6 (Page 36), a gear blank requires 36 equally spaced teeth. What is the indexing angle θ between successive tooth spaces?", ["A) 6°", "B) 10°", "C) 15°", "D) 36°"], "B", "θ = 360° / Z = 360° / 36 = 10°.", "7. Worked Ex & Safety", "9. Example 6", 36, "sec-7"],
+            [69, "According to Section 10 (Safety Precautions), how must metal chips be removed from a milling machine table?", ["A) Blown off with mouth", "B) Swept away with bare hands", "C) Removed with a suitable brush or chip-removal tool (never bare hands)", "D) Wiped with a loose sleeve while the cutter rotates"], "C", "Rule 9 states: Remove chips with a suitable brush or chip-removal tool, not with bare hands.", "7. Worked Ex & Safety", "10. Safety Rule 9", 37, "sec-7"],
+            [70, "What must be removed from the spindle/arbor drawbar or vise BEFORE starting the milling machine?", ["A) The workpiece", "B) The spanner or tightening tool", "C) The machine guards", "D) The T-slot bolts"], "B", "Rule 4 states: Remove the spanner or tightening tool before starting the machine.", "7. Worked Ex & Safety", "10. Safety Rule 4", 36, "sec-7"],
+            [71, "Is it ever safe to measure, adjust, or clean a workpiece while the milling cutter is rotating?", ["A) Yes, at low RPM", "B) Never; the machine must be stopped before measuring, adjusting, or cleaning", "C) Yes, if wearing cotton gloves", "D) Only during down milling"], "B", "Rule 8 & Rule 10 state: Never measure, adjust, or clean the workpiece while the cutter is rotating; stop the machine first.", "7. Worked Ex & Safety", "10. Safety Rule 8", 36, "sec-7"],
+            [72, "What does a Digital Readout (DRO) on a milling machine provide?", ["A) Automatic tool changing", "B) Precise digital position-measuring display for the table axes", "C) High-pressure coolant filtration", "D) Automatic gear indexing"], "B", "Worktables and control systems may be fitted with a Digital Readout (DRO) for accurate axis position measurement.", "3. Specs & Apps", "5.1.10 Control System", 21, "sec-3"],
+            [73, "Which milling operation is specifically used to produce bevelled surfaces, V-grooves, and inclined faces?", ["A) Plain milling", "B) Angular milling", "C) Straddle milling", "D) Pocket milling"], "B", "Angular milling produces surfaces at an angle to a reference surface, such as bevelled surfaces, V-grooves, and inclined faces.", "4. 14 Operations", "6.5 Angular Milling", 24, "sec-4"],
+            [74, "Which milling operation is used to cut keyways in shafts and hubs as well as locating channels?", ["A) Slot milling", "B) Face milling", "C) Straddle milling", "D) Slab milling"], "A", "Slot milling produces a narrow channel or recess such as keyways in shafts/hubs, channels, and locating slots.", "4. 14 Operations", "6.6 Slot Milling", 25, "sec-4"],
+            [75, "Which milling operation coordinates cutter rotation and workpiece movement on a universal mill (with dividing/differential mechanism) to cut helical flutes?", ["A) Face milling", "B) Helical milling", "C) Straddle milling", "D) Pocket milling"], "B", "Helical milling produces a helical groove or flute by coordinating cutter rotation and workpiece movement using a universal milling machine and indexing/differential mechanism.", "4. 14 Operations", "6.12 Helical Milling", 26, "sec-4"],
+            [76, "Which milling operation uses CNC multi-axis tool paths to machine complex external contours and internal profiles for moulds and dies?", ["A) Profile and contour milling", "B) Plain slab milling", "C) Straddle milling", "D) T-slot milling"], "A", "Profile and contour milling produces specified external contours or internal profiles, especially using CNC multi-axis control for moulds, dies, and aerospace parts.", "4. 14 Operations", "6.13 Profile Milling", 26, "sec-4"],
+            [77, "Why does initial rubbing and excessive heat often occur at the start of tooth engagement in Up Milling?", ["A) Because the tooth enters at maximum chip thickness", "B) Because the tooth enters with near-zero chip thickness and slides/rubs before biting into the metal", "C) Because coolant cannot reach the cutter", "D) Because the spindle is stationary"], "B", "In up milling, chip thickness starts at ~0, causing initial rubbing and heat before substantial cutting begins.", "5. Up vs Down Milling", "7.1 Up Milling", 28, "sec-5"],
+            [78, "Which component in a knee-type milling machine is rotated to raise and lower the knee along the column's vertical guideways?", ["A) The overarm", "B) The elevating screw", "C) The arbor", "D) The quill"], "B", "As shown in Figure 1 (Page 5), the elevating screw supports and raises/lowers the knee along the column guideways.", "1. Components (16)", "2.3 Knee & Fig 1", 5, "sec-1"],
+            [79, "Which component on a vertical milling machine can often be tilted or swivelled to position the cutter at an angle?", ["A) The cast iron base", "B) The milling head", "C) The floor bolts", "D) The coolant tank"], "B", "Depending on the vertical milling machine design, the milling head may be fixed, tiltable, or swivelling.", "1. Components (16)", "2.7 Milling Head", 8, "sec-1"],
+            [80, "What is 'Width of Cut' (b) in a milling operation?", ["A) The axial distance along the spindle", "B) The width of the workpiece material engaged by the cutter, measured in the radial direction for the configuration", "C) The total length of the worktable", "D) The thickness of the base casting"], "B", "Width of cut (b) is the width of workpiece material engaged by the cutter, measured in the radial direction (e.g., 40 mm engagement).", "2. Kinematics & Formulas", "3.3.6 Width of Cut", 15, "sec-2"],
+            [81, "If a 50 mm diameter milling cutter rotates at 600 rpm, what is its cutting speed V?", ["A) 30.0 m/min", "B) 94.25 m/min", "C) 188.5 m/min", "D) 300.0 m/min"], "B", "V = (π × 50 × 600) / 1000 = 30π ≈ 94.25 m/min.", "2. Kinematics & Formulas", "3.3.1 Cutting Speed", 13, "sec-2"],
+            [82, "If a 12-tooth cutter operates at 400 rpm with a feed per tooth of 0.05 mm/tooth, what is the table feed rate v_f?", ["A) 60 mm/min", "B) 240 mm/min", "C) 480 mm/min", "D) 2400 mm/min"], "B", "v_f = f_z × z × n = 0.05 × 12 × 400 = 240 mm/min.", "2. Kinematics & Formulas", "3.3.4 Table Feed Rate", 14, "sec-2"],
+            [83, "If a gear blank requires 40 equally spaced teeth, what is the indexing angle θ between successive tooth spaces?", ["A) 6°", "B) 9°", "C) 12°", "D) 18°"], "B", "θ = 360° / 40 = 9°.", "4. 14 Operations", "6.11 Gear Indexing", 26, "sec-4"],
+            [84, "If a milling operation has width of cut b = 40 mm, depth of cut a_p = 3 mm, and feed rate v_f = 100 mm/min, what is the MRR in cm³/min?", ["A) 1.2 cm³/min", "B) 12.0 cm³/min", "C) 120 cm³/min", "D) 1200 cm³/min"], "B", "MRR = 40 × 3 × 100 = 12,000 mm³/min = 12.0 cm³/min.", "2. Kinematics & Formulas", "4.9 MRR Calculation", 18, "sec-2"],
+            [85, "If cutting force F_c = 1000 N and cutting speed V = 90 m/min, what is the estimated cutting power P_c?", ["A) 0.15 kW", "B) 1.5 kW", "C) 15 kW", "D) 90 kW"], "B", "P_c = (1000 × 90) / 60,000 = 90,000 / 60,000 = 1.5 kW.", "2. Kinematics & Formulas", "3.3.8 Cutting Power", 15, "sec-2"],
+            [86, "What is a potential limitation of a Vertical Milling Machine when using a long tool?", ["A) Tool overhang can cause deflection if the setup is not sufficiently rigid", "B) It cannot perform face milling", "C) It requires an arbor support on an overarm", "D) It has zero visibility of the cutting zone"], "A", "Section 8.2 notes that tool overhang on a vertical milling machine can cause deflection if the setup is not sufficiently rigid.", "6. Machine Types", "8.2 Vertical Mill Limitations", 32, "sec-6"],
+            [87, "Which limitation applies to Horizontal Milling Machines compared to multi-axis vertical machines?", ["A) Cannot perform slab milling", "B) Mounting/supporting the arbor takes extra setup time, and access to complex 3D surfaces is more difficult", "C) Cannot hold more than one cutter", "D) Has no knee or saddle"], "B", "Horizontal mills require additional time to mount/support the arbor and have less convenient access to complex 3D surfaces.", "6. Machine Types", "8.1 Horizontal Mill Limitations", 31, "sec-6"],
+            [88, "Is cutting fluid always mandatory during every milling operation?", ["A) Yes, dry milling is strictly impossible", "B) No; dry milling is also used for many applications depending on material, tool, and cutting conditions", "C) Only on horizontal machines", "D) Only when spindle speed is below 50 rpm"], "B", "Section 2.15 notes that dry milling is also used for many applications depending on the material, tool, and cutting conditions.", "1. Components (16)", "2.15 Coolant & Dry Milling", 11, "sec-1"],
+            [89, "Which of the following is NOT one of the 6 fundamental equations listed on Page 38 of the Sessional Note?", ["A) V = (π D n) / 1000", "B) v_f = f_z z n", "C) MRR = b a_p v_f", "D) QRR = t_c / t_r"], "D", "QRR = t_c / t_r is for a shaping machine; the 6 milling equations on Page 38 are V, n, v_f, T, MRR, and P_c.", "2. Kinematics & Formulas", "11. Fundamental Equations", 38, "sec-2"],
+            [90, "Which personal items must be avoided near rotating milling machinery according to Safety Rule 11?", ["A) Safety glasses", "B) Loose clothing, jewellery, and unsecured long hair", "C) Machine vices and T-bolts", "D) Chip brushes"], "B", "Rule 11 warns to avoid loose clothing, jewellery, and unsecured long hair near rotating machinery.", "7. Worked Ex & Safety", "10. Safety Rule 11", 37, "sec-7"],
+            [91, "What should an operator do immediately if unusual vibration, abnormal noise, or tool loosening develops during milling?", ["A) Increase the feed rate to finish quickly", "B) Stop the machine immediately", "C) Pour water on the cutter", "D) Tighten the arbor nut while spinning"], "B", "Rule 13 states: Stop the machine immediately if unusual vibration, abnormal noise, tool loosening, or other unsafe conditions develop.", "7. Worked Ex & Safety", "10. Safety Rule 13", 37, "sec-7"],
+            [92, "Which milling component is described as 'a shaft used to mount and drive milling cutters, particularly in horizontal milling machines'?", ["A) Quill", "B) Arbor", "C) Knee", "D) Saddle"], "B", "An arbor is a shaft used to mount and drive milling cutters in horizontal milling machines.", "1. Components (16)", "2.10 Arbor", 9, "sec-1"],
+            [93, "Which milling operation is commonly used to machine flat reference surfaces on plates and blocks using a cutter whose axis is perpendicular to the surface?", ["A) Face milling", "B) Slab milling", "C) Gear milling", "D) Helical milling"], "A", "Face milling uses a cutter perpendicular to the surface to machine flat faces on plates and blocks and prepare accurate reference surfaces.", "4. 14 Operations", "6.2 Face Milling", 23, "sec-4"],
+            [94, "In Straddle Milling, what determines the spacing set between the two side milling cutters on the arbor?", ["A) The diameter of the base reservoir", "B) The required distance between the two finished parallel surfaces", "C) The spindle motor kW", "D) The length of the overarm"], "B", "In straddle milling, the spacing between the two side milling cutters is set according to the required distance between the finished parallel surfaces.", "4. 14 Operations", "6.10 Straddle Milling", 26, "sec-4"],
+            [95, "In Down Milling (Climb Milling), where does the tooth enter the workpiece?", ["A) From underneath the surface with zero chip thickness", "B) At the top surface with maximum chip thickness, decreasing toward zero at exit", "C) Along the vertical Z-axis only", "D) From the rear of the column"], "B", "In down milling, the tooth enters the workpiece with a relatively large (maximum) chip thickness and exits as chip thickness approaches zero.", "5. Up vs Down Milling", "7.2 Down Milling", 28, "sec-5"],
+            [96, "Why is Up Milling generally less likely to cause 'self-feeding' when table-feed backlash is present?", ["A) Because the cutting force opposes the feed motion rather than pulling the table forward in the feed direction", "B) Because the table is bolted to the column", "C) Because the cutter rotates at 0 rpm", "D) Because the quill locks the table"], "A", "In up milling, cutter motion opposes feed, so backlash is less likely to cause self-feeding compared to down milling where cutting forces pull the table in the feed direction.", "5. Up vs Down Milling", "7.1–7.3 Backlash", 28, "sec-5"],
+            [97, "Which specification defines the maximum permissible workpiece mass that can be safely mounted on the milling worktable?", ["A) Spindle taper", "B) Maximum table load (e.g., 250 kg)", "C) Feed rate range", "D) Repeatability"], "B", "Maximum table load (e.g., 250 kg in the illustrative spec sheet) specifies the maximum workpiece/fixture weight capacity.", "3. Specs & Apps", "5.1.6 & 5.2 Table Load", 20, "sec-3"],
+            [98, "In a conventional knee-type milling machine, which movement sets the depth of cut when machining a horizontal flat surface?", ["A) Overarm extension", "B) Vertical movement of the knee (Z-axis) or quill adjustment", "C) Swivelling the base", "D) Reversing the coolant pump"], "B", "Moving the knee vertically (Z-axis) adjusts workpiece height relative to the cutter to set the depth of cut (or the quill on vertical mills for fine adjustments).", "1. Components (16)", "2.3 Knee & 2.8 Quill", 6, "sec-1"],
+            [99, "If a workpiece of length 220 mm requires 30 mm combined approach and overtravel at a table feed rate of 125 mm/min, how long does one milling pass take?", ["A) 1.5 min", "B) 2.0 min", "C) 2.5 min", "D) 3.0 min"], "B", "L_t = 220 + 30 = 250 mm; T = 250 / 125 = 2.0 min.", "2. Kinematics & Formulas", "3.4 Milling Time", 16, "sec-2"],
+            [100, "Which statement best summarizes the core difference between Horizontal and Vertical Milling Machines?", ["A) Horizontal mills have a horizontal spindle and typically use arbor-mounted cutters (slab, side, gang); Vertical mills have a vertical spindle and use end mills and face mills", "B) Horizontal mills are CNC only; Vertical mills are manual only", "C) Horizontal mills have no saddle; Vertical mills have no base", "D) Horizontal mills cut only plastics; Vertical mills cut only metals"], "A", "Horizontal milling machines have a horizontal spindle with arbor-mounted cutters (slab, side, gang), while vertical milling machines have a vertical spindle using end mills and face mills.", "6. Machine Types", "8.3 Horizontal vs Vertical", 33, "sec-6"]
+        ];
+
+        const questions = rawQuestions.map((d, idx) => ({
+            id: idx + 1,
+            question: d[1],
+            options: d[2],
+            correctAnswer: d[3],
+            explanation: d[4],
+            chapter: d[5],
+            subtopic: d[6],
+            page: d[7],
+            secId: d[8]
+        }));
+
+        const totalQs = questions.length;
+        let currentIdx = 0;
+        let userAnswers = {};
+
+        // Interactive Milling Kinematics, Time, MRR & Power Calculator
+        function calcMilling() {
+            const d = parseFloat(document.getElementById('m-d').value) || 0;
+            const v = parseFloat(document.getElementById('m-v').value) || 0;
+            const z = parseFloat(document.getElementById('m-z').value) || 0;
+            const fz = parseFloat(document.getElementById('m-fz').value) || 0;
+            const lt = parseFloat(document.getElementById('m-lt').value) || 0;
+            const b = parseFloat(document.getElementById('m-b').value) || 0;
+            const ap = parseFloat(document.getElementById('m-ap').value) || 0;
+            const fc = parseFloat(document.getElementById('m-fc').value) || 0;
+
+            const n = d > 0 ? (1000 * v) / (Math.PI * d) : 0;
+            const vf = fz * z * n;
+            const tMin = vf > 0 ? lt / vf : 0;
+            const tSec = tMin * 60;
+            const mrrMm3 = b * ap * vf;
+            const mrrCm3 = mrrMm3 / 1000;
+            const pc = (fc * v) / 60000;
+
+            document.getElementById('m-out').innerHTML = `
+                <div>Spindle Speed n = ${n.toFixed(1)} rpm &bull; Table Feed Rate v<sub>f</sub> = ${vf.toFixed(1)} mm/min &bull; Pass Time T = ${tMin.toFixed(2)} min (${tSec.toFixed(1)} s)</div>
+                <div class="text-amber-300 font-bold">MRR = ${Math.round(mrrMm3).toLocaleString()} mm&sup3;/min (${mrrCm3.toFixed(2)} cm&sup3;/min) &bull; Cutting Power P<sub>c</sub> = ${pc.toFixed(2)} kW</div>
+            `;
+        }
+
+        function switchTab(mode) {
+            const notesView = document.getElementById('view-notes');
+            const quizView = document.getElementById('view-quiz');
+            const btnNotes = document.getElementById('tab-btn-notes');
+            const btnQuiz = document.getElementById('tab-btn-quiz');
+
+            if (mode === 'notes') {
+                notesView.classList.remove('hidden');
+                quizView.classList.add('hidden');
+                btnNotes.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-violet-500 text-white shadow-md";
+                btnQuiz.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/60";
+            } else {
+                notesView.classList.add('hidden');
+                quizView.classList.remove('hidden');
+                btnQuiz.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-violet-500 text-white shadow-md";
+                btnNotes.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/60";
+                renderQuestion();
+                renderSidebar();
+            }
+        }
+
+        function toggleInfoPopover() {
+            document.getElementById('info-popover').classList.toggle('hidden');
+        }
+
+        function jumpToNotesSection() {
+            const q = questions[currentIdx];
+            document.getElementById('info-popover').classList.add('hidden');
+            switchTab('notes');
+            setTimeout(() => {
+                const el = document.getElementById(q.secId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 80);
+        }
+
+        function renderQuestion() {
+            const q = questions[currentIdx];
+            const selected = userAnswers[currentIdx] || null;
+
+            const answeredKeys = Object.keys(userAnswers);
+            let correctCount = 0;
+            answeredKeys.forEach(k => {
+                if (userAnswers[k] === questions[k].correctAnswer) correctCount++;
+            });
+            const pct = answeredKeys.length > 0 ? Math.round((correctCount / answeredKeys.length) * 100) : 0;
+
+            document.getElementById('quiz-progress-label').textContent = `Question ${currentIdx + 1} of ${totalQs}`;
+            document.getElementById('quiz-score-label').textContent = `${correctCount} Correct (${pct}%)`;
+            document.getElementById('header-score-pill').textContent = `${correctCount}/${totalQs}`;
+            document.getElementById('sidebar-answered-count').textContent = `${answeredKeys.length}/${totalQs} Answered`;
+
+            document.getElementById('q-chapter-badge').textContent = q.chapter;
+            document.getElementById('q-subtopic-badge').textContent = q.subtopic;
+            document.getElementById('info-chapter').textContent = q.chapter;
+            document.getElementById('info-subtopic').textContent = q.subtopic;
+            document.getElementById('info-location').textContent = `PDF Page ${q.page}`;
+
+            document.getElementById('q-text').textContent = `${currentIdx + 1}. ${q.question}`;
+
+            const optsContainer = document.getElementById('q-options');
+            optsContainer.innerHTML = '';
+
+            q.options.forEach(optText => {
+                const letter = optText.charAt(0);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                let baseClasses = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 font-semibold text-sm md:text-base transition-all flex items-center justify-between gap-2 ";
+
+                if (!selected) {
+                    baseClasses += "bg-slate-50 border-slate-200 text-slate-900 hover:border-violet-500 hover:bg-violet-50/60";
+                } else {
+                    if (letter === q.correctAnswer) {
+                        baseClasses += "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm";
+                    } else if (letter === selected && letter !== q.correctAnswer) {
+                        baseClasses += "bg-rose-50 border-rose-500 text-rose-950";
+                    } else {
+                        baseClasses += "bg-gray-50 border-gray-200 text-gray-400 opacity-70";
+                    }
+                }
+
+                btn.className = baseClasses;
+                btn.disabled = !!selected;
+                btn.onclick = () => selectOption(letter);
+
+                const spanText = document.createElement('span');
+                spanText.textContent = optText;
+                btn.appendChild(spanText);
+
+                if (selected) {
+                    const icon = document.createElement('i');
+                    if (letter === q.correctAnswer) {
+                        icon.className = "fa-solid fa-circle-check text-emerald-600 text-lg shrink-0";
+                        btn.appendChild(icon);
+                    } else if (letter === selected) {
+                        icon.className = "fa-solid fa-circle-xmark text-rose-600 text-lg shrink-0";
+                        btn.appendChild(icon);
+                    }
+                }
+
+                optsContainer.appendChild(btn);
+            });
+
+            const expBox = document.getElementById('q-explanation-box');
+            if (selected) {
+                const isCorrect = selected === q.correctAnswer;
+                expBox.className = `rounded-xl p-4 mb-6 border-l-4 animate-fade ${isCorrect ? 'bg-emerald-50 border-emerald-600' : 'bg-violet-50 border-violet-600'}`;
+                document.getElementById('q-feedback-title').innerHTML = isCorrect
+                    ? '<i class="fa-solid fa-check-circle text-emerald-600 mr-1.5"></i>Spot On! Correct Answer'
+                    : `<i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1.5"></i>Incorrect — Correct Answer is ${q.correctAnswer}`;
+                document.getElementById('q-explanation-citation').innerHTML = `<i class="fa-regular fa-file-pdf mr-1 text-violet-700"></i>PDF Page ${q.page} (${q.subtopic})`;
+                document.getElementById('q-explanation-text').textContent = q.explanation;
+            } else {
+                expBox.className = 'hidden';
+            }
+
+            document.getElementById('btn-prev').disabled = currentIdx === 0;
+            document.getElementById('btn-next').disabled = currentIdx === totalQs - 1;
+        }
+
+        function selectOption(letter) {
+            if (userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = letter;
+            renderQuestion();
+            renderSidebar();
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                document.getElementById('info-popover').classList.add('hidden');
+                renderQuestion();
+                renderSidebar();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIdx < totalQs - 1) {
+                currentIdx++;
+                document.getElementById('info-popover').classList.add('hidden');
+                renderQuestion();
+                renderSidebar();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentIdx = index;
+            document.getElementById('info-popover').classList.add('hidden');
+            renderQuestion();
+            renderSidebar();
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            currentIdx = 0;
+            document.getElementById('info-popover').classList.add('hidden');
+            renderQuestion();
+            renderSidebar();
+        }
+
+        function renderSidebar() {
+            const container = document.getElementById('sidebar-topics-container');
+            container.innerHTML = '';
+
+            const chaptersMap = {};
+            questions.forEach((q, idx) => {
+                if (!chaptersMap[q.chapter]) chaptersMap[q.chapter] = [];
+                chaptersMap[q.chapter].push({ ...q, idx });
+            });
+
+            Object.keys(chaptersMap).forEach(chapterTitle => {
+                const groupItems = chaptersMap[chapterTitle];
+                const sectionEl = document.createElement('div');
+                sectionEl.className = "bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm";
+
+                const headerEl = document.createElement('div');
+                headerEl.className = "flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5";
+                headerEl.innerHTML = `
+                    <span class="font-extrabold text-slate-900 text-xs">${chapterTitle}</span>
+                    <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">${groupItems.length} Qs</span>
+                `;
+                sectionEl.appendChild(headerEl);
+
+                const gridEl = document.createElement('div');
+                gridEl.className = "grid grid-cols-6 gap-1.5";
+
+                groupItems.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const ans = userAnswers[item.idx];
+                    const isCurrent = item.idx === currentIdx;
+
+                    let cls = "h-8 rounded-lg font-bold text-xs transition-all flex items-center justify-center ";
+                    if (ans) {
+                        cls += (ans === item.correctAnswer) ? "bg-emerald-600 text-white " : "bg-rose-600 text-white ";
+                    } else {
+                        cls += "bg-slate-100 text-slate-800 hover:bg-slate-200 ";
+                    }
+                    if (isCurrent) cls += "ring-2 ring-violet-500 ring-offset-1 font-black scale-105";
+
+                    btn.className = cls;
+                    btn.textContent = item.idx + 1;
+                    btn.title = `${item.subtopic} (Page ${item.page}): ${item.question}`;
+                    btn.onclick = () => jumpToQuestion(item.idx);
+                    gridEl.appendChild(btn);
+                });
+
+                sectionEl.appendChild(gridEl);
+                container.appendChild(sectionEl);
+            });
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('view-quiz').classList.contains('hidden')) return;
+            const key = e.key.toUpperCase();
+            if (['A', 'B', 'C', 'D'].includes(key)) selectOption(key);
+            else if (e.key === 'ArrowRight') nextQuestion();
+            else if (e.key === 'ArrowLeft') prevQuestion();
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            calcMilling();
+            renderQuestion();
+            renderSidebar();
+        });
+    </script>
+</body>
+</html>

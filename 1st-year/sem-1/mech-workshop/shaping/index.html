@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaping Machine Master — Complete Tutorial Notes &amp; 85-Question Quiz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Merriweather -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        shaper: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+        }
+        .shaper-pattern {
+            background-color: #0f172a;
+            background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        .pdf-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            letter-spacing: 0.02em;
+        }
+        .highlight-pill {
+            background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+            color: #422006;
+            padding: 0.05rem 0.35rem;
+            border-radius: 0.25rem;
+            font-weight: 700;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-emerald-200 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- TOP NAVIGATION HEADER -->
+    <header class="shaper-pattern text-white shadow-xl sticky top-0 z-50 border-b-4 border-emerald-500">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
+                <div class="flex items-center gap-3">
+                    <a href="../../../../index.html"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white transition shrink-0"
+                        title="Back to Library">
+                        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                        <span class="hidden sm:inline">Back to Library</span>
+                    </a>
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 flex items-center justify-center shadow-md font-black text-xl shrink-0">
+                        <i class="fa-solid fa-arrows-left-right-to-line"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-white">Shaping Machine Master</h1>
+                            <span class="text-[11px] bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-2 py-0.5 rounded-full font-semibold">Oct 2026</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slate-300">Prepared by Dr. Sumanta Banerjee &bull; Complete Tutorial Notes &amp; 85-MCQ Bank &bull; <span class="text-emerald-300 font-semibold">azureblu &bull; HITK 2026</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Mode Switcher Tabs -->
+            <div class="flex items-center bg-slate-950/90 p-1.5 rounded-xl border border-slate-700 w-full md:w-auto justify-center">
+                <button id="tab-btn-notes" onclick="switchTab('notes')" class="flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-emerald-500 text-slate-950 shadow-md">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Study Notes &amp; Diagrams</span>
+                </button>
+                <button id="tab-btn-quiz" onclick="switchTab('quiz')" class="flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/60">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Interactive Quiz (85 MCQs)</span>
+                    <span id="header-score-pill" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-800 text-emerald-300 border border-slate-600">0/85</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: COMPLETE STUDY NOTES (ALL 13 PAGES + CUSTOM SVG DIAGRAMS)      -->
+    <!-- ===================================================================== -->
+    <main id="view-notes" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- Sticky Quick Section Jumper Bar -->
+        <div class="bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-3 mb-6 shadow-sm sticky top-[106px] md:top-[72px] z-30 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs font-bold">
+                <span class="text-slate-500 px-1.5 py-1 uppercase tracking-wider"><i class="fa-solid fa-compass mr-1 text-emerald-600"></i>Sections:</span>
+                <a href="#sec-1" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-500 hover:text-slate-950 text-slate-800 transition">1. Principal Components</a>
+                <a href="#sec-2" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-500 hover:text-slate-950 text-slate-800 transition">2. Power &amp; Torque</a>
+                <a href="#sec-3" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-500 hover:text-slate-950 text-slate-800 transition">3. Feed Mechanism</a>
+                <a href="#sec-4" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-500 hover:text-slate-950 text-slate-800 transition">4. Table Motion</a>
+                <a href="#sec-5" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-500 hover:text-slate-950 text-slate-800 transition">5. Stroke &amp; QRR</a>
+            </div>
+            <button onclick="switchTab('quiz')" class="text-xs font-bold bg-slate-900 hover:bg-slate-950 text-emerald-400 px-3.5 py-1.5 rounded-lg transition flex items-center gap-1.5 ml-auto shadow-sm">
+                <span>Practice 85 MCQs</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-slate-950 via-shaper-900 to-slate-950 text-white rounded-2xl p-6 md:p-8 mb-8 shadow-lg border border-slate-800 relative overflow-hidden">
+            <div class="relative z-10 max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold mb-3">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>COMPLETE VERBATIM TUTORIAL NOTES &amp; TECHNICAL DIAGRAMS &bull; PAGES 1 TO 13</span>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-extrabold font-serif mb-2 leading-tight">The Shaping Machine: Components, Kinematics, Feed &amp; Stroke Control</h2>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                    Every definition, grey cast iron damping property, clapper box action, power transmission formula, ratchet-and-pawl mechanism, plain vs. universal table motion, stroke approach/overrun rule, and worked numerical example from Dr. Sumanta Banerjee's official tutorial notes.
+                </p>
+            </div>
+            <i class="fa-solid fa-gears absolute -right-6 -bottom-6 text-[150px] text-emerald-400/10 pointer-events-none"></i>
+        </div>
+
+        <!-- ================================================= -->
+        <!-- SECTION 1: PRINCIPAL COMPONENTS OF A SHAPER       -->
+        <!-- ================================================= -->
+        <section id="sec-1" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center font-black text-lg">1</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">1. Principal Components of a Shaping Machine</h3>
+                        <p class="text-xs text-slate-500">Reciprocating cutting principle, Grey Cast Iron damping (20–30&times; steel), Clapper Box, and Table 1 Summary</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 2–4</span>
+            </div>
+
+            <!-- Definition & Key Callouts -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
+                <div class="lg:col-span-7 bg-emerald-50/80 border-l-4 border-emerald-600 p-4 rounded-r-xl text-xs sm:text-sm text-slate-900 leading-relaxed">
+                    <p class="mb-2">
+                        <strong>Definition of Shaping Machine:</strong> A shaping machine (<strong>shaper</strong>) is a <span class="highlight-pill">reciprocating-type machine tool</span> primarily used to produce <strong>flat surfaces</strong>. It operates by moving a <strong>single-point cutting tool</strong> in a straight-line reciprocating motion over a <strong>stationary workpiece</strong>.
+                    </p>
+                    <p>
+                        <strong>Cutting vs. Return Stroke:</strong> The tool cuts <span class="highlight-pill">ONLY during the forward stroke</span>, while the <strong>return stroke is idle</strong>.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl text-xs text-slate-900 leading-relaxed">
+                    <div class="font-extrabold text-amber-950 mb-1"><i class="fa-solid fa-shield-halved text-amber-600 mr-1.5"></i>Why Grey Cast Iron? (Page 2)</div>
+                    <p>
+                        Cast iron is preferred for machine tool bases, columns, cross-rails, saddles, tables, and rams because its <strong>graphite flakes absorb vibrations</strong> — its <span class="highlight-pill">damping capacity is 20–30 times that of steel</span> — while providing high compressive strength, wear resistance, and good machinability for precision <strong>guideways (slideways)</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Full-Width Labeled Technical SVG Diagram of Shaping Machine -->
+            <div class="bg-slate-950 text-white rounded-2xl p-5 mb-6 border border-slate-800 shadow-inner">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3 text-center">
+                    Technical Schematic: Principal Components &amp; Clapper Box One-Way Hinge Action
+                </div>
+                <svg viewBox="0 0 780 290" class="w-full h-auto">
+                    <!-- 1. Base (Grey Cast Iron) -->
+                    <rect x="60" y="242" width="540" height="24" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                    <text x="330" y="258" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="bold">1. BASE (Grey Cast Iron — Bolted to Floor, Absorbs Vibrations)</text>
+
+                    <!-- 2. Column (Vertical Box-Like Structure) -->
+                    <polygon points="110,75 340,75 340,242 110,242" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                    <text x="225" y="155" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold">2. COLUMN</text>
+                    <text x="225" y="172" text-anchor="middle" fill="#a7f3d0" font-size="9.5">(Houses Crank &amp; Bull Gear)</text>
+                    <text x="225" y="187" text-anchor="middle" fill="#94a3b8" font-size="8.5">Vertical &amp; Horizontal Guideways</text>
+
+                    <!-- 6. Ram (Reciprocates on Top of Column) -->
+                    <rect x="95" y="42" width="365" height="33" rx="4" fill="#059669" stroke="#a7f3d0" stroke-width="2"/>
+                    <line x1="210" y1="58" x2="340" y2="58" stroke="#fef08a" stroke-width="2.5"/>
+                    <polygon points="210,53 200,58 210,63" fill="#fef08a"/>
+                    <polygon points="340,53 350,58 340,63" fill="#fef08a"/>
+                    <text x="275" y="34" text-anchor="middle" fill="#fde047" font-size="10" font-weight="bold">6. RAM (Reciprocating Motion: Forward Cut / Idle Return)</text>
+
+                    <!-- 7. Tool Head, Clapper Box & Tool Post -->
+                    <rect x="460" y="36" width="44" height="58" rx="4" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                    <!-- Hinged Clapper Box -->
+                    <rect x="470" y="54" width="26" height="34" rx="2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+                    <circle cx="483" cy="58" r="3" fill="#0f172a"/>
+                    <!-- Single-Point Tool -->
+                    <polygon points="478,88 488,88 485,112 480,112" fill="#e2e8f0"/>
+                    <!-- Dashed Return Lift Arc -->
+                    <path d="M485,112 Q508,108 514,92" fill="none" stroke="#facc15" stroke-width="1.8" stroke-dasharray="3 2"/>
+                    <text x="515" y="46" fill="#7dd3fc" font-size="9.5" font-weight="bold">7. Tool Head (Swivel &amp; Down-Feed)</text>
+                    <text x="515" y="62" fill="#fde68a" font-size="9.5" font-weight="bold">8. Clapper Box (Hinged One-Way Lift)</text>
+                    <text x="515" y="78" fill="#cbd5e1" font-size="9">Hardened Steel Tool Post &amp; Hinge Pin</text>
+                    <text x="520" y="102" fill="#facc15" font-size="8.5" font-weight="bold">&uarr; Lifts on Return Stroke (No Drag)</text>
+
+                    <!-- 3. Cross-Rail on Vertical Guideways -->
+                    <rect x="340" y="145" width="28" height="72" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="354" y="232" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="bold">3. Cross-Rail</text>
+
+                    <!-- 4. Saddle -->
+                    <rect x="368" y="156" width="30" height="48" fill="#0d9488" stroke="#99f6e4" stroke-width="1.5"/>
+                    <text x="383" y="216" text-anchor="middle" fill="#5eead4" font-size="9" font-weight="bold">4. Saddle</text>
+
+                    <!-- 5. Table with T-Slots & Stationary Workpiece -->
+                    <rect x="398" y="138" width="165" height="66" rx="3" fill="#334155" stroke="#34d399" stroke-width="2"/>
+                    <!-- T-Slot lines -->
+                    <line x1="405" y1="146" x2="555" y2="146" stroke="#10b981" stroke-width="2" stroke-dasharray="8 4"/>
+                    <!-- Stationary Workpiece -->
+                    <rect x="435" y="114" width="90" height="24" fill="#f97316" stroke="#fed7aa" stroke-width="1.5"/>
+                    <text x="480" y="129" text-anchor="middle" fill="#fff7ed" font-size="8.5" font-weight="bold">Stationary Workpiece</text>
+                    <text x="480" y="175" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="bold">5. WORK TABLE</text>
+                    <text x="480" y="190" text-anchor="middle" fill="#6ee7b7" font-size="8.5">(Machined Top + T-Slots)</text>
+                </svg>
+            </div>
+
+            <!-- 8 Principal Component Cards + Table 1 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 text-xs">
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <span class="font-extrabold text-slate-950 block mb-1">1.1 Base (Grey Cast Iron)</span>
+                    Foundation supporting all parts, absorbing cutting vibrations, and transmitting load to the floor (bolted securely).
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <span class="font-extrabold text-slate-950 block mb-1">1.2 Column / Pillar (Grey Cast Iron)</span>
+                    Vertical hollow box-like casting housing drive mechanism (crank, gears); provides vertical guideways for cross-rail and horizontal guideways on top for ram.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <span class="font-extrabold text-slate-950 block mb-1">1.3 Cross-Rail (Grey Cast Iron)</span>
+                    Mounted on column's vertical guideways; moves up/down to set table height and provides horizontal guideways for saddle cross-feed.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <span class="font-extrabold text-slate-950 block mb-1">1.4 Saddle (Grey Cast Iron)</span>
+                    Slides horizontally along cross-rail; carries the table, provides cross-feed perpendicular to ram travel, and supports vertical adjustment.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <span class="font-extrabold text-slate-950 block mb-1">1.5 Table (Grey Cast Iron)</span>
+                    Rectangular work-holding platform with machined top &amp; <strong>T-slots</strong> (for T-bolts/vises). Moves horizontally, vertically, and rotates in universal shapers.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <span class="font-extrabold text-slate-950 block mb-1">1.6 Ram (Grey Cast Iron)</span>
+                    Horizontal member reciprocating along top column guideways; carries tool head at front end; stroke length &amp; position are adjustable.
+                </div>
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                    <span class="font-extrabold text-slate-950 block mb-1">1.7 Tool Head (Cast Iron / Steel)</span>
+                    Mounted on front of ram; provides vertical <strong>down-feed</strong> and <strong>swivel</strong> for inclined surfaces. Tool post &amp; clamps are <strong>hardened steel</strong>.
+                </div>
+                <div class="p-3.5 rounded-xl border border-emerald-300 bg-emerald-50/70">
+                    <span class="font-extrabold text-slate-950 block mb-1">1.7b Clapper Box (Cast Iron / Steel)</span>
+                    <strong>One-way hinge</strong> inside tool head (with <strong>hardened steel hinge pin</strong>): locks rigidly on forward cutting stroke, lifts slightly on idle return stroke to prevent tool wear &amp; workpiece scratching.
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 2: POWER & MOTION TRANSMISSION            -->
+        <!-- ================================================= -->
+        <section id="sec-2" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center font-black text-lg">2</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">2. Power &amp; Motion Transmission Processes</h3>
+                        <p class="text-xs text-slate-500">Motor &rarr; Belt Drive &rarr; Gear Train (Bull Gear) &rarr; Crank Mechanism &rarr; Ram + Solved Examples 1 &amp; 2</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 4–7</span>
+            </div>
+
+            <!-- Power Transmission Path Visual Flowchart -->
+            <div class="bg-slate-900 text-white rounded-2xl p-4 mb-6 border border-slate-800">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3 text-center">Power Transmission Chain (Rotary Motor &rarr; Reciprocating Ram)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-center text-xs items-center">
+                    <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
+                        <strong class="block text-emerald-300">1. Electric Motor</strong>
+                        <span class="text-[11px] text-slate-300">Fixed rotary speed (e.g., 1440 rpm)</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
+                        <strong class="block text-emerald-300">2. Belt Drive</strong>
+                        <span class="text-[11px] text-slate-300">V-belt/flat belt; smooth drive &amp; slips under overload</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-800 border border-emerald-500/50">
+                        <strong class="block text-amber-300">3. Gear Train (Bull Gear)</strong>
+                        <span class="text-[11px] text-slate-300">Reduces speed (15–50 rpm) &amp; multiplies torque</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
+                        <strong class="block text-emerald-300">4. Crank &amp; Slotted Link</strong>
+                        <span class="text-[11px] text-slate-300">Quick return mechanism; rotary &rarr; reciprocating</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-950 border border-emerald-500">
+                        <strong class="block text-emerald-300">5. Reciprocating Ram</strong>
+                        <span class="text-[11px] text-slate-200">Slow cutting stroke, fast idle return</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left 6 Cols: Definitions + Worked Examples 1 & 2 -->
+                <div class="lg:col-span-6 space-y-4 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 leading-relaxed">
+                        <p><strong>Bull Gear:</strong> Large gear in the shaper's drive train carrying the <strong>crank pin</strong>; rotates at low speed (<strong>15–50 rpm</strong>) to provide high cutting torque. Radial position of crank pin on bull gear sets stroke length.</p>
+                        <p><strong>Power–Torque Relationship:</strong> <span class="font-mono font-bold text-emerald-800">P = (2 &pi; N T) / 60</span> (Watts), where <em>N</em> = speed (rpm) and <em>T</em> = torque (N&middot;m). Reducing speed increases torque.</p>
+                        <p><strong>Quick Return Ratio (QRR):</strong> <span class="font-mono font-bold text-emerald-800">QRR = t<sub>c</sub> / t<sub>r</sub> = Cutting Stroke Angle / Return Stroke Angle</span>.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+                        <div class="font-extrabold text-emerald-950 text-sm">Solved Example 1 (Page 6): Cutting Power &amp; Cycle Time</div>
+                        <p>Given: <em>F<sub>c</sub></em> = 1200 N, <em>L</em> = 300 mm (0.3 m), <em>t<sub>c</sub></em> = 6 s, <em>QRR</em> = 1.5:</p>
+                        <p>&bull; Work done: <em>W = F<sub>c</sub> &times; L</em> = 1200 &times; 0.3 = <strong>360 J</strong></p>
+                        <p>&bull; Cutting power: <em>P<sub>cutting</sub> = W / t<sub>c</sub></em> = 360 / 6 = <strong>60 W</strong></p>
+                        <p>&bull; Return time: <em>t<sub>r</sub> = t<sub>c</sub> / QRR</em> = 6 / 1.5 = <strong>4 s</strong> &rarr; Total cycle time = 6 + 4 = <strong>10 s</strong>.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                        <div class="font-extrabold text-amber-950 text-sm">Solved Example 2 (Page 7): Bull Gear Speed &amp; Torque</div>
+                        <p>Given: Motor <em>P</em> = 2.2 kW (2200 W), <em>N<sub>m</sub></em> = 1440 rpm, Belt ratio = 2:1, Gearbox ratio = 36:1, Efficiency = 90%:</p>
+                        <p>&bull; Gearbox input = 1440 / 2 = <strong>720 rpm</strong> &rarr; Bull gear speed <em>N</em> = 720 / 36 = <strong>20 rpm</strong></p>
+                        <p>&bull; Output power = 0.9 &times; 2200 = <strong>1980 W</strong> &rarr; Torque <em>T = (60 &times; 1980) / (2&pi; &times; 20)</em> &approx; <strong>945 N&middot;m</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Right 6 Cols: Interactive Shaper Power, Torque & QRR Calculator -->
+                <div class="lg:col-span-6 bg-slate-950 text-white rounded-2xl p-5 border border-slate-800 shadow-inner space-y-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-calculator"></i>
+                        Interactive Shaper Power, Torque &amp; QRR Calculator
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                        <div>
+                            <label class="block text-slate-400 mb-1">Force F<sub>c</sub> (N)</label>
+                            <input id="sh-fc" type="number" value="1200" oninput="calcShaperPower()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Stroke L (mm)</label>
+                            <input id="sh-l" type="number" value="300" oninput="calcShaperPower()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Cut Time t<sub>c</sub> (s)</label>
+                            <input id="sh-tc" type="number" step="0.1" value="6" oninput="calcShaperPower()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">QRR Ratio</label>
+                            <input id="sh-qrr" type="number" step="0.1" value="1.5" oninput="calcShaperPower()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Motor kW</label>
+                            <input id="sh-kw" type="number" step="0.1" value="2.2" oninput="calcShaperPower()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Motor RPM</label>
+                            <input id="sh-nm" type="number" value="1440" oninput="calcShaperPower()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Total Ratio</label>
+                            <input id="sh-rat" type="number" value="72" oninput="calcShaperPower()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold" title="Belt Ratio × Gearbox Ratio (e.g. 2 × 36 = 72)">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Eff. (%)</label>
+                            <input id="sh-eff" type="number" value="90" oninput="calcShaperPower()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                    </div>
+                    <div id="sh-power-out" class="bg-slate-900 border border-emerald-500/40 rounded-xl p-3.5 font-mono text-xs space-y-1.5 text-emerald-300">
+                        <div>Work W = 360.0 J &bull; Cutting Power = 60.0 W</div>
+                        <div>Return Time t<sub>r</sub> = 4.00 s &bull; Total Cycle = 10.00 s</div>
+                        <div class="text-amber-300 font-bold">Bull Gear = 20.0 rpm &bull; Torque T = 945.4 N&middot;m</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 3: FEED MECHANISM (MANUAL & AUTOMATIC)    -->
+        <!-- ================================================= -->
+        <section id="sec-3" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center font-black text-lg">3</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">3. Feed Mechanism (Manual &amp; Automatic Ratchet-and-Pawl)</h3>
+                        <p class="text-xs text-slate-500">Intermittent table feed at the END of the return stroke &amp; 180&deg; pawl reversal</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 7–9</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Left 7 Cols: Manual & Automatic Feed Rules -->
+                <div class="lg:col-span-7 space-y-4 text-xs">
+                    <div class="bg-emerald-50 border-l-4 border-emerald-600 p-3.5 rounded-r-xl text-slate-900">
+                        <strong>Timing Rule (High-Yield):</strong> Table feed is <strong>intermittent</strong> and occurs <span class="highlight-pill">at the END of the return stroke</span> (never during the cutting stroke).
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                            <strong class="text-slate-950 text-sm block mb-1">3.1 Manual Feed</strong>
+                            <p class="text-slate-700 leading-relaxed">
+                                Operator turns graduated <strong>handwheel</strong> (on front of table for cross-feed; on cross-rail for vertical feed) rotating the <strong>lead screw</strong>. Simple &amp; low cost, but inconsistent feed rate and not suited for fine finishes.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                            <strong class="text-slate-950 text-sm block mb-1">3.2 Automatic Feed</strong>
+                            <p class="text-slate-700 leading-relaxed">
+                                Driven by main drive via <strong>Ratchet Wheel</strong> (keyed to cross-feed lead screw), spring-loaded <strong>Pawl</strong>, <strong>Pawl Arm (Rocker Arm)</strong> pivoted at ratchet center, <strong>Connecting Rod</strong>, and <strong>Feed Change Gearbox</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5 text-slate-800">
+                        <div><strong>Working Cycle:</strong></div>
+                        <div>1. <strong>Forward (Cutting) Stroke:</strong> Connecting rod swings pawl arm; spring-loaded pawl <strong>slips over ratchet teeth</strong> without turning the wheel.</div>
+                        <div>2. <strong>Return Stroke:</strong> Pawl arm reverses; pawl <strong>engages a tooth and pushes ratchet wheel forward</strong>, advancing cross-feed screw by a precise increment.</div>
+                        <div>3. <strong>Adjusting &amp; Reversing Feed:</strong> Feed rate is adjusted by moving the <strong>crank pin radially on the driving disc</strong> (changing teeth advanced per stroke) or via the feed gearbox. <span class="highlight-pill">To reverse feed direction: lift the pawl and turn it through 180&deg;.</span></div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Custom SVG Schematic of Ratchet & Pawl Mechanism -->
+                <div class="lg:col-span-5 bg-slate-950 text-white rounded-2xl p-5 border border-slate-800 shadow-inner">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2 text-center">
+                        Schematic: Automatic Ratchet &amp; Pawl Feed Mechanism
+                    </div>
+                    <svg viewBox="0 0 320 220" class="w-full h-auto">
+                        <!-- Ratchet Wheel -->
+                        <circle cx="155" cy="110" r="54" fill="#1e293b" stroke="#10b981" stroke-width="3" stroke-dasharray="10 5"/>
+                        <circle cx="155" cy="110" r="42" fill="#334155" stroke="#6ee7b7" stroke-width="1.5"/>
+                        <!-- Cross-Feed Lead Screw Center -->
+                        <circle cx="155" cy="110" r="12" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+                        <text x="155" y="138" text-anchor="middle" fill="#fde68a" font-size="8.5" font-weight="bold">Cross-Feed Screw</text>
+
+                        <!-- Rocker / Pawl Arm -->
+                        <line x1="155" y1="110" x2="235" y2="55" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="155" y1="110" x2="215" y2="175" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Spring-loaded Pawl at top -->
+                        <polygon points="222,64 185,68 192,54" fill="#facc15" stroke="#fef08a" stroke-width="1.2"/>
+                        <text x="235" y="42" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="bold">Spring-Loaded Pawl</text>
+                        <text x="235" y="53" text-anchor="middle" fill="#bae6fd" font-size="8">(Turn 180&deg; to Reverse)</text>
+
+                        <!-- Connecting Rod to Crank Disc -->
+                        <line x1="215" y1="175" x2="285" y2="175" stroke="#94a3b8" stroke-width="5"/>
+                        <circle cx="285" cy="175" r="16" fill="#0f172a" stroke="#f97316" stroke-width="2"/>
+                        <circle cx="277" cy="175" r="3" fill="#facc15"/>
+                        <text x="255" y="205" text-anchor="middle" fill="#fdba74" font-size="8.5" font-weight="bold">Connecting Rod &amp; Crank Pin</text>
+
+                        <!-- Action Notes -->
+                        <text x="20" y="26" fill="#6ee7b7" font-size="9" font-weight="bold">Forward Stroke: Pawl Slips</text>
+                        <text x="20" y="40" fill="#fde047" font-size="9" font-weight="bold">Return Stroke: Pawl Drives Wheel</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 4: TABLE MOTION (PLAIN VS UNIVERSAL)      -->
+        <!-- ================================================= -->
+        <section id="sec-4" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center font-black text-lg">4</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">4. Table Motion: Plain Shaper vs. Universal Shaper</h3>
+                        <p class="text-xs text-slate-500">3 Linear Translations vs. 3 Rotational Adjustments (Swiveling &amp; Tilting)</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 9–10</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                <div class="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                    <h4 class="font-extrabold text-slate-950 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-up-down-left-right text-emerald-600"></i>
+                        4.1 Translation (Linear Motion — Plain &amp; Universal)
+                    </h4>
+                    <p><strong>1. Cross-Feed (Horizontal):</strong> Table moves perpendicular to ram travel along cross-rail via cross-feed screw (manual or ratchet-and-pawl). Primary feed for flat horizontal surfaces.</p>
+                    <p><strong>2. Longitudinal Feed (Special Setups):</strong> Parallel to ram travel for positioning the workpiece (manual adjustment, not a cutting feed).</p>
+                    <p><strong>3. Vertical Translation (Elevation):</strong> Raises/lowers table + saddle + cross-rail via <strong>elevating screw</strong> rotated by a horizontal rod.</p>
+                </div>
+
+                <div class="p-5 rounded-xl border border-emerald-300 bg-emerald-50/60 space-y-2">
+                    <h4 class="font-extrabold text-slate-950 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-rotate text-emerald-700"></i>
+                        4.2 Rotation (Universal Shaper Only)
+                    </h4>
+                    <p><strong>Plain Shaper:</strong> Has <strong>only translational motions</strong> (cross-feed and vertical).</p>
+                    <p><strong>Universal Shaper:</strong> In addition to translational motions, its table can be:</p>
+                    <ul class="list-disc ml-4 space-y-1 text-slate-800">
+                        <li><strong>Swiveled</strong> about a horizontal axis parallel to the ram's travel.</li>
+                        <li><strong>Tilted</strong> about a horizontal axis perpendicular to the ram's travel.</li>
+                        <li><strong>Rotated</strong> about a vertical axis (in some designs).</li>
+                    </ul>
+                    <p class="text-emerald-950 font-semibold pt-1">Benefit: Machines angular surfaces, compound angles, and helical grooves directly without repositioning the workpiece.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================= -->
+        <!-- SECTION 5: STROKE LENGTH, POSITION & CALCULATOR   -->
+        <!-- ================================================= -->
+        <section id="sec-5" class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 mb-8 scroll-mt-40">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center font-black text-lg">5</span>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">5. Adjustment of Stroke Length, Position &amp; Worked Examples</h3>
+                        <p class="text-xs text-slate-500">Crank Radius (L<sub>stroke</sub> &approx; 2R), Approach (25 mm), Overrun (5 mm), and Solved Examples 3 &amp; 4</p>
+                    </div>
+                </div>
+                <span class="pdf-badge"><i class="fa-regular fa-file-lines"></i> PDF Pages 10–13</span>
+            </div>
+
+            <!-- Custom SVG: Stroke Length, Approach & Overrun -->
+            <div class="bg-slate-950 text-white rounded-2xl p-5 mb-6 border border-slate-800 shadow-inner">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3 text-center">
+                    Schematic: Total Stroke Length = Workpiece Length (L<sub>w</sub>) + Approach (25 mm) + Overrun (5 mm)
+                </div>
+                <svg viewBox="0 0 700 135" class="w-full h-auto">
+                    <!-- Total Stroke Dimension Line -->
+                    <line x1="120" y1="22" x2="580" y2="22" stroke="#34d399" stroke-width="2"/>
+                    <line x1="120" y1="14" x2="120" y2="32" stroke="#34d399" stroke-width="2"/>
+                    <line x1="580" y1="14" x2="580" y2="32" stroke="#34d399" stroke-width="2"/>
+                    <text x="350" y="16" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="bold">L_stroke &approx; 2 &times; Crank Radius = L_workpiece + 20 to 30 mm</text>
+
+                    <!-- Approach Zone -->
+                    <rect x="120" y="45" width="75" height="36" fill="#064e3b" stroke="#10b981" stroke-dasharray="3 2"/>
+                    <text x="157" y="61" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="bold">APPROACH</text>
+                    <text x="157" y="73" text-anchor="middle" fill="#a7f3d0" font-size="8.5">(~25 mm)</text>
+
+                    <!-- Workpiece Zone -->
+                    <rect x="195" y="45" width="335" height="36" fill="#f97316" stroke="#fed7aa" stroke-width="1.5"/>
+                    <text x="362" y="67" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">WORKPIECE LENGTH (L_w)</text>
+
+                    <!-- Overrun Zone -->
+                    <rect x="530" y="45" width="50" height="36" fill="#064e3b" stroke="#10b981" stroke-dasharray="3 2"/>
+                    <text x="555" y="61" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-weight="bold">OVERRUN</text>
+                    <text x="555" y="73" text-anchor="middle" fill="#a7f3d0" font-size="8.5">(~5 mm)</text>
+
+                    <!-- Adjustment Mechanism Summary -->
+                    <text x="350" y="106" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="bold">
+                        Stroke Length: Move Crank Pin radially in Bull Gear slot &nbsp;|&nbsp; Stroke Position: Turn Ram Hand Crank (Screw &amp; Nut principle)
+                    </text>
+                    <text x="350" y="122" text-anchor="middle" fill="#94a3b8" font-size="8.5">
+                        Approach allows tool to reach full cutting speed; Overrun ensures complete clearing at end of cut.
+                    </text>
+                </svg>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left 6 Cols: Solved Examples 3 & 4 -->
+                <div class="lg:col-span-6 space-y-4 text-xs">
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+                        <div class="font-extrabold text-emerald-950 text-sm">Solved Example 3 (Page 12): Stroke Length &amp; Crank Radius</div>
+                        <p>Given: <em>L<sub>w</sub></em> = 250 mm, approach = 25 mm, overrun = 5 mm, max machine stroke = 400 mm:</p>
+                        <p>&bull; Required stroke length: <em>L<sub>stroke</sub> = 250 + 25 + 5</em> = <strong>280 mm</strong></p>
+                        <p>&bull; Required crank radius: <em>R = L<sub>stroke</sub> / 2 = 280 / 2</em> = <strong>140 mm</strong> (within 100–200 mm range).</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                        <div class="font-extrabold text-amber-950 text-sm">Solved Example 4 (Page 13): Quick Return Ratio &amp; Stroke Time</div>
+                        <p>Given: Crank radius = 150 mm, <em>N</em> = 30 rpm, cutting angle = 220&deg;, return angle = 140&deg;:</p>
+                        <p>&bull; Stroke length: <em>L = 2 &times; 150</em> = <strong>300 mm</strong> &bull; Cycle time <em>T<sub>cycle</sub> = 60 / 30</em> = <strong>2 s</strong></p>
+                        <p>&bull; Cutting time <em>t<sub>c</sub> = 2 &times; (220/360)</em> = <strong>1.222 s</strong> &bull; Return time <em>t<sub>r</sub> = 2 &times; (140/360)</em> = <strong>0.778 s</strong></p>
+                        <p>&bull; Quick Return Ratio: <em>QRR = 1.222 / 0.778 = 220&deg; / 140&deg;</em> = <strong>1.57</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Right 6 Cols: Interactive Stroke & QRR Calculator -->
+                <div class="lg:col-span-6 bg-slate-950 text-white rounded-2xl p-5 border border-slate-800 shadow-inner space-y-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-sliders"></i>
+                        Interactive Stroke Length, Crank Radius &amp; QRR Calculator
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                        <div>
+                            <label class="block text-slate-400 mb-1">Work L<sub>w</sub> (mm)</label>
+                            <input id="st-lw" type="number" value="250" oninput="calcStrokeQRR()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Approach (mm)</label>
+                            <input id="st-app" type="number" value="25" oninput="calcStrokeQRR()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Overrun (mm)</label>
+                            <input id="st-ovr" type="number" value="5" oninput="calcStrokeQRR()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Bull RPM (N)</label>
+                            <input id="st-rpm" type="number" value="30" oninput="calcStrokeQRR()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Cut Angle (&deg;)</label>
+                            <input id="st-ca" type="number" value="220" oninput="calcStrokeQRR()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Return Angle (&deg;)</label>
+                            <input id="st-ra" type="number" value="140" oninput="calcStrokeQRR()" class="w-full p-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-bold">
+                        </div>
+                    </div>
+                    <div id="st-out" class="bg-slate-900 border border-emerald-500/40 rounded-xl p-3.5 font-mono text-xs space-y-1.5 text-emerald-300">
+                        <div>Stroke Length L = 280 mm &bull; Crank Radius R = 140 mm</div>
+                        <div>T_cycle = 2.000 s &bull; t_c = 1.222 s &bull; t_r = 0.778 s</div>
+                        <div class="text-amber-300 font-bold">Quick Return Ratio (QRR) = 1.57</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: INTERACTIVE 85-QUESTION QUIZ + SUB-TOPIC OVERVIEW SIDEBAR      -->
+    <!-- ===================================================================== -->
+    <main id="view-quiz" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT/CENTER COLUMN (8 Cols): Active Question Card -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+
+                <!-- Top Stats & Controls Bar -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-slate-500">Current Progress</div>
+                            <div id="quiz-progress-label" class="text-base sm:text-lg font-extrabold text-slate-900">Question 1 of 85</div>
+                        </div>
+                        <div class="h-8 w-px bg-slate-200"></div>
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-slate-500">Score</div>
+                            <div id="quiz-score-label" class="text-base sm:text-lg font-extrabold text-emerald-700">0 Correct (0%)</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset Quiz</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Question Card -->
+                <div class="bg-white rounded-2xl shadow-lg border-t-8 border-emerald-600 border-x border-b border-slate-200 p-5 sm:p-6 md:p-8 relative">
+
+                    <!-- Chapter / Sub-topic Badges + Info Button -->
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="q-chapter-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 text-emerald-300">
+                                1. Principal Components
+                            </span>
+                            <span id="q-subtopic-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200">
+                                1.0 Overview
+                            </span>
+                        </div>
+
+                        <!-- Info Button -->
+                        <div class="relative">
+                            <button id="info-btn" onclick="toggleInfoPopover()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                                <i class="fa-solid fa-circle-info text-emerald-600 text-sm"></i>
+                                <span>PDF Page &amp; Section Info</span>
+                            </button>
+
+                            <!-- Popover Card -->
+                            <div id="info-popover" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-slate-950 text-white rounded-2xl shadow-2xl p-4 z-30 border border-emerald-500/40 animate-fade">
+                                <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2.5">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-pdf"></i> PDF Citation
+                                    </span>
+                                    <button onclick="toggleInfoPopover()" class="text-slate-400 hover:text-white text-xs">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                                <div class="space-y-1.5 text-xs">
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-400">Chapter:</span>
+                                        <span id="info-chapter" class="font-bold text-white text-right">1. Principal Components</span>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-400">Sub-Topic:</span>
+                                        <span id="info-subtopic" class="font-bold text-emerald-300 text-right">1.0 Overview</span>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <span class="text-slate-400">PDF Location:</span>
+                                        <span id="info-location" class="font-extrabold bg-emerald-500 text-slate-950 px-2 py-0.5 rounded">Page 2</span>
+                                    </div>
+                                    <div class="pt-2 mt-2 border-t border-slate-800">
+                                        <button onclick="jumpToNotesSection()" class="w-full py-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1.5">
+                                            <i class="fa-solid fa-book-open"></i>
+                                            <span>Open Section in Study Notes</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <h2 id="q-text" class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-950 leading-snug mb-6">
+                        Loading question...
+                    </h2>
+
+                    <!-- Options Container -->
+                    <div id="q-options" class="space-y-3 mb-6"></div>
+
+                    <!-- Explanation Box -->
+                    <div id="q-explanation-box" class="hidden rounded-xl p-4 mb-6 border-l-4 animate-fade">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h4 id="q-feedback-title" class="font-extrabold text-sm"></h4>
+                            <span id="q-explanation-citation" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-slate-900 border border-slate-300"></span>
+                        </div>
+                        <p id="q-explanation-text" class="text-sm text-slate-900 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Bottom Navigation Buttons -->
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100 gap-2">
+                        <button id="btn-prev" onclick="prevQuestion()" class="px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm border border-slate-300 text-slate-800 hover:bg-slate-100 transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Previous</span>
+                        </button>
+                        <span class="text-xs text-slate-400 hidden sm:inline">Keys: <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-semibold">A–D</kbd> &amp; <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-300 font-semibold">&larr;/&rarr;</kbd></span>
+                        <button id="btn-next" onclick="nextQuestion()" class="px-5 sm:px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900 hover:bg-slate-950 text-emerald-400 shadow-md transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <span>Next Question</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR (4 Cols): Question Overview Divided by Chapter -->
+            <aside class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden lg:sticky lg:top-[76px]">
+                <div class="bg-slate-900 text-white p-4 border-b-2 border-emerald-500">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-extrabold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-table-cells text-emerald-400"></i>
+                            <span>Question Overview (85)</span>
+                        </h3>
+                        <span id="sidebar-answered-count" class="text-xs font-bold text-emerald-300">0/85 Answered</span>
+                    </div>
+                    <!-- Legend -->
+                    <div class="flex items-center gap-3 mt-2.5 text-[11px] text-slate-300">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Correct</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Wrong</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-300 inline-block"></span> Current</span>
+                    </div>
+                </div>
+
+                <!-- Scrollable Chapter Grid Container -->
+                <div id="sidebar-topics-container" class="p-4 max-h-[65vh] overflow-y-auto custom-scroll space-y-4 bg-slate-50/60">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer style="margin-top:auto;border-top:1px solid rgba(148,163,184,0.28);padding:0.85rem 1.25rem;font-family:Inter,system-ui,sans-serif;font-size:0.75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;opacity:0.88;">
+        <span><strong>Compendium of Heritage</strong> &middot; An Unofficial Library for HITK</span>
+        <span style="margin-left:auto;text-align:right;">Made by <strong>Subhrajyoti Sarkar</strong> (aka Nil/azureblu) &middot; 1st Yr IT Student at HITK</span>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETE 85-QUESTION DATASET & INTERACTIVE APPLICATION LOGIC          -->
+    <!-- ===================================================================== -->
+    <script>
+        const rawQuestions = [
+            // ================= 1. PRINCIPAL COMPONENTS (Q1 - Q26) =================
+            [1, "What type of machine tool is a shaping machine (shaper) classified as?", ["A) Rotary continuous-cutting machine tool", "B) Reciprocating-type machine tool", "C) Abrasive grinding machine tool", "D) Additive manufacturing machine tool"], "B", "A shaping machine (shaper) is a reciprocating-type machine tool primarily used to produce flat surfaces.", "1. Principal Components", "1.0 Definition", 2, "sec-1"],
+            [2, "What primary surface geometry is a shaping machine designed to produce?", ["A) Deep internal helical threads", "B) Flat surfaces", "C) Large spherical castings", "D) Thin sheet metal stampings"], "B", "A shaper is primarily used to produce flat surfaces by moving a single-point cutting tool over a stationary workpiece.", "1. Principal Components", "1.0 Definition", 2, "sec-1"],
+            [3, "During which stroke does a shaping machine perform actual metal cutting?", ["A) Only during the return stroke", "B) Only during the forward stroke (return stroke is idle)", "C) Equally during both forward and return strokes", "D) Only while the ram is stationary"], "B", "The tool cuts ONLY during the forward stroke, while the return stroke is idle.", "1. Principal Components", "1.0 Definition", 2, "sec-1"],
+            [4, "In a shaping machine, how do the cutting tool and workpiece move relative to each other during cutting?", ["A) The workpiece reciprocates while the tool rotates", "B) A single-point cutting tool moves in a straight-line reciprocating motion over a stationary workpiece", "C) Both the tool and workpiece rotate at high RPM", "D) The tool remains stationary while the base oscillates"], "B", "A single-point cutting tool moves in a straight-line reciprocating motion over a stationary workpiece.", "1. Principal Components", "1.0 Definition", 2, "sec-1"],
+            [5, "Which material is primarily used to construct the Base, Column, Cross-Rail, Saddle, Table, and Ram of a shaper?", ["A) Mild structural steel", "B) Grey cast iron", "C) Aluminum alloy 6061", "D) Hardened high-speed steel"], "B", "Grey cast iron is used for the base, column, cross-rail, saddle, table, and ram due to its rigidity, vibration absorption, and wear resistance.", "1. Principal Components", "1.1–1.6 Materials", 2, "sec-1"],
+            [6, "Why is grey cast iron preferred over steel for machine tool bases and columns?", ["A) It is lighter than aluminum", "B) Its graphite flakes absorb vibrations, giving a damping capacity 20–30 times that of steel", "C) It has zero compressive strength", "D) It melts at room temperature"], "B", "Cast iron's graphite flakes absorb vibrations (damping capacity is 20–30 times that of steel), crucial against reciprocating dynamic forces.", "1. Principal Components", "1.1 Base", 2, "sec-1"],
+            [7, "What is the primary structural role of the Base in a shaping machine?", ["A) Houses the bull gear and crank pin", "B) Serves as the foundation, supports all components, absorbs vibrations, and transmits cutting loads to the floor", "C) Lifts the cutting tool during the return stroke", "D) Converts oscillating motion into intermittent rotary feed"], "B", "The base is bolted securely to the shop floor; it supports all components, absorbs vibrations, and transmits cutting forces to the floor.", "1. Principal Components", "1.1 Base", 2, "sec-1"],
+            [8, "What is the Column (Pillar / Frame) of a shaper, and what mechanisms/guideways does it provide?", ["A) A horizontal bar carrying the tool post", "B) A vertical box-like hollow casting housing the drive mechanism, with vertical guideways for the cross-rail and horizontal guideways on top for the ram", "C) A rotating table with T-slots", "D) A hinged box inside the tool head"], "B", "The column is a vertical box-like structure housing the driving mechanism (crank, gears) with vertical guideways for the cross-rail and horizontal top guideways for the ram.", "1. Principal Components", "1.2 Column", 2, "sec-1"],
+            [9, "How are 'Guideways' (slideways) defined in Section 1.2?", ["A) T-shaped grooves for clamping bolts", "B) Precision-machined surfaces that constrain the motion of a moving component along a straight line", "C) Helical grooves on a lead screw", "D) Radial slots on the bull gear"], "B", "Guideways (slideways) are precision-machined surfaces (accurately scraped or ground) that constrain the motion of a moving component along a straight line.", "1. Principal Components", "1.2 Column", 2, "sec-1"],
+            [10, "What are the two functions of the Cross-Rail on a shaping machine?", ["A) Holds the bull gear and drives the motor", "B) Moves vertically on column guideways to position table height, and provides horizontal guideways for the saddle (cross-feed)", "C) Lifts the tool on the return stroke and clamps the workpiece", "D) Adjusts stroke length and reverses pawl direction"], "B", "The cross-rail moves up and down on the column's vertical guideways to set table height and provides horizontal guideways along which the saddle moves for cross-feed.", "1. Principal Components", "1.3 Cross-Rail", 3, "sec-1"],
+            [11, "Which component is mounted directly on the cross-rail and carries the work table?", ["A) The ram", "B) The saddle", "C) The clapper box", "D) The bull gear"], "B", "The saddle is mounted on the cross-rail, slides horizontally along it for cross-feed, carries the table, and supports the vertical adjustment mechanism.", "1. Principal Components", "1.4 Saddle", 3, "sec-1"],
+            [12, "What are 'T-Slots' on a shaper table, and what is their purpose?", ["A) T-shaped grooves machined into the table surface allowing T-bolts to be positioned anywhere to clamp workpieces, vises, and fixtures", "B) Radial slots on the bull gear for adjusting stroke length", "C) Ventilation channels for cooling the motor", "D) Oil drainage channels on the base"], "A", "T-slots are T-shaped grooves machined into the table's top and side surfaces allowing T-bolts to be inserted and positioned flexibly for clamping.", "1. Principal Components", "1.5 Table", 3, "sec-1"],
+            [13, "Which component reciprocates back and forth along the horizontal guideways on top of the column and carries the tool head?", ["A) The saddle", "B) The cross-rail", "C) The ram", "D) The pawl arm"], "C", "The ram is a horizontal grey cast iron member that reciprocates along the top column guideways and carries the tool head at its front end.", "1. Principal Components", "1.6 Ram", 3, "sec-1"],
+            [14, "Which motions/adjustments are provided by the Tool Head mounted at the front end of the ram?", ["A) Cross-feed and table elevation", "B) Vertical down-feed of the tool and swiveling at an angle for machining inclined surfaces", "C) Quick-return crank pin adjustment", "D) Automatic ratchet-and-pawl indexing"], "B", "The tool head holds the cutting tool and allows vertical down-feed and swiveling at an angle to machine inclined surfaces.", "1. Principal Components", "1.7 Tool Head", 4, "sec-1"],
+            [15, "Which materials are used for the Tool Post, clamps, and Clapper Box hinge pin to withstand high clamping forces and wear?", ["A) Soft grey cast iron", "B) Hardened steel", "C) Pure aluminum", "D) Brass"], "B", "While main bodies are cast iron or steel, the tool post, clamps, and clapper box hinge pin are made of hardened steel for wear resistance.", "1. Principal Components", "1.7 Tool Head", 4, "sec-1"],
+            [16, "What is the Clapper Box, and how does it function during the cutting versus return stroke?", ["A) A gearbox that doubles return speed", "B) A one-way hinged device in the tool head that locks rigidly during the forward cutting stroke and lifts slightly on the return stroke to prevent tool drag", "C) A clamping vise mounted on the table", "D) A belt tensioner on the column"], "B", "The clapper box acts as a one-way hinge: it locks rigidly during the cutting stroke and lifts freely during the return stroke so the tool does not drag or scratch the work.", "1. Principal Components", "1.7 Clapper Box", 4, "sec-1"],
+            [17, "What three adverse effects occur if a shaper lacks a properly functioning clapper box?", ["A) Motor stalls, belt slips, and base cracks", "B) Rapid tool wear, poor surface finish (scratching), and excessive power consumption", "C) Stroke length doubles, feed reverses, and table tilts", "D) Bull gear stops rotating"], "B", "Without a clapper box, dragging the tool across the work on the return stroke causes rapid tool wear, poor surface finish, and excessive power consumption.", "1. Principal Components", "1.7 Clapper Box", 4, "sec-1"],
+
+            // ================= 2. POWER & MOTION TRANSMISSION (Q18 - Q37) =================
+            [18, "What is the correct sequence of the power transmission path in a shaping machine?", ["A) Electric Motor → Gear Train → Belt Drive → Ram → Crank Mechanism", "B) Electric Motor → Belt Drive → Gear Train → Crank Mechanism → Ram", "C) Crank Mechanism → Belt Drive → Electric Motor → Bull Gear → Ram", "D) Belt Drive → Bull Gear → Electric Motor → Cross-Rail → Ram"], "B", "Power flows from Electric Motor → Belt Drive → Gear Train (including bull gear) → Crank Mechanism → Ram.", "2. Power & Torque", "2.1 Transmission Path", 5, "sec-2"],
+            [19, "Besides transmitting rotary power smoothly, what secondary safety role does the Belt Drive perform in a shaper?", ["A) It increases spindle RPM by 36 times", "B) It acts as a safety device by slipping under overload", "C) It locks the clapper box", "D) It reverses table feed direction"], "B", "The V-belt or flat belt drive provides smooth transmission and acts as a safety device because it slips under overload.", "2. Power & Torque", "2.1 Belt Drive", 5, "sec-2"],
+            [20, "What is the 'Bull Gear' in a shaping machine, and what is its typical operating speed range?", ["A) Small motor pulley rotating at 1440 rpm", "B) Large gear in the drive train carrying the crank pin, rotating at 15–50 rpm to provide high torque", "C) Ratchet wheel on the cross-feed screw rotating at 500 rpm", "D) Handwheel on the cross-rail"], "B", "The bull gear is the large gear carrying the crank pin; it rotates at 15–50 rpm and provides the high torque needed to drive the ram.", "2. Power & Torque", "2.1 Bull Gear", 5, "sec-2"],
+            [21, "What happens to speed and torque as power passes from the electric motor through the shaper's gear train to the bull gear?", ["A) Speed increases and torque decreases", "B) Speed decreases and torque increases", "C) Both speed and torque increase", "D) Both speed and torque remain constant"], "B", "According to P = 2πNT/60, the gear train reduces rotational speed and proportionally increases available torque.", "2. Power & Torque", "2.1 Gear Train", 5, "sec-2"],
+            [22, "Which mechanism converts the rotary motion of the bull gear into the reciprocating motion of the ram?", ["A) Ratchet and pawl mechanism", "B) Crank and slotted link (quick return) mechanism", "C) Elevating screw and nut", "D) Split-nut and lead screw"], "B", "The crank mechanism converts the rotary motion of the bull gear into the reciprocating motion of the ram via the crank and slotted link mechanism.", "2. Power & Torque", "2.1 Crank Mechanism", 5, "sec-2"],
+            [23, "What is the formula for the Power–Torque relationship on a rotating shaft?", ["A) P = (60 × N) / (2π T)", "B) P = (2π N T) / 60", "C) P = F_c × N", "D) P = 2π T / N"], "B", "Power transmitted by a rotating shaft is P = (2π N T) / 60, where P is in watts, N in rpm, and T in N·m.", "2. Power & Torque", "2.3 Power-Torque Formula", 7, "sec-2"],
+            [24, "How is the Quick Return Ratio (QRR) defined?", ["A) Return stroke time divided by cutting stroke time", "B) Time of cutting stroke divided by time of return stroke (t_c / t_r)", "C) Stroke length divided by crank radius", "D) Motor speed divided by bull gear speed"], "B", "Quick Return Ratio is QRR = (Time of cutting stroke) / (Time of return stroke) = t_c / t_r.", "2. Power & Torque", "2.2 QRR Formula", 6, "sec-2"],
+            [25, "In Solved Example 1, a shaper exerts a cutting force F_c = 1200 N over a stroke length L = 300 mm. What is the work done per cutting stroke?", ["A) 36 J", "B) 360 J", "C) 3600 J", "D) 4000 J"], "B", "Work done W = F_c × L = 1200 N × 0.3 m = 360 J.", "2. Power & Torque", "2.2 Solved Example 1", 6, "sec-2"],
+            [26, "In Solved Example 1, if the work done per cutting stroke is 360 J and the cutting stroke takes t_c = 6 s, what is the power consumed during cutting?", ["A) 30 W", "B) 60 W", "C) 120 W", "D) 2160 W"], "B", "P_cutting = W / t_c = 360 J / 6 s = 60 W.", "2. Power & Torque", "2.2 Solved Example 1", 6, "sec-2"],
+            [27, "In Solved Example 1, if the cutting stroke takes t_c = 6 s and the Quick Return Ratio (QRR) is 1.5, what are the return stroke time (t_r) and total cycle time?", ["A) t_r = 9 s; Total = 15 s", "B) t_r = 4 s; Total = 10 s", "C) t_r = 3 s; Total = 9 s", "D) t_r = 4.5 s; Total = 10.5 s"], "B", "t_r = t_c / QRR = 6 / 1.5 = 4 s; Total cycle time = t_c + t_r = 6 + 4 = 10 s.", "2. Power & Torque", "2.2 Solved Example 1", 6, "sec-2"],
+            [28, "Why does the return stroke of a shaping machine consume very little power compared to the forward stroke?", ["A) Because the motor turns off during return", "B) Because no cutting occurs during the idle return stroke", "C) Because the clapper box locks rigidly", "D) Because the bull gear stops rotating"], "B", "The return stroke consumes very little power because no metal cutting occurs; the motor only overcomes friction and inertia.", "2. Power & Torque", "2.2 Key Insight", 6, "sec-2"],
+            [29, "In Solved Example 2, an electric motor runs at 1440 rpm with a 2:1 belt reduction and a 36:1 gearbox reduction. What is the rotational speed of the bull gear?", ["A) 40 rpm", "B) 20 rpm", "C) 720 rpm", "D) 10 rpm"], "B", "Gearbox input = 1440 / 2 = 720 rpm; Bull gear speed = 720 / 36 = 20 rpm.", "2. Power & Torque", "2.3 Solved Example 2", 7, "sec-2"],
+            [30, "In Solved Example 2, a 2.2 kW motor drives the bull gear at 20 rpm with 90% overall transmission efficiency. What is the approximate torque at the bull gear?", ["A) 472 N·m", "B) 945 N·m", "C) 1980 N·m", "D) 105 N·m"], "B", "P_output = 0.9 × 2200 = 1980 W; T = (60 × 1980) / (2π × 20) ≈ 945 N·m.", "2. Power & Torque", "2.3 Solved Example 2", 7, "sec-2"],
+            [31, "If a shaper motor delivers 3.0 kW at 100% efficiency and the bull gear rotates at 30 rpm, what torque is developed at the bull gear?", ["A) ≈ 955 N·m", "B) ≈ 477 N·m", "C) ≈ 1910 N·m", "D) ≈ 100 N·m"], "A", "T = (60 × 3000) / (2π × 30) = 180000 / 188.5 ≈ 955 N·m.", "2. Power & Torque", "2.3 Power-Torque Formula", 7, "sec-2"],
+            [32, "If a shaper takes 8 seconds for the cutting stroke and 4 seconds for the return stroke, what is its Quick Return Ratio (QRR)?", ["A) 0.5", "B) 2.0", "C) 1.5", "D) 12.0"], "B", "QRR = t_c / t_r = 8 s / 4 s = 2.0.", "2. Power & Torque", "2.2 QRR Formula", 6, "sec-2"],
+
+            // ================= 3. FEED MECHANISM (Q33 - Q50) =================
+            [33, "At what exact point in the shaper's reciprocating cycle does the intermittent table feed occur?", ["A) Continuously throughout the forward cutting stroke", "B) At the midpoint of the forward cutting stroke", "C) Intermittently at the end of the return stroke", "D) Only when the motor is switched off"], "C", "The feed mechanism moves the table transversely into the tool path intermittently at the END of the return stroke.", "3. Feed Mechanism", "3.0 Overview", 7, "sec-3"],
+            [34, "Where are the manual feed handwheels located on a shaping machine?", ["A) On top of the ram and inside the clapper box", "B) On the front of the table (cross-feed) and on the cross-rail (vertical feed)", "C) On the bull gear and motor shaft", "D) On the shop floor base"], "B", "Manual handwheels are located on the front of the table (for cross-feed) and on the cross-rail (for vertical feed).", "3. Feed Mechanism", "3.1 Manual Feed", 8, "sec-3"],
+            [35, "What are the main advantages and disadvantages of Manual Feed compared to Automatic Feed?", ["A) High precision for fine finishes, but very expensive", "B) Simple and low cost, but inconsistent feed rate relying on operator skill and unsuitable for fine finishes", "C) Fully automated via ratchet and pawl", "D) Eliminates the need for a lead screw"], "B", "Manual feed is simple and low cost, but produces an inconsistent feed rate dependent on operator skill and is not suitable for fine finishes.", "3. Feed Mechanism", "3.1 Manual Feed", 8, "sec-3"],
+            [36, "Which mechanism is used to achieve automatic intermittent table feed in a shaper?", ["A) Rack and pinion", "B) Ratchet and pawl mechanism", "C) Hydraulic cylinder and solenoid", "D) Chain and sprocket"], "B", "Automatic feed uses a ratchet and pawl mechanism driven by the main drive via a connecting rod and rocker arm.", "3. Feed Mechanism", "3.2 Automatic Feed", 8, "sec-3"],
+            [37, "What motion conversion does a Ratchet and Pawl mechanism perform?", ["A) Continuous rotary motion into continuous linear motion", "B) Oscillating motion into intermittent rotary motion in one direction", "C) Reciprocating motion into high-speed rotation", "D) Angular tilting into vertical elevation"], "B", "A ratchet and pawl mechanism converts oscillating motion of the rocker arm into intermittent rotary motion in one direction.", "3. Feed Mechanism", "3.2 Ratchet & Pawl", 8, "sec-3"],
+            [38, "To which shaft is the Ratchet Wheel keyed in the automatic feed mechanism?", ["A) The main motor shaft", "B) The cross-feed lead screw", "C) The ram position screw", "D) The clapper box hinge pin"], "B", "The toothed ratchet wheel is keyed directly to the cross-feed lead screw.", "3. Feed Mechanism", "3.2 Components", 8, "sec-3"],
+            [39, "Why is the Pawl spring-loaded in the automatic feed mechanism?", ["A) To keep it in continuous contact with the teeth of the ratchet wheel", "B) To lock the ram during overload", "C) To lift the tool on the return stroke", "D) To tension the V-belt"], "A", "The pawl is spring-loaded to keep its pointed end in reliable contact with the teeth of the ratchet wheel.", "3. Feed Mechanism", "3.2 Components", 8, "sec-3"],
+            [40, "What happens to the pawl and ratchet wheel during the FORWARD (cutting) stroke?", ["A) The pawl engages a tooth and advances the table rapidly", "B) The pawl slips over the teeth of the ratchet wheel without engaging", "C) The ratchet wheel spins backward", "D) The connecting rod disconnects from the rocker arm"], "B", "During the forward cutting stroke, the pawl arm swings one way and the spring-loaded pawl slips over the ratchet teeth without engaging.", "3. Feed Mechanism", "3.2 Working Cycle", 8, "sec-3"],
+            [41, "What happens to the pawl and ratchet wheel during the RETURN stroke?", ["A) The pawl slips freely without moving the wheel", "B) The pawl engages with a tooth on the ratchet wheel and pushes it forward, advancing the table by a small increment", "C) The pawl locks the table permanently", "D) The cross-rail drops downward"], "B", "During the return stroke, the pawl arm reverses, and the pawl engages a ratchet tooth to push the wheel forward, rotating the cross-feed screw.", "3. Feed Mechanism", "3.2 Working Cycle", 8, "sec-3"],
+            [42, "How can the amount of automatic feed per stroke be adjusted?", ["A) By changing the clapper box material", "B) By changing the effective stroke length of the pawl arm (moving the crank pin radially on the driving disc) or using the feed change gearbox", "C) By loosening the base bolts", "D) By tilting the work table"], "B", "The number of teeth advanced per stroke is adjusted by moving the crank pin radially on the driving disc or using the feed change gearbox.", "3. Feed Mechanism", "3.2 Working Cycle", 9, "sec-3"],
+            [43, "How is the direction of automatic table feed reversed without changing the main drive direction?", ["A) By reversing the electric motor wires", "B) By lifting the pawl and turning it through 180°", "C) By removing the ratchet wheel", "D) By swiveling the tool head 90°"], "B", "The direction of automatic feed is reversed by lifting the pawl and turning it through 180°.", "3. Feed Mechanism", "3.2 Reversing Feed", 9, "sec-3"],
+
+            // ================= 4. TABLE MOTION (Q44 - Q56) =================
+            [44, "Which linear table motion serves as the primary cutting feed for machining flat horizontal surfaces?", ["A) Longitudinal feed (parallel to ram)", "B) Cross-feed (horizontal translation perpendicular to ram travel)", "C) Vertical elevation", "D) Table swiveling"], "B", "Cross-feed moves the table horizontally perpendicular to the ram's direction of travel along the cross-rail and is the primary feed for flat horizontal surfaces.", "4. Table Motion", "4.1 Translation", 9, "sec-4"],
+            [45, "What is the purpose of Longitudinal Feed (parallel to the ram's travel) on a shaper table?", ["A) Primary high-speed cutting feed", "B) Manual positioning of the workpiece in special setups (not a cutting feed)", "C) Automatic quick-return drive", "D) Adjusting the bull gear speed"], "B", "Longitudinal table movement is typically a manual adjustment used to position the workpiece in special setups, not a cutting feed.", "4. Table Motion", "4.1 Translation", 9, "sec-4"],
+            [46, "How is Vertical Translation (Elevation) of the shaper table achieved?", ["A) By sliding the ram backward", "B) By raising or lowering the table, saddle, and cross-rail via an elevating screw rotated by a horizontal rod", "C) By tilting the clapper box", "D) By turning the pawl 180°"], "B", "The entire table (with saddle and cross-rail) is raised or lowered via the elevating screw, which is rotated by a horizontal rod.", "4. Table Motion", "4.1 Translation", 9, "sec-4"],
+            [47, "What distinguishes a 'Universal Shaper' from a 'Plain Shaper'?", ["A) A universal shaper has two rams", "B) A universal shaper's table can be swiveled and tilted in addition to translational cross and vertical motions", "C) A plain shaper uses a vertical ram while a universal shaper is horizontal", "D) A universal shaper has no cross-rail"], "B", "A plain shaper has only translational motions (cross-feed & vertical), whereas a universal shaper's table can also be swiveled and tilted (and rotated in some designs).", "4. Table Motion", "4.2 Plain vs Universal", 9, "sec-4"],
+            [48, "About which axes can the table of a Universal Shaper rotate?", ["A) Swiveled about a horizontal axis parallel to the ram, tilted about a horizontal axis perpendicular to the ram, and rotated about a vertical axis (in some designs)", "B) Only about the motor shaft axis", "C) Only vertically up and down", "D) Only around the bull gear center"], "A", "A universal shaper table can be swiveled about a horizontal axis parallel to ram travel, tilted about a horizontal axis perpendicular to ram travel, and rotated vertically.", "4. Table Motion", "4.2 Universal Shaper", 9, "sec-4"],
+            [49, "What complex machining operations are enabled by a Universal Shaper's table rotation?", ["A) Deep cylindrical boring", "B) Angular surfaces, compound angles, and helical grooves without repositioning the workpiece", "C) High-speed thread chasing", "D) Sheet metal blanking"], "B", "Table swiveling and tilting allow accurate machining of angular surfaces, compound angles, and helical grooves without repositioning the workpiece.", "4. Table Motion", "4.2 Universal Shaper", 10, "sec-4"],
+            [50, "Why is table rotation on a Universal Shaper advantageous over machining inclined surfaces on a Plain Shaper?", ["A) It eliminates the need for cutting tools", "B) It avoids tilting the tool head or angling the workpiece in a vise, making setup faster and more precise", "C) It doubles the motor horsepower", "D) It eliminates all vibrations"], "B", "Table rotation lets the operator set the desired angle directly on the machine, making setup faster and more precise than angling the work in a vise.", "4. Table Motion", "4.2 Universal Shaper", 10, "sec-4"],
+
+            // ================= 5. STROKE ADJUSTMENT & CALCULATIONS (Q51 - Q85) =================
+            [51, "What is the mathematical relationship between the shaper's Stroke Length and the Crank Pin Radius on the bull gear?", ["A) Stroke length is half the crank radius", "B) Stroke length is approximately twice the crank radius (L_stroke ≈ 2 × R)", "C) Stroke length equals the crank radius", "D) Stroke length is π times the crank radius"], "B", "The stroke length of the ram is approximately twice the radial distance (crank radius) of the crank pin on the bull gear.", "5. Stroke & QRR", "5.1 Stroke Length", 10, "sec-5"],
+            [52, "How is the stroke length of a shaper physically increased or decreased?", ["A) By turning the ram position hand crank", "B) By loosening the crank pin locking nut and moving the crank pin radially outward (increases stroke) or inward (decreases stroke) in the bull gear slot", "C) By lifting the pawl and rotating it 180°", "D) By lowering the cross-rail"], "B", "Moving the crank pin radially outward in the bull gear slot increases crank radius and stroke length; moving it inward decreases stroke length.", "5. Stroke & QRR", "5.1 Stroke Length", 10, "sec-5"],
+            [53, "What is the standard workshop rule for setting the total stroke length (L_stroke) relative to the workpiece length (L_workpiece)?", ["A) L_stroke = L_workpiece − 10 mm", "B) L_stroke = L_workpiece + 20 to 30 mm", "C) L_stroke = 2 × L_workpiece", "D) L_stroke = L_workpiece + 100 mm"], "B", "A common rule is L_stroke = L_workpiece + 20 to 30 mm to provide approach before the cut and overrun after the cut.", "5. Stroke & QRR", "5.1 Stroke Length", 10, "sec-5"],
+            [54, "How is 'Stroke' formally defined in Section 5.1?", ["A) The time taken for one complete revolution of the bull gear", "B) The distance the ram travels in one direction (forward or backward), measured in mm or inches", "C) The transverse distance moved by the table per pass", "D) The depth of cut taken by the tool head"], "B", "The stroke of a shaper is the distance the ram travels in one direction (forward or backward), measured in millimeters or inches.", "5. Stroke & QRR", "5.1 Stroke Definition", 11, "sec-5"],
+            [55, "How is the 'Position of Stroke' changed on a shaping machine?", ["A) By moving the crank pin radially on the bull gear", "B) By loosening the ram locking mechanism and turning a hand crank that rotates an internal screw inside the ram (screw-and-nut principle)", "C) By adjusting the belt tension", "D) By swiveling the tool head"], "B", "Turning a hand crank rotates a screw arranged inside the ram, displacing the ram along its guideways relative to the crank mechanism (screw and nut principle).", "5. Stroke & QRR", "5.2 Position of Stroke", 11, "sec-5"],
+            [56, "What are the recommended values for Approach (before the cut starts) and Overrun (after the cut ends) when setting stroke position?", ["A) 5 mm approach and 25 mm overrun", "B) About 25 mm approach before the cut and about 5 mm overrun after the cut", "C) 50 mm approach and 50 mm overrun", "D) 0 mm approach and 0 mm overrun"], "B", "The stroke position is set so the tool starts about 25 mm before the cut (approach) and continues about 5 mm after the cut (overrun).", "5. Stroke & QRR", "5.2 Position of Stroke", 11, "sec-5"],
+            [57, "Why are 'Approach' and 'Overrun' necessary in shaping operations?", ["A) To cool the bull gear", "B) Approach allows the tool to reach full cutting speed before engaging the work; overrun ensures the entire surface is machined and clears the work", "C) To prevent the clapper box from lifting", "D) To reverse the ratchet wheel"], "B", "Approach ensures the tool reaches full cutting speed before contacting the workpiece, and overrun ensures complete machining across the entire surface.", "5. Stroke & QRR", "5.2 Approach & Overrun", 11, "sec-5"],
+            [58, "In Solved Example 3, a workpiece of length L_w = 250 mm requires an approach of 25 mm and an overrun of 5 mm. What is the required stroke length?", ["A) 220 mm", "B) 275 mm", "C) 280 mm", "D) 300 mm"], "C", "L_stroke = L_w + approach + overrun = 250 + 25 + 5 = 280 mm.", "5. Stroke & QRR", "5.3 Solved Example 3", 12, "sec-5"],
+            [59, "In Solved Example 3, if the required stroke length is 280 mm, what crank radius must be set on the bull gear?", ["A) 70 mm", "B) 140 mm", "C) 280 mm", "D) 560 mm"], "B", "Crank radius = L_stroke / 2 = 280 / 2 = 140 mm.", "5. Stroke & QRR", "5.3 Solved Example 3", 12, "sec-5"],
+            [60, "In Solved Example 4, a shaper has a crank radius of 150 mm rotating at 30 rpm, with a cutting stroke angle of 220° and return angle of 140°. What is the stroke length?", ["A) 75 mm", "B) 150 mm", "C) 300 mm", "D) 450 mm"], "C", "Stroke length L = 2 × crank radius = 2 × 150 = 300 mm.", "5. Stroke & QRR", "5.3 Solved Example 4", 13, "sec-5"],
+            [61, "In Solved Example 4, if the bull gear crank rotates at N = 30 rpm, what is the total time for one complete cycle (T_cycle)?", ["A) 0.5 s", "B) 2.0 s", "C) 30.0 s", "D) 1.5 s"], "B", "T_cycle = 60 / N = 60 / 30 = 2 s.", "5. Stroke & QRR", "5.3 Solved Example 4", 13, "sec-5"],
+            [62, "In Solved Example 4, with T_cycle = 2 s, cutting angle = 220°, and return angle = 140°, what are the cutting time (t_c) and return time (t_r)?", ["A) t_c = 0.778 s, t_r = 1.222 s", "B) t_c = 1.222 s, t_r = 0.778 s", "C) t_c = 1.000 s, t_r = 1.000 s", "D) t_c = 1.500 s, t_r = 0.500 s"], "B", "t_c = 2 × (220/360) = 1.222 s; t_r = 2 × (140/360) = 0.778 s.", "5. Stroke & QRR", "5.3 Solved Example 4", 13, "sec-5"],
+            [63, "In Solved Example 4, what is the Quick Return Ratio (QRR) when the cutting angle is 220° and return angle is 140°?", ["A) 0.64", "B) 1.57", "C) 2.20", "D) 1.40"], "B", "QRR = 220° / 140° = 1.222 / 0.778 ≈ 1.57.", "5. Stroke & QRR", "5.3 Solved Example 4", 13, "sec-5"],
+            [64, "Which component of a shaping machine is bolted directly to the shop floor and transmits all cutting forces downward?", ["A) The saddle", "B) The base", "C) The cross-rail", "D) The clapper box"], "B", "The base is the foundation bolted securely to the shop floor to support all parts, absorb vibrations, and transmit loads to the floor.", "1. Principal Components", "1.1 Base", 2, "sec-1"],
+            [65, "Why is the column of a shaper constructed as a hollow box-like grey cast iron casting?", ["A) To store cutting oil inside", "B) To provide high rigidity with relatively low weight and vibration-free operation during heavy cuts", "C) To allow the base to swivel", "D) To reduce the damping capacity"], "B", "The hollow box-like grey cast iron casting gives high rigidity with relatively low weight and ensures vibration-free operation.", "1. Principal Components", "1.2 Column", 2, "sec-1"],
+            [66, "Which two sets of precision guideways are machined onto the Column of a shaping machine?", ["A) Diagonal guideways for the motor and circular guideways for the bull gear", "B) Vertical guideways on the front for the cross-rail and horizontal guideways on top for the ram", "C) T-slots on the side and helical grooves on the bottom", "D) Only a single vertical slot"], "B", "The column provides vertical guideways for the cross-rail and horizontal guideways on its top surface for the ram.", "1. Principal Components", "1.2 Column", 2, "sec-1"],
+            [67, "Which component connects the pawl arm (rocker arm) to an eccentric or crank on the main drive?", ["A) The elevating screw", "B) The connecting rod", "C) The tool post", "D) The V-belt"], "B", "The connecting rod connects the pawl arm to an eccentric or crank on the main drive, imparting an oscillating motion.", "3. Feed Mechanism", "3.2 Automatic Feed", 8, "sec-3"],
+            [68, "Where is the Pawl Arm (Rocker Arm) pivoted in the automatic feed mechanism?", ["A) At the center of the ratchet wheel", "B) On the clapper box hinge pin", "C) At the motor pulley", "D) On the base floor"], "A", "The pawl arm (rocker arm) carries the pawl and is pivoted at the center of the ratchet wheel.", "3. Feed Mechanism", "3.2 Automatic Feed", 8, "sec-3"],
+            [69, "What happens if you loosen the crank pin locking nut on the bull gear and move the crank pin closer to the center of the bull gear?", ["A) The crank radius decreases, decreasing the ram stroke length", "B) The crank radius increases, increasing the ram stroke length", "C) The ram position shifts forward without changing stroke length", "D) The table elevates vertically"], "A", "Moving the crank pin radially inward toward the bull gear center decreases the crank radius, thereby decreasing the stroke length.", "5. Stroke & QRR", "5.1 Stroke Length", 10, "sec-5"],
+            [70, "Which mechanism principle is used to displace the ram forward or backward when changing the position of the stroke?", ["A) Rack and pinion", "B) Screw and nut principle", "C) Belt and pulley friction", "D) Hydraulic piston"], "B", "Turning the hand crank rotates an internal screw inside the ram, displacing the ram along its guideways via the screw and nut principle.", "5. Stroke & QRR", "5.2 Position of Stroke", 11, "sec-5"],
+            [71, "If a workpiece is 320 mm long, what is the recommended range for the shaper stroke length using the standard rule (L_workpiece + 20 to 30 mm)?", ["A) 290 to 300 mm", "B) 340 to 350 mm", "C) 320 to 325 mm", "D) 640 to 660 mm"], "B", "Using L_stroke = L_workpiece + 20 to 30 mm gives 320 + 20 = 340 mm to 320 + 30 = 350 mm.", "5. Stroke & QRR", "5.1 Stroke Length", 10, "sec-5"],
+            [72, "A shaper has a cutting stroke angle of 216° and a return stroke angle of 144°. What is its Quick Return Ratio (QRR)?", ["A) 1.50", "B) 0.67", "C) 2.16", "D) 1.44"], "A", "QRR = Cutting Angle / Return Angle = 216° / 144° = 1.50.", "5. Stroke & QRR", "5.3 QRR Calculation", 13, "sec-5"],
+            [73, "If a shaper bull gear rotates at 24 rpm, how long does one complete cutting-plus-return cycle take?", ["A) 2.5 s", "B) 24.0 s", "C) 0.4 s", "D) 6.0 s"], "A", "T_cycle = 60 / N = 60 / 24 = 2.5 s.", "5. Stroke & QRR", "5.3 Cycle Time", 13, "sec-5"],
+            [74, "If a shaper cutting force is 1500 N over a 400 mm stroke and the cutting stroke takes 5 seconds, what is the cutting power?", ["A) 120 W", "B) 600 W", "C) 300 W", "D) 75 W"], "A", "Work W = 1500 N × 0.4 m = 600 J; P_cutting = 600 J / 5 s = 120 W.", "2. Power & Torque", "2.2 Cutting Power", 6, "sec-2"],
+            [75, "Which component supports the table's vertical adjustment mechanism while sliding horizontally along the cross-rail?", ["A) The saddle", "B) The ram", "C) The tool head", "D) The motor base"], "A", "The saddle slides horizontally along the cross-rail, carries the table, and supports the table's vertical adjustment mechanism.", "1. Principal Components", "1.4 Saddle", 3, "sec-1"],
+            [76, "On a shaping machine, how is the vertical elevation screw rotated to raise or lower the table?", ["A) By the clapper box hinge", "B) By a horizontal rod", "C) By the bull gear crank pin", "D) By the V-belt pulley"], "B", "Vertical translation (elevation) is driven by the elevating screw, which is rotated by a horizontal rod.", "4. Table Motion", "4.1 Translation", 9, "sec-4"],
+            [77, "Which shaper type lacks rotational (swiveling and tilting) table adjustments and only has cross-feed and vertical translation?", ["A) Universal shaper", "B) Plain shaper", "C) Gear shaper", "D) Vertical slotting shaper"], "B", "A plain shaper has only translational motions (cross-feed and vertical), lacking the rotational adjustments of a universal shaper.", "4. Table Motion", "4.2 Plain vs Universal", 9, "sec-4"],
+            [78, "Which operation is performed by swiveling the Tool Head on the front of the ram?", ["A) Increasing the bull gear torque", "B) Machining inclined / angular surfaces", "C) Reversing the automatic table feed", "D) Clamping T-bolts into the table"], "B", "The tool head can be fed vertically (down-feed) and swiveled at an angle for machining inclined surfaces.", "1. Principal Components", "1.7 Tool Head", 4, "sec-1"],
+            [79, "In a shaper's automatic feed mechanism, what determines the number of ratchet teeth the pawl advances during each return stroke?", ["A) The hardness of the grey cast iron base", "B) The effective stroke length of the pawl arm (set by the crank pin radial position on the disc) or the feed change gearbox", "C) The angle of the clapper box", "D) The length of the T-slots"], "B", "Feed per stroke is determined by the number of teeth the pawl advances, controlled by moving the crank pin radially on the disc or via the feed change gearbox.", "3. Feed Mechanism", "3.2 Automatic Feed", 9, "sec-3"],
+            [80, "What happens if a shaper operator forgets to tighten the locking mechanism holding the ram to the connecting rod after adjusting stroke position?", ["A) The ram will not maintain its set stroke position relative to the workpiece during reciprocation", "B) The motor will double its RPM", "C) The table will swivel automatically", "D) The belt drive will snap"], "A", "Step 3 of changing stroke position requires tightening the locking mechanism that holds the ram to the connecting rod so the set position stays fixed.", "5. Stroke & QRR", "5.2 Position of Stroke", 11, "sec-5"],
+            [81, "Which component in the shaper's power train directly carries the crank pin that drives the quick return mechanism?", ["A) The electric motor rotor", "B) The bull gear", "C) The ratchet wheel", "D) The elevating screw"], "B", "The bull gear is the large gear in the drive train that carries the crank pin driving the quick return mechanism.", "2. Power & Torque", "2.1 Bull Gear", 5, "sec-2"],
+            [82, "Why must the guideways (slideways) on the column and cross-rail be accurately scraped or ground?", ["A) To increase electrical conductivity", "B) To ensure smooth, accurate straight-line movement of reciprocating and sliding components", "C) To allow the belt to slip under overload", "D) To hold T-bolts"], "B", "Guideways constrain moving components along a straight line and must be accurately scraped or ground for smooth, accurate movement.", "1. Principal Components", "1.2 Guideways", 2, "sec-1"],
+            [83, "What is the motor's sizing requirement beyond just providing the useful cutting power during the forward stroke?", ["A) It only needs to equal the return stroke friction power", "B) It must provide the useful cutting power PLUS additional power to overcome friction and accelerate the ram", "C) It requires zero extra power because of the bull gear", "D) It only powers the table elevation"], "B", "The Key Insight in Section 2.2 notes the motor must be sized to provide useful cutting power plus additional power to overcome friction and accelerate the ram.", "2. Power & Torque", "2.2 Key Insight", 6, "sec-2"],
+            [84, "If a shaper's crank radius is set to 180 mm, what is the resulting stroke length of the ram?", ["A) 90 mm", "B) 180 mm", "C) 360 mm", "D) 540 mm"], "C", "Stroke length ≈ 2 × crank radius = 2 × 180 mm = 360 mm.", "5. Stroke & QRR", "5.1 Stroke Length", 10, "sec-5"],
+            [85, "Which summary pairing of shaper component, primary function, and construction material from Table 1 is completely accurate?", ["A) Clapper Box — Lifts tool on forward stroke — Mild steel", "B) Cross-Rail — Vertical positioning of table & guides saddle — Grey cast iron", "C) Ram — Holds workpiece with T-slots — Hardened steel", "D) Saddle — Houses main bull gear — Aluminum"], "B", "Per Table 1 (Page 4), the Cross-Rail provides vertical positioning of the table and guides the saddle, and is made of Grey cast iron.", "1. Principal Components", "1.8 Table 1 Summary", 4, "sec-1"]
+        ];
+
+        const questions = rawQuestions.map((d, idx) => ({
+            id: idx + 1,
+            question: d[1],
+            options: d[2],
+            correctAnswer: d[3],
+            explanation: d[4],
+            chapter: d[5],
+            subtopic: d[6],
+            page: d[7],
+            secId: d[8]
+        }));
+
+        const totalQs = questions.length;
+        let currentIdx = 0;
+        let userAnswers = {};
+
+        // Interactive Calculator 1: Shaper Power, Torque & QRR
+        function calcShaperPower() {
+            const fc = parseFloat(document.getElementById('sh-fc').value) || 0;
+            const lMm = parseFloat(document.getElementById('sh-l').value) || 0;
+            const tc = parseFloat(document.getElementById('sh-tc').value) || 1;
+            const qrr = parseFloat(document.getElementById('sh-qrr').value) || 1;
+            const kw = parseFloat(document.getElementById('sh-kw').value) || 0;
+            const nm = parseFloat(document.getElementById('sh-nm').value) || 0;
+            const ratio = parseFloat(document.getElementById('sh-rat').value) || 1;
+            const eff = (parseFloat(document.getElementById('sh-eff').value) || 0) / 100;
+
+            const lM = lMm / 1000;
+            const work = fc * lM;
+            const pCut = tc > 0 ? work / tc : 0;
+            const tr = qrr > 0 ? tc / qrr : 0;
+            const tCycle = tc + tr;
+
+            const nBull = ratio > 0 ? nm / ratio : 0;
+            const pOut = kw * 1000 * eff;
+            const torque = nBull > 0 ? (60 * pOut) / (2 * Math.PI * nBull) : 0;
+
+            document.getElementById('sh-power-out').innerHTML = `
+                <div>Work W = ${work.toFixed(1)} J &bull; Cutting Power = ${pCut.toFixed(1)} W</div>
+                <div>Return Time t<sub>r</sub> = ${tr.toFixed(2)} s &bull; Total Cycle = ${tCycle.toFixed(2)} s</div>
+                <div class="text-amber-300 font-bold">Bull Gear = ${nBull.toFixed(1)} rpm &bull; Torque T = ${torque.toFixed(1)} N&middot;m</div>
+            `;
+        }
+
+        // Interactive Calculator 2: Stroke Length, Crank Radius & QRR
+        function calcStrokeQRR() {
+            const lw = parseFloat(document.getElementById('st-lw').value) || 0;
+            const app = parseFloat(document.getElementById('st-app').value) || 0;
+            const ovr = parseFloat(document.getElementById('st-ovr').value) || 0;
+            const rpm = parseFloat(document.getElementById('st-rpm').value) || 1;
+            const ca = parseFloat(document.getElementById('st-ca').value) || 0;
+            const ra = parseFloat(document.getElementById('st-ra').value) || 1;
+
+            const lStroke = lw + app + ovr;
+            const crankR = lStroke / 2;
+            const tCycle = rpm > 0 ? 60 / rpm : 0;
+            const tc = tCycle * (ca / 360);
+            const tr = tCycle * (ra / 360);
+            const qrr = ra > 0 ? ca / ra : 0;
+
+            document.getElementById('st-out').innerHTML = `
+                <div>Stroke Length L = ${lStroke.toFixed(1)} mm &bull; Crank Radius R = ${crankR.toFixed(1)} mm</div>
+                <div>T_cycle = ${tCycle.toFixed(3)} s &bull; t_c = ${tc.toFixed(3)} s &bull; t_r = ${tr.toFixed(3)} s</div>
+                <div class="text-amber-300 font-bold">Quick Return Ratio (QRR) = ${qrr.toFixed(2)}</div>
+            `;
+        }
+
+        function switchTab(mode) {
+            const notesView = document.getElementById('view-notes');
+            const quizView = document.getElementById('view-quiz');
+            const btnNotes = document.getElementById('tab-btn-notes');
+            const btnQuiz = document.getElementById('tab-btn-quiz');
+
+            if (mode === 'notes') {
+                notesView.classList.remove('hidden');
+                quizView.classList.add('hidden');
+                btnNotes.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-emerald-500 text-slate-950 shadow-md";
+                btnQuiz.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/60";
+            } else {
+                notesView.classList.add('hidden');
+                quizView.classList.remove('hidden');
+                btnQuiz.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-emerald-500 text-slate-950 shadow-md";
+                btnNotes.className = "flex-1 md:flex-initial justify-center px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/60";
+                renderQuestion();
+                renderSidebar();
+            }
+        }
+
+        function toggleInfoPopover() {
+            document.getElementById('info-popover').classList.toggle('hidden');
+        }
+
+        function jumpToNotesSection() {
+            const q = questions[currentIdx];
+            document.getElementById('info-popover').classList.add('hidden');
+            switchTab('notes');
+            setTimeout(() => {
+                const el = document.getElementById(q.secId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 80);
+        }
+
+        function renderQuestion() {
+            const q = questions[currentIdx];
+            const selected = userAnswers[currentIdx] || null;
+
+            const answeredKeys = Object.keys(userAnswers);
+            let correctCount = 0;
+            answeredKeys.forEach(k => {
+                if (userAnswers[k] === questions[k].correctAnswer) correctCount++;
+            });
+            const pct = answeredKeys.length > 0 ? Math.round((correctCount / answeredKeys.length) * 100) : 0;
+
+            document.getElementById('quiz-progress-label').textContent = `Question ${currentIdx + 1} of ${totalQs}`;
+            document.getElementById('quiz-score-label').textContent = `${correctCount} Correct (${pct}%)`;
+            document.getElementById('header-score-pill').textContent = `${correctCount}/${totalQs}`;
+            document.getElementById('sidebar-answered-count').textContent = `${answeredKeys.length}/${totalQs} Answered`;
+
+            document.getElementById('q-chapter-badge').textContent = q.chapter;
+            document.getElementById('q-subtopic-badge').textContent = q.subtopic;
+            document.getElementById('info-chapter').textContent = q.chapter;
+            document.getElementById('info-subtopic').textContent = q.subtopic;
+            document.getElementById('info-location').textContent = `PDF Page ${q.page}`;
+
+            document.getElementById('q-text').textContent = `${currentIdx + 1}. ${q.question}`;
+
+            const optsContainer = document.getElementById('q-options');
+            optsContainer.innerHTML = '';
+
+            q.options.forEach(optText => {
+                const letter = optText.charAt(0);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                let baseClasses = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 font-semibold text-sm md:text-base transition-all flex items-center justify-between gap-2 ";
+
+                if (!selected) {
+                    baseClasses += "bg-slate-50 border-slate-200 text-slate-900 hover:border-emerald-500 hover:bg-emerald-50/60";
+                } else {
+                    if (letter === q.correctAnswer) {
+                        baseClasses += "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm";
+                    } else if (letter === selected && letter !== q.correctAnswer) {
+                        baseClasses += "bg-rose-50 border-rose-500 text-rose-950";
+                    } else {
+                        baseClasses += "bg-gray-50 border-gray-200 text-gray-400 opacity-70";
+                    }
+                }
+
+                btn.className = baseClasses;
+                btn.disabled = !!selected;
+                btn.onclick = () => selectOption(letter);
+
+                const spanText = document.createElement('span');
+                spanText.textContent = optText;
+                btn.appendChild(spanText);
+
+                if (selected) {
+                    const icon = document.createElement('i');
+                    if (letter === q.correctAnswer) {
+                        icon.className = "fa-solid fa-circle-check text-emerald-600 text-lg shrink-0";
+                        btn.appendChild(icon);
+                    } else if (letter === selected) {
+                        icon.className = "fa-solid fa-circle-xmark text-rose-600 text-lg shrink-0";
+                        btn.appendChild(icon);
+                    }
+                }
+
+                optsContainer.appendChild(btn);
+            });
+
+            const expBox = document.getElementById('q-explanation-box');
+            if (selected) {
+                const isCorrect = selected === q.correctAnswer;
+                expBox.className = `rounded-xl p-4 mb-6 border-l-4 animate-fade ${isCorrect ? 'bg-emerald-50 border-emerald-600' : 'bg-amber-50 border-amber-600'}`;
+                document.getElementById('q-feedback-title').innerHTML = isCorrect
+                    ? '<i class="fa-solid fa-check-circle text-emerald-600 mr-1.5"></i>Spot On! Correct Answer'
+                    : `<i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1.5"></i>Incorrect — Correct Answer is ${q.correctAnswer}`;
+                document.getElementById('q-explanation-citation').innerHTML = `<i class="fa-regular fa-file-pdf mr-1 text-emerald-700"></i>PDF Page ${q.page} (${q.subtopic})`;
+                document.getElementById('q-explanation-text').textContent = q.explanation;
+            } else {
+                expBox.className = 'hidden';
+            }
+
+            document.getElementById('btn-prev').disabled = currentIdx === 0;
+            document.getElementById('btn-next').disabled = currentIdx === totalQs - 1;
+        }
+
+        function selectOption(letter) {
+            if (userAnswers[currentIdx]) return;
+            userAnswers[currentIdx] = letter;
+            renderQuestion();
+            renderSidebar();
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                document.getElementById('info-popover').classList.add('hidden');
+                renderQuestion();
+                renderSidebar();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIdx < totalQs - 1) {
+                currentIdx++;
+                document.getElementById('info-popover').classList.add('hidden');
+                renderQuestion();
+                renderSidebar();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentIdx = index;
+            document.getElementById('info-popover').classList.add('hidden');
+            renderQuestion();
+            renderSidebar();
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            currentIdx = 0;
+            document.getElementById('info-popover').classList.add('hidden');
+            renderQuestion();
+            renderSidebar();
+        }
+
+        function renderSidebar() {
+            const container = document.getElementById('sidebar-topics-container');
+            container.innerHTML = '';
+
+            const chaptersMap = {};
+            questions.forEach((q, idx) => {
+                if (!chaptersMap[q.chapter]) chaptersMap[q.chapter] = [];
+                chaptersMap[q.chapter].push({ ...q, idx });
+            });
+
+            Object.keys(chaptersMap).forEach(chapterTitle => {
+                const groupItems = chaptersMap[chapterTitle];
+                const sectionEl = document.createElement('div');
+                sectionEl.className = "bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm";
+
+                const headerEl = document.createElement('div');
+                headerEl.className = "flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5";
+                headerEl.innerHTML = `
+                    <span class="font-extrabold text-slate-900 text-xs">${chapterTitle}</span>
+                    <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">${groupItems.length} Qs</span>
+                `;
+                sectionEl.appendChild(headerEl);
+
+                const gridEl = document.createElement('div');
+                gridEl.className = "grid grid-cols-6 gap-1.5";
+
+                groupItems.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const ans = userAnswers[item.idx];
+                    const isCurrent = item.idx === currentIdx;
+
+                    let cls = "h-8 rounded-lg font-bold text-xs transition-all flex items-center justify-center ";
+                    if (ans) {
+                        cls += (ans === item.correctAnswer) ? "bg-emerald-600 text-white " : "bg-rose-600 text-white ";
+                    } else {
+                        cls += "bg-slate-100 text-slate-800 hover:bg-slate-200 ";
+                    }
+                    if (isCurrent) cls += "ring-2 ring-emerald-500 ring-offset-1 font-black scale-105";
+
+                    btn.className = cls;
+                    btn.textContent = item.idx + 1;
+                    btn.title = `${item.subtopic} (Page ${item.page}): ${item.question}`;
+                    btn.onclick = () => jumpToQuestion(item.idx);
+                    gridEl.appendChild(btn);
+                });
+
+                sectionEl.appendChild(gridEl);
+                container.appendChild(sectionEl);
+            });
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('view-quiz').classList.contains('hidden')) return;
+            const key = e.key.toUpperCase();
+            if (['A', 'B', 'C', 'D'].includes(key)) selectOption(key);
+            else if (e.key === 'ArrowRight') nextQuestion();
+            else if (e.key === 'ArrowLeft') prevQuestion();
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            calcShaperPower();
+            calcStrokeQRR();
+            renderQuestion();
+            renderSidebar();
+        });
+    </script>
+</body>
+</html>

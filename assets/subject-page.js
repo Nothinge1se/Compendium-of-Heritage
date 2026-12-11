@@ -156,9 +156,18 @@
               <button type="button" data-view="notes" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Notes (${notesCount})</button>
             </div>
           ` : `
-            <div class="text-xs font-mono text-stone-600 dark:text-stone-400 px-2 flex items-center gap-1.5">
-              <i class="fa-solid fa-book-open text-amber-700 dark:text-amber-400"></i>
-              <span>Modules &amp; Built-in Question Banks</span>
+            <div class="flex flex-wrap items-center gap-3 px-2">
+              <div class="text-xs font-mono text-stone-600 dark:text-stone-400 flex items-center gap-1.5">
+                <i class="fa-solid fa-book-open text-amber-700 dark:text-amber-400"></i>
+                <span>Modules &amp; Built-in Question Banks</span>
+              </div>
+              ${subject.handbookHref ? `
+                <a href="${esc(subject.handbookHref)}"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-300/80 dark:border-amber-800 text-xs font-semibold text-amber-900 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors">
+                  <i class="fa-solid fa-book-bookmark text-[11px]"></i>
+                  <span>${esc(subject.handbookLabel || 'Standalone Handbook')}</span>
+                </a>
+              ` : ''}
             </div>
           `}
         </section>
